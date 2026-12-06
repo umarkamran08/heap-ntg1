@@ -132,6 +132,17 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 
 ## 2026-11-29 (generative-ui/mcp-apps, inspector, telemetry)
 
+## 2026-12-06 (webmcp, human-in-the-loop/useInterrupt, human-in-the-loop/headless, generative-ui/open-generative-ui, human-in-the-loop/governed-actions, multimodal-attachments, prebuilt-components/copilot-threads-drawer, shared-state/agent-readonly)
+
+- human-in-the-loop/useInterrupt: MEDIUM structure, banner (+1 / -1)
+- human-in-the-loop/governed-actions: LOW prose (+1 / -1)
+- multimodal-attachments: LOW prose (+1 / -1)
+- webmcp: HIGH code, structure (+112 / -29)
+- human-in-the-loop/headless: MEDIUM structure, banner (+1 / -1)
+- generative-ui/open-generative-ui: LOW prose (+1 / -1)
+- prebuilt-components/copilot-threads-drawer: LOW prose (+1 / -1)
+- shared-state/agent-readonly: LOW prose (+1 / -1)
+
 ## 2026-12-04 (generative-ui/a2ui, generative-ui/a2ui/dynamic-schema, generative-ui/components, generative-ui/components/markdown-mode, generative-ui/components/transports)
 
 - generative-ui/components/markdown-mode: LOW prose (+2 / -2)

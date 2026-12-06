@@ -2,7 +2,7 @@
 
 > Resolve agent interrupts from any UI, without a useInterrupt render slot.
 
-> **Not available for Google Antigravity yet.** The code on this page comes from the showcase's `interrupt-headless` demo, and Google Antigravity doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/human-in-the-loop/headless), [LangGraph (Python)](/langgraph-python/human-in-the-loop/headless), [LangGraph (TypeScript)](/langgraph-typescript/human-in-the-loop/headless).
+> **Not available for Google Antigravity yet.** The code on this page comes from the showcase's `interrupt-headless` demo, and Google Antigravity doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/human-in-the-loop/headless), [LangChain (Python)](/langgraph-python/human-in-the-loop/headless), [LangChain (JavaScript)](/langgraph-typescript/human-in-the-loop/headless).
 
 ## What is this? [#what-is-this]
 
