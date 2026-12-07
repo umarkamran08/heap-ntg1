@@ -7,11 +7,11 @@
   },
   {
    "at": "evidence",
-   "text": "The agent is supposed to fill this featured row with its own UI."
+   "text": "The agent is supposed to fill this featured products row with its own UI, and this fallback is only what shows before it does."
   },
   {
    "at": "ide",
-   "text": "My project's here, with the page's code as written."
+   "text": "My project's here, with the page's code as written, umm, straight from the doc."
   },
   {
    "at": "added",
@@ -30,24 +30,40 @@
    "text": "Plus the catalog file, the page imports it but never shows it, so I copied it from the Catalogs page."
   },
   {
+   "at": "versions",
+   "text": "And these are the versions I'm on."
+  },
+  {
    "at": "demo",
    "text": "Ok, starting it up."
   },
   {
    "at": "action",
-   "text": "I'm asking for a couple of cheap running shoes in the featured row."
+   "text": "I'm asking for a couple of cheap running shoes in the featured row, umm, so the agent should fill it."
+  },
+  {
+   "at": "+",
+   "text": "Two running shoes, that's all."
   },
   {
    "at": "sent",
    "text": "Alright, let's see what it does."
   },
   {
+   "at": "waiting",
+   "text": "Hmm, still working."
+  },
+  {
    "at": "result",
-   "text": "Yeah, the row never changes, it keeps the placeholder items and the agent never fills it."
+   "text": "Yeah, the row never changes, it keeps the stand-in items and the agent never fills it."
+  },
+  {
+   "at": "server-error",
+   "text": "And here's the terminal, umm, the error it logged during that run."
   },
   {
    "at": "notepad",
-   "text": "So the agent should render into this surface, it never does, and the catalog it needs was never on the page."
+   "text": "So the agent should render into this surface, it never does whatever it answers, and the catalog it needs was never on the page."
   },
   {
    "at": "+",

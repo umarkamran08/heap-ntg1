@@ -3,15 +3,23 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Here's Fixed Schema, for Antigravity on React, and I'm reporting a problem."
+   "text": "Here's Fixed Schema, for Antigravity on React, and umm, I'm reporting a problem."
   },
   {
    "at": "evidence",
-   "text": "It says the binder resolves each path before your renderer runs."
+   "text": "It says the binder resolves each path before your renderer runs, so, uh, the card should get its real values."
   },
   {
    "at": "ide",
-   "text": "Ok, here's the project, the page's code as is."
+   "text": "Ok, here's the project, the page's code as is, umm, the definitions first."
+  },
+  {
+   "at": "+",
+   "text": "And the second file, also just like the doc has it."
+  },
+  {
+   "at": "versions",
+   "text": "And these are the versions it installed today."
   },
   {
    "at": "demo",
@@ -19,11 +27,19 @@
   },
   {
    "at": "action",
-   "text": "I'm asking for a flight from San Francisco to New York."
+   "text": "I'm asking for a United flight from San Francisco to New York for two eighty nine."
+  },
+  {
+   "at": "+",
+   "text": "So the card should fill in all of that."
   },
   {
    "at": "sent",
    "text": "Ok, it's working."
+  },
+  {
+   "at": "waiting",
+   "text": "Hmm, still going."
   },
   {
    "at": "result",
@@ -31,7 +47,7 @@
   },
   {
    "at": "notepad",
-   "text": "So the bound values should fill the card, they never do, you only get the title and the book button."
+   "text": "So the bound values should fill the card, they never do, you only get the flight details title and the book button."
   },
   {
    "at": "+",

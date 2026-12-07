@@ -1,0 +1,9 @@
+{
+ "text": "It says any other agent just needs the run's context in its system prompt, but uh, never how you'd do that for an Antigravity agent.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 9.381,
+ "file": "9cb74cd744e19a4ad45d0cc4b1b0be4e.mp3",
+ "clip": "ANTIGRAVITY-react-34-MarkdownMode",
+ "at": "evidence"
+}

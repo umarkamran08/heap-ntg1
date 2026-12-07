@@ -7,11 +7,15 @@
   },
   {
    "at": "evidence",
-   "text": "The only agent setup here is for LangChain, there's nothing for Antigravity."
+   "text": "It says your agent has to use the run's tools and context, but the only setup here is this LangChain middleware, uh, nothing for Antigravity."
   },
   {
    "at": "ide",
-   "text": "Over in my project, I've got the page's code pasted in."
+   "text": "Over in my project, I've got the page's code pasted in, umm, exactly as it's shown."
+  },
+  {
+   "at": "versions",
+   "text": "And these are the versions I'm on."
   },
   {
    "at": "demo",
@@ -19,19 +23,31 @@
   },
   {
    "at": "action",
-   "text": "I'm asking for the plans laid out in a table."
+   "text": "I'm asking for the starter, team and enterprise plans laid out in a table."
+  },
+  {
+   "at": "+",
+   "text": "That should stream back as generated UI."
   },
   {
    "at": "sent",
    "text": "It's working, ok."
   },
   {
+   "at": "waiting",
+   "text": "Hmm, still waiting on it."
+  },
+  {
    "at": "result",
-   "text": "No generated UI comes through, it's text at best."
+   "text": "No generated UI comes through, it's plain text or a failed run at best."
+  },
+  {
+   "at": "server-error",
+   "text": "And here's the terminal, umm, the error it logged during that run."
   },
   {
    "at": "notepad",
-   "text": "The page says your agent has to use the run's tools and context, but only explains that for LangChain, so on Antigravity no UI gets streamed."
+   "text": "So the only setup given is for LangChain, the Antigravity side is missing, and no UI gets streamed."
   },
   {
    "at": "+",

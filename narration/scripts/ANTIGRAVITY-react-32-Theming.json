@@ -3,15 +3,19 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok, the Theming page for Google Antigravity in React, I'm reporting a problem with it."
+   "text": "Ok, the Theming page for Google Antigravity in React, and umm, I'm reporting a problem with it."
   },
   {
    "at": "evidence",
-   "text": "These colors should style whatever UI the agent generates."
+   "text": "These A2UI colors should style whatever UI the agent generates, so, umm, a themed card is what I'd expect to see."
   },
   {
    "at": "ide",
-   "text": "This is my project, uh, the theme code is just as the page has it."
+   "text": "This is my project, uh, the theme code is just as the page has it, nothing changed."
+  },
+  {
+   "at": "versions",
+   "text": "And these are the versions it's on today."
   },
   {
    "at": "demo",
@@ -19,19 +23,31 @@
   },
   {
    "at": "action",
-   "text": "I'm asking for a card with a subscribe button."
+   "text": "I'm asking for a card with a subscribe button and a short bit about the team plan."
+  },
+  {
+   "at": "+",
+   "text": "So that card should come out in these colors."
   },
   {
    "at": "sent",
    "text": "Ok, let it think."
   },
   {
+   "at": "waiting",
+   "text": "Hmm, still going."
+  },
+  {
    "at": "result",
-   "text": "And nothing renders at all, so there's no themed card to look at."
+   "text": "And the reply is empty, nothing renders at all, so there's no themed card to look at."
+  },
+  {
+   "at": "server-error",
+   "text": "And here's the terminal, umm, the error it logged during that run."
   },
   {
    "at": "notepad",
-   "text": "So the theme can't show up anywhere, because the generated UI never renders, and the page never names the agent to use."
+   "text": "So render UI has no renderer, the theme never shows up on anything, and the page never names the Antigravity agent either."
   },
   {
    "at": "+",

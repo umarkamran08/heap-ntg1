@@ -3,23 +3,31 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Alright, this is the Reasoning Messages page, Google Antigravity on React, and I've got a problem to report here."
+   "text": "Alright, this is the Reasoning Messages page, Google Antigravity on React, and umm, I've got a problem to report here."
   },
   {
    "at": "evidence",
-   "text": "So, umm, it talks about models that emit reasoning, but never tells you which model or setting to use for Antigravity."
+   "text": "So, umm, it says some models emit reasoning tokens and they show in the chat, but it never tells you which model or setting to use for Antigravity."
   },
   {
    "at": "evidence#2",
-   "text": "And this agent's backend pulls its model from a common module the docs never publish."
+   "text": "And this agent id points at a backend that builds its model from a common module, uh, that the page never shows you."
   },
   {
    "at": "ide",
-   "text": "Here's my app, the page's frontend code is pasted in as is."
+   "text": "Here's my app, the page's frontend code is pasted in as is, nothing changed."
+  },
+  {
+   "at": "+",
+   "text": "And the second tab is that common module, the one the backend imports."
   },
   {
    "at": "added",
-   "text": "This common module isn't anywhere on the page, I had to copy it over from the showcase."
+   "text": "It isn't anywhere on the page, so, umm, I had to copy it over myself."
+  },
+  {
+   "at": "versions",
+   "text": "And these are the versions it's on today."
   },
   {
    "at": "demo",
@@ -27,19 +35,31 @@
   },
   {
    "at": "action",
-   "text": "I'm asking it to think through a small math problem step by step."
+   "text": "I'm asking it to think through a small math problem step by step, umm, so it should reason first."
+  },
+  {
+   "at": "+",
+   "text": "Seventeen times twenty three, nothing fancy."
   },
   {
    "at": "sent",
    "text": "Ok, it's thinking."
   },
   {
+   "at": "waiting",
+   "text": "Hmm, still going."
+  },
+  {
    "at": "result",
-   "text": "And, uh, no reasoning block shows up, it's just the normal answer."
+   "text": "And, uh, the reasoning doesn't show up the way the page says, it's just the normal answer."
+  },
+  {
+   "at": "server-error",
+   "text": "And here's the terminal, umm, the error it logged during that run."
   },
   {
    "at": "notepad",
-   "text": "So the page says the reasoning should show in the chat, it doesn't, and the model setup it relies on is never published."
+   "text": "So the page says the reasoning should show in the chat, it doesn't, and the backend needs a common module and a model the page never names."
   },
   {
    "at": "+",

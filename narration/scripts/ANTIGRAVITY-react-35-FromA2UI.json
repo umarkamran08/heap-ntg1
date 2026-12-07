@@ -3,19 +3,23 @@
  "segments": [
   {
    "at": "doc",
-   "text": "This is Adopt from A2UI, Antigravity on React, and I've hit a problem with it."
+   "text": "This is Adopt from A2UI, Antigravity on React, and umm, I've hit a problem with it."
   },
   {
    "at": "evidence",
-   "text": "This passes in the airport and arrow components, which should show in the chat."
+   "text": "This passes in the app's components, so the airport and arrow pieces, uh, should render right in the chat."
   },
   {
    "at": "ide",
-   "text": "Ok, my project, with what the page gives."
+   "text": "Ok, my project, with what the page gives, umm, copied in as is."
   },
   {
    "at": "added",
    "text": "The airport and arrow renderers aren't on the page, so these are simple stand-ins I wrote."
+  },
+  {
+   "at": "versions",
+   "text": "And these are the versions I'm on."
   },
   {
    "at": "demo",
@@ -23,19 +27,31 @@
   },
   {
    "at": "action",
-   "text": "I'm asking it to show my flight with the airport and arrow pieces."
+   "text": "I'm asking it to show my flight from SFO to JFK with the airport pieces and an arrow."
+  },
+  {
+   "at": "+",
+   "text": "So those custom components should show up."
   },
   {
    "at": "sent",
    "text": "Ok, it's running."
   },
   {
+   "at": "waiting",
+   "text": "Hmm, still going."
+  },
+  {
    "at": "result",
-   "text": "Uh, none of that UI appears, no airports, no arrow."
+   "text": "Uh, none of that UI appears, no airports, no arrow, the reply is empty or the run fails."
+  },
+  {
+   "at": "server-error",
+   "text": "And here's the terminal, umm, the error it logged during that run."
   },
   {
    "at": "notepad",
-   "text": "So the custom components should render, nothing does, and the page even leaves out an import you need."
+   "text": "So the airport and arrow components should render, but the agent uses its own file tools instead of render UI, so nothing renders."
   },
   {
    "at": "+",

@@ -3,15 +3,19 @@
  "segments": [
   {
    "at": "doc",
-   "text": "So this is the Standard catalog page, Google Antigravity with React, and I'm flagging a problem on it."
+   "text": "So this is the Standard catalog page, Google Antigravity with React, and umm, I'm flagging a problem on it."
   },
   {
    "at": "evidence",
-   "text": "Here the standard catalog gets plugged in, which should give you ready made components."
+   "text": "Here the standard catalog gets plugged in, which should give you ready made components, uh, and the page never says which Antigravity agent to point it at."
   },
   {
    "at": "ide",
-   "text": "Ok, my app, uh, with the page's code copied over."
+   "text": "Ok, my app, uh, with the page's code copied over, and I only added the agent id myself to get this far."
+  },
+  {
+   "at": "versions",
+   "text": "And these are the versions it installed today."
   },
   {
    "at": "demo",
@@ -19,19 +23,31 @@
   },
   {
    "at": "action",
-   "text": "I'll ask it for a comparison table of the plans."
+   "text": "I'll ask it to compare the starter, team and enterprise plans in a table."
+  },
+  {
+   "at": "+",
+   "text": "So, umm, that should come back as a table component."
   },
   {
    "at": "sent",
    "text": "Right, it's on it."
   },
   {
+   "at": "waiting",
+   "text": "Hmm, still waiting."
+  },
+  {
    "at": "result",
-   "text": "But no table component, umm, it's all plain text."
+   "text": "But no table component, umm, the reply is all plain text."
+  },
+  {
+   "at": "server-error",
+   "text": "And here's the terminal, umm, the error it logged during that run."
   },
   {
    "at": "notepad",
-   "text": "So those ready made components never show, the reply is just text, and the page doesn't even say which agent to point it at."
+   "text": "So those ready made components never show, the reply is just text, and the page doesn't even say which agent to use."
   },
   {
    "at": "+",

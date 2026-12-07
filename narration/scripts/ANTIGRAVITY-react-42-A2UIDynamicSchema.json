@@ -3,15 +3,23 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Now the Dynamic Schema page, Google Antigravity on React, and it isn't working."
+   "text": "Now the Dynamic Schema page, Google Antigravity on React, and umm, it isn't working."
   },
   {
    "at": "evidence",
-   "text": "It says that's all the default path needs, so I followed exactly that."
+   "text": "It says that's all the default path needs, so, uh, I followed exactly that and nothing more."
   },
   {
    "at": "ide",
-   "text": "My project here, it's wired just like the page."
+   "text": "My project here, it's wired just like the page, umm, the definitions first."
+  },
+  {
+   "at": "+",
+   "text": "And then the second file, also straight from the doc."
+  },
+  {
+   "at": "versions",
+   "text": "And these are the versions I'm on."
   },
   {
    "at": "demo",
@@ -19,19 +27,31 @@
   },
   {
    "at": "action",
-   "text": "I'm asking for a quick sales dashboard."
+   "text": "I'm asking for a quick sales dashboard with revenue, deals and win rate."
+  },
+  {
+   "at": "+",
+   "text": "That's the example the page itself uses."
   },
   {
    "at": "sent",
    "text": "Alright, it's on it."
   },
   {
+   "at": "waiting",
+   "text": "Hmm, still going."
+  },
+  {
    "at": "result",
-   "text": "No dashboard, uh, the chat shows a render error instead."
+   "text": "No dashboard, uh, the chat shows an A2UI render error instead."
+  },
+  {
+   "at": "server-error",
+   "text": "And here's the terminal, umm, the error it logged during that run."
   },
   {
    "at": "notepad",
-   "text": "So with everything set up like the page says, you get an error in place of the dashboard, so the default path itself is broken."
+   "text": "So with my code exactly like the page, you get a render error in place of the dashboard, so the doc setup itself breaks."
   },
   {
    "at": "+",

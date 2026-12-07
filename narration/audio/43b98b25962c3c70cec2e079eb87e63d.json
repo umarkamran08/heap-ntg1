@@ -1,0 +1,9 @@
+{
+ "text": "No generated UI comes through, it's plain text or a failed run at best.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 5.573,
+ "file": "43b98b25962c3c70cec2e079eb87e63d.mp3",
+ "clip": "ANTIGRAVITY-react-33-Transports",
+ "at": "result"
+}

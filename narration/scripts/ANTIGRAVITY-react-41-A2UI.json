@@ -3,19 +3,23 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so, the A2UI overview page for Google Antigravity on React, and there's a problem on it."
+   "text": "Ok so, the A2UI overview page for Google Antigravity on React, and umm, there's a problem on it."
   },
   {
    "at": "evidence",
-   "text": "It says the frontend renders the agent's schema as cards, rows and badges."
+   "text": "It says the frontend renders the agent's schema as cards, rows, columns and badges, so, umm, a dashboard is what should show."
   },
   {
    "at": "ide",
-   "text": "This is the app, code from the doc in place."
+   "text": "This is the app, the code from the doc in place, umm, just like the page has it."
   },
   {
    "at": "added",
    "text": "This catalog import isn't explained here, I pulled it from the Dynamic Schema page."
+  },
+  {
+   "at": "versions",
+   "text": "And these are the versions it's on today."
   },
   {
    "at": "demo",
@@ -23,19 +27,31 @@
   },
   {
    "at": "action",
-   "text": "I'm asking for a little sales dashboard."
+   "text": "I'm asking for a quick sales dashboard with revenue, deals and win rate."
+  },
+  {
+   "at": "+",
+   "text": "So that should come back as A2UI cards."
   },
   {
    "at": "sent",
    "text": "Ok, it's building something."
   },
   {
+   "at": "waiting",
+   "text": "Hmm, still working on it."
+  },
+  {
    "at": "result",
-   "text": "And no dashboard ever shows up in the chat."
+   "text": "And no dashboard shows up in the chat, the A2UI surface never renders."
+  },
+  {
+   "at": "server-error",
+   "text": "And here's the terminal, umm, the error it logged during that run."
   },
   {
    "at": "notepad",
-   "text": "So the schema should come out as a dashboard, it never renders, and the setup it sends you to on the Dynamic Schema page breaks too."
+   "text": "So the schema should come out as a dashboard, it never renders, and the Dynamic Schema setup the page sends you to breaks too."
   },
   {
    "at": "+",

@@ -7,11 +7,15 @@
   },
   {
    "at": "evidence",
-   "text": "It says A2UI surfaces can be themed with these CSS variables."
+   "text": "It says A2UI surfaces can be themed with these CSS custom properties, so, umm, there should be a styled card to see."
   },
   {
    "at": "ide",
    "text": "So, my app, the CSS and layout straight from the page."
+  },
+  {
+   "at": "+",
+   "text": "And the page file that puts it all together."
   },
   {
    "at": "added",
@@ -22,24 +26,36 @@
    "text": "And the chat from there too."
   },
   {
+   "at": "versions",
+   "text": "And these are the versions I'm on."
+  },
+  {
    "at": "demo",
    "text": "Alright, running it."
   },
   {
    "at": "action",
-   "text": "I'm asking for a flight so there's a card to style."
+   "text": "I'm asking for a United flight from SFO to JFK, so there's a card to style."
+  },
+  {
+   "at": "+",
+   "text": "Two eighty nine, same as the Fixed Schema page."
   },
   {
    "at": "sent",
    "text": "Ok, let's see."
   },
   {
+   "at": "waiting",
+   "text": "Hmm, still going."
+  },
+  {
    "at": "result",
-   "text": "The card appears, but it's blank inside, so there's really nothing styled to see."
+   "text": "The card appears, but it's blank inside, no airline, no airports, no price, so nothing styled to see."
   },
   {
    "at": "notepad",
-   "text": "So the styling has nothing to show, because the card it builds on never gets its data, same as the Fixed Schema page."
+   "text": "So the styling has nothing to show, because the Fixed Schema setup it builds on never binds its data."
   },
   {
    "at": "+",
