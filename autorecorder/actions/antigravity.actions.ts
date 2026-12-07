@@ -10,6 +10,7 @@ import { loadFindings } from '../core/findings';
 import { closeNotepad, openNotepad, typeInNotepad } from '../core/overlays/notepad';
 import { humanizeNote } from '../core/overlays/note-style';
 import { voiceGate } from '../core/voice';
+import { beforeNotepad } from '../core/finding-flow';
 import { waitForUiOrRunEnd } from '../core/run-watch';
 
 /**
@@ -26,6 +27,7 @@ const TYPING = { charDelayMs: 34, jitter: 0.65, thinkChance: 0.05 };
 
 /** Paste the page's finding into Notepad and hold it until the Notepad voice-over ends. */
 async function writeFindingNote(page: Page, note: string, fileName: string): Promise<void> {
+  await beforeNotepad(page); // v2 finding flow only (AUTORECORDER §2c): a server's error terminal before the note
   await voiceGate('notepad');
   mark('notepad');
   await openNotepad(page, fileName);

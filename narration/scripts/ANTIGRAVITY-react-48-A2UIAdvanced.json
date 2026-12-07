@@ -3,19 +3,23 @@
  "segments": [
   {
    "at": "doc",
-   "text": "This is the A2UI Advanced page, Antigravity with React, and it's not behaving."
+   "text": "This is the A2UI Advanced page, Antigravity with React, and umm, it's not behaving."
   },
   {
    "at": "evidence",
-   "text": "It says a second model builds the UI and the data while your progress component shows."
+   "text": "It says a second model builds the UI and the data while your progress component shows, so, umm, that's what should happen here."
   },
   {
    "at": "ide",
-   "text": "Here's my project, with the doc's code."
+   "text": "Here's my project, with the doc's code in it."
   },
   {
    "at": "added",
-   "text": "The catalog's not on this page, I took it from Dynamic Schema."
+   "text": "The catalog's not on this page, umm, I took it from the Dynamic Schema page instead."
+  },
+  {
+   "at": "versions",
+   "text": "And these are the versions I'm on."
   },
   {
    "at": "demo",
@@ -23,11 +27,15 @@
   },
   {
    "at": "action",
-   "text": "I'm asking for the sales dashboard."
+   "text": "I'm asking for the sales dashboard, the example the page uses, so, umm, it should build that with the progress bit first."
   },
   {
    "at": "sent",
    "text": "It's going, give it a bit."
+  },
+  {
+   "at": "waiting",
+   "text": "Hmm, still working on it."
   },
   {
    "at": "result",

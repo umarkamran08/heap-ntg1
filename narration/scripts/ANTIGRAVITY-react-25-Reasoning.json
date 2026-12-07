@@ -3,23 +3,31 @@
  "segments": [
   {
    "at": "doc",
-   "text": "So this one's the Reasoning page for Antigravity on React, and it's not working the way it should."
+   "text": "So this one's the Reasoning page for Antigravity on React, and umm, it's not working the way it should."
   },
   {
    "at": "evidence",
-   "text": "This hook here, the custom suggestions one, umm, it's used but never defined on the page."
+   "text": "This agent id points to a backend that needs a reasoning model, uh, and the page never shows you which one or where it comes from."
   },
   {
-   "at": "evidence#2",
-   "text": "And this agent id points to a backend that needs a module you never get to see."
+   "at": "+",
+   "text": "So you'd have to guess that part."
   },
   {
    "at": "ide",
-   "text": "This is the project, everything from the doc is copied in."
+   "text": "Ok so this is the project, everything from the doc is copied straight in."
   },
   {
    "at": "added",
-   "text": "That suggestions hook wasn't given, so I wrote a tiny stand-in just to get it compiling."
+   "text": "This suggestions file wasn't given, so I wrote a tiny stand-in, umm, just to get it compiling."
+  },
+  {
+   "at": "+",
+   "text": "The rest on screen is the doc's own code."
+  },
+  {
+   "at": "versions",
+   "text": "And these are the versions it's on today."
   },
   {
    "at": "demo",
@@ -27,11 +35,15 @@
   },
   {
    "at": "action",
-   "text": "I'm sending it a question that should make it reason a bit."
+   "text": "I'm sending it a question that should make it reason a bit, umm, something with a few steps to it."
   },
   {
    "at": "sent",
    "text": "Taking a moment, ok."
+  },
+  {
+   "at": "waiting",
+   "text": "Hmm, still going."
   },
   {
    "at": "result",
@@ -39,7 +51,7 @@
   },
   {
    "at": "notepad",
-   "text": "Basically, the page promises a reasoning block, nothing like that renders, and both the hook and the backend model are missing."
+   "text": "Basically, the page says the agent's thinking shows up as a reasoning block, but it just replies in plain text, and the backend needs a reasoning model the page never shows."
   },
   {
    "at": "+",
