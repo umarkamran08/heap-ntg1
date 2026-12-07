@@ -18,6 +18,10 @@
    "text": "Ok so this is the project, everything from the doc is copied straight in."
   },
   {
+   "at": "+",
+   "text": "There's the page itself, umm, and the reasoning block component it uses."
+  },
+  {
    "at": "added",
    "text": "This suggestions file wasn't given, so I wrote a tiny stand-in, umm, just to get it compiling."
   },
@@ -36,6 +40,10 @@
   {
    "at": "action",
    "text": "I'm sending it a question that should make it reason a bit, umm, something with a few steps to it."
+  },
+  {
+   "at": "+",
+   "text": "Seventeen times twenty three, so, uh, it should show its working first."
   },
   {
    "at": "sent",

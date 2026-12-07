@@ -18,6 +18,10 @@
    "text": "The catalog's not on this page, umm, I took it from the Dynamic Schema page instead."
   },
   {
+   "at": "+",
+   "text": "And this progress component is the one the doc shows, umm, it's meant to show while it builds."
+  },
+  {
    "at": "versions",
    "text": "And these are the versions I'm on."
   },
@@ -28,6 +32,10 @@
   {
    "at": "action",
    "text": "I'm asking for the sales dashboard, the example the page uses, so, umm, it should build that with the progress bit first."
+  },
+  {
+   "at": "+",
+   "text": "Revenue, deals and win rate, umm, that kind of dashboard."
   },
   {
    "at": "sent",
