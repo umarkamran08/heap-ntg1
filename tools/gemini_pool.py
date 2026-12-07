@@ -48,7 +48,9 @@ OPENAI_KEY = openai_bridge.openai_key()
 oa_client = httpx.AsyncClient(timeout=httpx.Timeout(120.0, connect=10.0))
 rr = itertools.count()
 # per attempt: give up on a hung upstream fast and try the next key/model (read covers time to first byte)
-client = httpx.AsyncClient(timeout=httpx.Timeout(float(os.getenv("GEMINI_POOL_TIMEOUT", "45")), connect=10.0))
+# HARNESS: 45 -> 30 s (2026-12-07). Run 47693647039: gemini-4-hydrogen and then gemini-3.8-flash both hung
+# to the 45 s ReadTimeout, so Open Generative UI sat 106 s on an empty chat before the third model answered.
+client = httpx.AsyncClient(timeout=httpx.Timeout(float(os.getenv("GEMINI_POOL_TIMEOUT", "30")), connect=10.0))
 cool = {}  # (key index, model) -> time it may be used again
 DELAY_RE = re.compile(rb'"retryDelay":\s*"(\d+(?:\.\d+)?)s"')
 MAX_WAIT = float(os.getenv("GEMINI_POOL_MAX_WAIT", "90"))
