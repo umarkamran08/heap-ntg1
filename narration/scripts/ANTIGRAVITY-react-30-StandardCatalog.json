@@ -39,7 +39,7 @@
   },
   {
    "at": "result",
-   "text": "But no table component, umm, the reply is all plain text."
+   "text": "It just writes a markdown table in the reply, umm, no table component renders."
   },
   {
    "at": "server-error",

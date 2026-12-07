@@ -39,7 +39,7 @@
   },
   {
    "at": "result",
-   "text": "No generated UI comes through, it's plain text or a failed run at best."
+   "text": "It just writes markdown in the reply, umm, no generated UI component renders."
   },
   {
    "at": "server-error",

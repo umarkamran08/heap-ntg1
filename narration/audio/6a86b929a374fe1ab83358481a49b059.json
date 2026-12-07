@@ -1,0 +1,9 @@
+{
+ "text": "It just writes a markdown dashboard in the reply, the A2UI surface never renders.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 5.991,
+ "file": "6a86b929a374fe1ab83358481a49b059.mp3",
+ "clip": "ANTIGRAVITY-react-41-A2UI",
+ "at": "result"
+}
