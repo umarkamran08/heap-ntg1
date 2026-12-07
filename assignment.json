@@ -220,7 +220,7 @@
      "clip": "ANTIGRAVITY-react-01-Quickstart",
      "loom": "https://www.loom.com/share/a8ca119976144db88604edbca659eaf7",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -249,7 +249,7 @@
      "clip": "ANTIGRAVITY-react-15-CopilotChat",
      "loom": "https://www.loom.com/share/63fafed4a8c14c67b089a17df5f013d7",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -279,7 +279,7 @@
      "clip": "ANTIGRAVITY-react-16-CopilotSidebar",
      "loom": "https://www.loom.com/share/9b590d0551d84e20acc9bbed035a7223",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -309,7 +309,7 @@
      "clip": "ANTIGRAVITY-react-17-CopilotPopup",
      "loom": "https://www.loom.com/share/7354963fcc1049ecb00984199ff5de40",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -339,7 +339,7 @@
      "clip": "ANTIGRAVITY-react-18-ChatControls",
      "loom": "https://www.loom.com/share/316ecbd4aa3e4a7b8a3d669658b97c93",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -370,7 +370,7 @@
      "clip": "ANTIGRAVITY-react-36-CSSCustomization",
      "loom": "https://www.loom.com/share/1f58a1aa81c742af970b200f970a2053",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -400,7 +400,7 @@
      "clip": "ANTIGRAVITY-react-37-Slots",
      "loom": "https://www.loom.com/share/1ec57727818142ee968ee558c438aeec",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -428,7 +428,7 @@
      "clip": "ANTIGRAVITY-react-38-MarkdownRendering",
      "loom": "https://www.loom.com/share/5186ba32017646da989871d574eb1b54",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -458,7 +458,7 @@
      "clip": "ANTIGRAVITY-react-39-HeadlessUI",
      "loom": "https://www.loom.com/share/f69ac4ef652b4622a493c31e3b398e66",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -490,7 +490,7 @@
      "clip": "ANTIGRAVITY-react-40-ReasoningMessages",
      "loom": "https://www.loom.com/share/d71bc83631764c2a8f443c3229badbf2",
      "narration": "narration/scripts/ANTIGRAVITY-react-40-ReasoningMessages.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -504,7 +504,7 @@
     "evidence": [
      {
       "text": "Some models (like gpt-6-luna) emit reasoning tokens",
-      "caption": "Promises reasoning; the Code tab backend needs the unpublished agents._common.REASONING_MODEL (FINDINGS.md #61)"
+      "caption": "Promises reasoning; the Code tab backend needs agents._common.REASONING_MODEL, not shown on the page, and no model is named (FINDINGS.md #61)"
      },
      {
       "text": "const AGENT_ID = \"reasoning-default\";",
@@ -515,7 +515,7 @@
      "page says reasoning models emit reasoning tokens and copilotkit shows them in the chat",
      "ran it, the reasoning doesnt show up the way the page says",
      "backend reasoning.py takes reasoning_model and builds from agents._common",
-     "that module isnt published anywhere so u dont know which model to use"
+     "that module isnt shown on the page and no model is named so u dont know which model to use"
     ]
    }
   },
@@ -539,7 +539,7 @@
      "clip": "ANTIGRAVITY-react-23-MultimodalAttachments",
      "loom": "https://www.loom.com/share/7e3d47cd217141eba7eb04e754896af0",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -568,7 +568,7 @@
      "text": "Voice - JS",
      "clip": "ANTIGRAVITY-react-24-Voice",
      "loom": "https://www.loom.com/share/d9ed3c67e03940898f696e1f9ed5a423",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -591,7 +591,7 @@
     64
    ],
    "notes": [
-    "Issue: no reasoning block renders; useReasoningCustomSuggestions is never defined."
+    "Issue: no reasoning block renders; the page never names a Gemini reasoning model."
    ],
    "block": null,
    "links": [
@@ -600,7 +600,7 @@
      "clip": "ANTIGRAVITY-react-25-Reasoning",
      "loom": "https://www.loom.com/share/da284a4c171043758c2aff0b57cf715f",
      "narration": "narration/scripts/ANTIGRAVITY-react-25-Reasoning.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -613,19 +613,14 @@
     "level": 1,
     "evidence": [
      {
-      "text": "useReasoningCustomSuggestions();",
-      "caption": "Never defined: the only suggestions.ts shown defines the default hook (FINDINGS.md #64)"
-     },
-     {
       "text": "const AGENT_ID = \"reasoning-custom\";",
-      "caption": "Backed by reasoning.py, which needs the unpublished agents._common.REASONING_MODEL"
+      "caption": "Backed by reasoning.py, which needs agents._common.REASONING_MODEL, not shown on the page (FINDINGS.md #64)"
      }
     ],
     "note": [
      "reasoning page says the agents thinking shows up as a reasoning block",
      "with the antigravity agent the chat replies in plain text, no reasoning block renders",
-     "usereasoningcustomsuggestions is imported but never defined, only the default hook is shown",
-     "backend reasoning.py needs reasoning_model from agents._common, not published"
+     "backend reasoning.py needs reasoning_model from agents._common, not shown on the page"
     ]
    }
   },
@@ -649,7 +644,7 @@
      "clip": "ANTIGRAVITY-react-26-ThreadsDrawer",
      "loom": "https://www.loom.com/share/09b2a6ecf64e41b2ac77456b521b1371",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -678,7 +673,7 @@
      "text": "Headless Threads - JS",
      "clip": "ANTIGRAVITY-react-27-HeadlessThreads",
      "loom": "https://www.loom.com/share/fc5f56cca42e43178cb66db2b98f7363",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -712,7 +707,7 @@
      "clip": "ANTIGRAVITY-react-02-FrontendTools",
      "loom": "https://www.loom.com/share/fcf8f871e437441999d81e91303b8088",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -742,7 +737,7 @@
      "clip": "ANTIGRAVITY-react-19-ComponentsAsTools",
      "loom": "https://www.loom.com/share/6e039c5c2f2241ffacd6663f0713ee51",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -772,7 +767,7 @@
      "clip": "ANTIGRAVITY-react-08-ToolRendering",
      "loom": "https://www.loom.com/share/483e2b1a48674c80ad8c3e72323a0433",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -833,7 +828,7 @@
      "clip": "ANTIGRAVITY-react-10-Components",
      "loom": "https://www.loom.com/share/234fdf54787643339ca2c6c3afd632cb",
      "narration": "narration/scripts/ANTIGRAVITY-react-10-Components.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -886,7 +881,7 @@
      "clip": "ANTIGRAVITY-react-28-Surfaces",
      "loom": "https://www.loom.com/share/0dbb99cfad574e85a612b818859db301",
      "narration": "narration/scripts/ANTIGRAVITY-react-28-Surfaces.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -934,7 +929,7 @@
      "clip": "ANTIGRAVITY-react-29-Catalogs",
      "loom": "https://www.loom.com/share/6913862ce7104d9cb4d49e076171d61d",
      "narration": "narration/scripts/ANTIGRAVITY-react-29-Catalogs.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -985,7 +980,7 @@
      "clip": "ANTIGRAVITY-react-30-StandardCatalog",
      "loom": "https://www.loom.com/share/3ffae6de5f6947ccabfa4e3005503615",
      "narration": "narration/scripts/ANTIGRAVITY-react-30-StandardCatalog.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -999,7 +994,7 @@
     "evidence": [
      {
       "text": "generativeUI={{ ui: standardUI }}",
-      "caption": "render_ui has no renderer (FINDINGS.md #90)"
+      "caption": "Reply is text only, no component (FINDINGS.md #90)"
      }
     ],
     "note": [
@@ -1033,7 +1028,7 @@
      "clip": "ANTIGRAVITY-react-31-StateAndActions",
      "loom": "https://www.loom.com/share/373f482de441430b846576018be0a325",
      "narration": "narration/scripts/ANTIGRAVITY-react-31-StateAndActions.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1084,7 +1079,7 @@
      "clip": "ANTIGRAVITY-react-32-Theming",
      "loom": "https://www.loom.com/share/7191094ddd4a487c85f9ca7ee613bda8",
      "narration": "narration/scripts/ANTIGRAVITY-react-32-Theming.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1132,7 +1127,7 @@
      "clip": "ANTIGRAVITY-react-33-Transports",
      "loom": "https://www.loom.com/share/4f225feb8cbf40bab83526f1e7d39d17",
      "narration": "narration/scripts/ANTIGRAVITY-react-33-Transports.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1146,7 +1141,7 @@
     "evidence": [
      {
       "text": "For a LangChain Python agent, add CopilotKitMiddleware.",
-      "caption": "render_ui has no renderer (FINDINGS.md #95)"
+      "caption": "Reply is text only, no component (FINDINGS.md #95)"
      }
     ],
     "note": [
@@ -1180,7 +1175,7 @@
      "clip": "ANTIGRAVITY-react-34-MarkdownMode",
      "loom": "https://www.loom.com/share/3c2a512e181e461ba9215e5ecb78a52f",
      "narration": "narration/scripts/ANTIGRAVITY-react-34-MarkdownMode.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1194,7 +1189,7 @@
     "evidence": [
      {
       "text": "Any other agent needs one thing: put the run's context entries into its system prompt.",
-      "caption": "render_ui has no renderer (FINDINGS.md #97)"
+      "caption": "Run fails or the reply is text only, no component (FINDINGS.md #97)"
      }
     ],
     "note": [
@@ -1219,7 +1214,7 @@
     100
    ],
    "notes": [
-    "Issue: render_ui renders nothing on Antigravity; no Airport/Arrow UI."
+    "Issue: the run fails, no Airport/Arrow UI; the agent uses built-in file tools instead of render_ui."
    ],
    "block": null,
    "links": [
@@ -1228,7 +1223,7 @@
      "clip": "ANTIGRAVITY-react-35-FromA2UI",
      "loom": "https://www.loom.com/share/fc47e311da6947d0890c9339438c88fd",
      "narration": "narration/scripts/ANTIGRAVITY-react-35-FromA2UI.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1242,13 +1237,13 @@
     "evidence": [
      {
       "text": "generativeUI={{ ui: appUI }}",
-      "caption": "render_ui gives nothing on Antigravity (FINDINGS.md #99)"
+      "caption": "Run fails; the agent uses built-in file tools instead of render_ui (FINDINGS.md #99, #40)"
      }
     ],
     "note": [
      "adopt from a2ui page says the airport and arrow components render in the chat",
      "asked for my flight sfo to jfk, the reply is empty or the run fails, no airport or arrow ui shows",
-     "render_ui gives nothing on antigravity, same as the components and surfaces page"
+     "the agent uses its built in file tools instead of render_ui, so nothing renders"
     ]
    }
   },
@@ -1275,7 +1270,7 @@
      "clip": "ANTIGRAVITY-react-41-A2UI",
      "loom": "https://www.loom.com/share/267d671af83a4ee58d3a0cebaef4cabc",
      "narration": "narration/scripts/ANTIGRAVITY-react-41-A2UI.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1322,7 +1317,7 @@
      "clip": "ANTIGRAVITY-react-42-A2UIDynamicSchema",
      "loom": "https://www.loom.com/share/0d24326fbe384151a66b221e46838f27",
      "narration": "narration/scripts/ANTIGRAVITY-react-42-A2UIDynamicSchema.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1369,7 +1364,7 @@
      "clip": "ANTIGRAVITY-react-43-A2UIFixedSchema",
      "loom": "https://www.loom.com/share/289222bbe45b4b83a627cfcbe34153d8",
      "narration": "narration/scripts/ANTIGRAVITY-react-43-A2UIFixedSchema.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1416,7 +1411,7 @@
      "clip": "ANTIGRAVITY-react-47-A2UIStyling",
      "loom": "https://www.loom.com/share/a3293d5dead441538c93424d78019036",
      "narration": "narration/scripts/ANTIGRAVITY-react-47-A2UIStyling.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1463,7 +1458,7 @@
      "clip": "ANTIGRAVITY-react-48-A2UIAdvanced",
      "loom": "https://www.loom.com/share/a5d6700052634f0c9cce827e2d6ac38e",
      "narration": "narration/scripts/ANTIGRAVITY-react-48-A2UIAdvanced.json",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1508,7 +1503,7 @@
      "clip": "ANTIGRAVITY-react-44-JSONRender",
      "loom": "https://www.loom.com/share/10414afb4f874d28b15aff329f7bb74d",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1538,7 +1533,7 @@
      "clip": "ANTIGRAVITY-react-45-Hashbrown",
      "loom": "https://www.loom.com/share/93068b849d154871b8941fc7bed12ea7",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1570,7 +1565,7 @@
      "clip": "ANTIGRAVITY-react-11-McpApps",
      "loom": "https://www.loom.com/share/1757f40c6e004909ac6c1f6ee3214af9",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "unpredictable": [
@@ -1634,7 +1629,7 @@
      "clip": "ANTIGRAVITY-react-06-SharedState",
      "loom": "https://www.loom.com/share/676cbb29e98942c9ab5f20abc2a1fd1d",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1663,7 +1658,7 @@
      "text": "Render agent state in your app - JS",
      "clip": "ANTIGRAVITY-react-20-RenderingInApp",
      "loom": "https://www.loom.com/share/2938bca5fd3a4fae8e4edfac9222c335",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1716,7 +1711,7 @@
      "clip": "ANTIGRAVITY-react-21-AgentReadonlyContext",
      "loom": "https://www.loom.com/share/142673ec59cb4c9f8186c6c7b13aaf6a",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1753,7 +1748,7 @@
      "clip": "ANTIGRAVITY-react-03-HumanInTheLoop",
      "loom": "https://www.loom.com/share/fea67a31a2364e8f99c532c63aa81dc9",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1815,7 +1810,6 @@
    "status": "✅",
    "findings": [
     84,
-    85,
     86
    ],
    "notes": [
@@ -1828,7 +1822,7 @@
      "clip": "ANTIGRAVITY-react-22-GovernedActions",
      "loom": "https://www.loom.com/share/fd56b9ac8a5d439588468b8742318206",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1858,7 +1852,7 @@
      "clip": "ANTIGRAVITY-react-13-WebMCP",
      "loom": "https://www.loom.com/share/978af2f16e034a789106528880bf8312",
      "narration": null,
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1889,7 +1883,7 @@
      "text": "Sub-Agents - JS",
      "clip": "ANTIGRAVITY-react-12-SubAgents",
      "loom": "https://www.loom.com/share/dc74d494fbe14dc3803ae16bdbb92eeb",
-     "filmed": "2026-12-07"
+     "filmed": "2026-12-06"
     }
    ],
    "review": {
@@ -1907,9 +1901,7 @@
    "docPath": "inspector",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [
-    35
-   ],
+   "findings": [],
    "notes": [],
    "block": null,
    "links": [
