@@ -43,7 +43,7 @@
   },
   {
    "at": "result",
-   "text": "It just writes a markdown dashboard in the reply, the A2UI surface never renders."
+   "text": "Whatever the reply is, text, tool calls or an error, umm, no A2UI dashboard renders."
   },
   {
    "at": "server-error",
