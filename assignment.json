@@ -4,14 +4,14 @@
  "repo": "Antigravity-react",
  "docBase": "https://docs.copilotkit.ai/google-antigravity/",
  "versions": {
-  "@copilotkit/react-core": "1.90.2",
-  "@copilotkit/runtime": "1.90.2",
+  "@copilotkit/react-core": "1.91.0",
+  "@copilotkit/runtime": "1.91.0",
   "@ag-ui/client": "1.0.5",
   "next": "16.4.5",
   "react": "19.3.0",
   "google-antigravity": "0.1.24",
   "ag-ui-antigravity": "0.2.1",
-  "fastapi": "0.165.0",
+  "fastapi": "0.165.2",
   "uvicorn": "0.55.0",
   "copilotkit": "4.33.1"
  },
