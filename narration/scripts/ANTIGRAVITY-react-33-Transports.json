@@ -27,7 +27,7 @@
   },
   {
    "at": "+",
-   "text": "That should stream back as generated UI."
+   "text": "That should stream back as generated UI, umm, a proper table, since the run's tools and context are supposed to be wired through."
   },
   {
    "at": "sent",
