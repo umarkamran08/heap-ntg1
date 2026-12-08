@@ -18,6 +18,10 @@
    "text": "The airport and arrow renderers aren't on the page, so these are simple stand-ins I wrote."
   },
   {
+   "at": "+",
+   "text": "Everything else in this file is the doc's own code."
+  },
+  {
    "at": "added#2",
    "text": "And the agent id on the chat, umm, the page never names it, so I added that one too."
   },
