@@ -132,6 +132,13 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 
 ## 2026-11-29 (generative-ui/mcp-apps, inspector, telemetry)
 
+## 2026-12-09 (webmcp, inspector, community-frameworks, learning)
+
+- webmcp: HIGH code, structure (+113 / -127)
+- community-frameworks: LOW prose (+5 / -1)
+- inspector: LOW prose (+11 / -6)
+- learning: MEDIUM structure (+10 / -5)
+
 ## 2026-12-06 (webmcp, human-in-the-loop/useInterrupt, human-in-the-loop/headless, generative-ui/open-generative-ui, human-in-the-loop/governed-actions, multimodal-attachments, prebuilt-components/copilot-threads-drawer, shared-state/agent-readonly)
 
 - human-in-the-loop/useInterrupt: MEDIUM structure, banner (+1 / -1)

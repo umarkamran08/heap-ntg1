@@ -1,5 +1,5 @@
 "use client";
-// HARNESS: the "Expose every tool" section. OrderSearch (webmcp annotations) and DeleteOrder
+// HARNESS: the "Expose every tool" section. OrderSearch (webmcp: true) and DeleteOrder
 // (webmcp: false) under a provider with defaultWebMCPTools. Not recorded (no WebMCP flag in the
 // recorder's browser); kept so the section's code runs.
 import { CopilotSidebar } from "@copilotkit/react-core/v2";

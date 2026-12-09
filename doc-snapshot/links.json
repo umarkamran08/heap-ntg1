@@ -1,6 +1,6 @@
 {
  "root": "google-antigravity",
- "savedAt": "2026-12-06",
+ "savedAt": "2026-12-09",
  "pages": {
   "/google-antigravity/prebuilt-components/sidebar": [
    "/google-antigravity/custom-look-and-feel/slots",
@@ -324,6 +324,7 @@
    "/google-antigravity/frontend-tools",
    "/google-antigravity/generative-ui/components",
    "/google-antigravity/headless-threads",
+   "/google-antigravity/intelligence/learned-skills",
    "/google-antigravity/intelligence/overview",
    "/google-antigravity/intelligence/quickstart",
    "/google-antigravity/learning",
