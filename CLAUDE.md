@@ -19,7 +19,7 @@ Docs QA harness for CopilotKit + Google Antigravity (react): https://docs.copilo
 
 ## This repo
 
-- GitHub: `MMMustafakamran/heap-ntg1` (branch `main`).
+- GitHub: `umarkamran08/heap-ntg1` (branch `main`).
 - Ports (never 3000 / 8000):
   - **3040**: frontend (Next.js; runtime at /api/copilotkit)
   - **8040**: quickstart agent (main.py)
