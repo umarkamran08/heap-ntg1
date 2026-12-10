@@ -4,6 +4,8 @@ import { getGlobalCursorPos, humanGlide, idleNudge, sleep, smoothWheelBurst } fr
 import { rand } from './overlays/human';
 import { checkpoint, keyframe, keyframeNow, mark, probeText } from './timeline';
 import { voiceGate, voiceHoldMs } from './voice';
+import { frameInset, isLookB } from './look';
+import { holdWithMotion } from './overlays/hold-motion';
 
 /**
  * Doc evidence in the doc step (error clips: doc → highlight → IDE → demo → Notepad).
@@ -138,6 +140,18 @@ export async function highlightDocEvidenceV2(page: Page, items: DocEvidenceItem[
       // fire-and-forget after the hold landed once the next spot had cleared it (heap-ntg2, 2026-12-08).
       const shotAt = until - 1000;
       let shot = false;
+      if (isLookB()) {
+        // Look B (core/look.ts): slow sweeps under the text / small loops near it instead of nudges.
+        await holdWithMotion(page, shotAt);
+        const sel = await page.evaluate(() => (window.getSelection()?.toString() ?? '').trim().length).catch(() => 0);
+        if (!sel) {
+          console.warn('   ⚠️ v2: evidence selection gone before the keyframe, selecting again');
+          await dragSelect(page, target, item.text).catch(() => false);
+        }
+        await keyframeNow('evidence');
+        await holdWithMotion(page, until);
+        continue;
+      }
       while (Date.now() < until) {
         if (!shot && Date.now() >= shotAt) {
           shot = true;
@@ -231,7 +245,7 @@ async function jumpViaToc(page: Page, target: Locator, dist: number): Promise<vo
       const id = best.id;
       const links = (Array.from(document.querySelectorAll('a[href="#' + CSS.escape(id) + '"]')) as HTMLElement[]).filter((a) => {
         const r = a.getBoundingClientRect();
-        return r.width > 0 && r.height > 0 && r.top > 70 && r.bottom < window.innerHeight - 50 && !best!.contains(a);
+        return r.width > 0 && r.height > 0 && r.top > 70 + ((window as any).__arTopInset || 0) && r.bottom < window.innerHeight - 50 && !best!.contains(a);
       });
       links.sort((a, b) => b.getBoundingClientRect().left - a.getBoundingClientRect().left); // the right-hand TOC
       const a = links[0];
@@ -264,7 +278,7 @@ async function clickDocTab(page: Page, label: string, strict = false, fast = fal
   if (strict && (await tab.getAttribute('aria-selected').catch(() => null)) === 'true') return;
   // Tab scrolled off screen: wheel it into view first (a click there would land on nothing).
   const vh = page.viewportSize()?.height ?? 900;
-  if (box.y < 60 || box.y + box.height > vh - 30) {
+  if (box.y < 60 + frameInset() || box.y + box.height > vh - (isLookB() ? 60 : 30)) {
     await wheelIntoView(page, tab, undefined, fast);
     box = (await tab.boundingBox().catch(() => null)) ?? box;
   }
@@ -407,7 +421,10 @@ async function wheelBurst(page: Page, delta: number, fast = false): Promise<void
  */
 async function wheelIntoView(page: Page, target: Locator, text?: string, fast = false): Promise<void> {
   const vh = page.viewportSize()?.height ?? 900;
-  const mid = vh * 0.5;
+  // Look B: the page sits between the window frame and the taskbar; aim at the middle of that band.
+  const top = frameInset();
+  const low = isLookB() ? 60 : 30;
+  const mid = isLookB() ? (top + vh - 48) / 2 : vh * 0.5;
   let lastPageY: number | null = null;
   let stalls = 0;
   let retried = false;
@@ -417,7 +434,7 @@ async function wheelIntoView(page: Page, target: Locator, text?: string, fast = 
     const { textY, inner } = await scrollInfo(target, text);
     const ty = textY ?? box.y + Math.min(box.height, 120) / 2;
     // 1. The box is on screen but the line is scrolled away inside it: wheel over the box.
-    if (inner && inner.top > 60 && inner.bottom < vh - 30 && (ty < inner.top + 24 || ty > inner.bottom - 24)) {
+    if (inner && inner.top > 60 + top && inner.bottom < vh - low && (ty < inner.top + 24 || ty > inner.bottom - 24)) {
       const cx = inner.left + Math.min(220, (inner.right - inner.left) / 2);
       const cy = (inner.top + inner.bottom) / 2;
       const { x, y } = getGlobalCursorPos();
@@ -431,7 +448,7 @@ async function wheelIntoView(page: Page, target: Locator, text?: string, fast = 
     const off = anchor - mid;
     if (Math.abs(off) < 140) break;
     // Page already at its top or bottom: the line can't get closer to the middle, stop wheeling.
-    if (lastPageY !== null && Math.abs(anchor - lastPageY) < 4 && anchor > 70 && anchor < vh - 30) break;
+    if (lastPageY !== null && Math.abs(anchor - lastPageY) < 4 && anchor > 70 + top && anchor < vh - low) break;
     // v2 (fast): two bursts in a row that moved nothing: the wheel point scrolls nothing, stop (never loop).
     stalls = lastPageY !== null && Math.abs(anchor - lastPageY) < 4 ? stalls + 1 : 0;
     if (fast && stalls >= 2) {
@@ -574,12 +591,19 @@ async function textCentreY(target: Locator, text: string): Promise<number | null
  * plain doc-code selection on clips without evidence.
  */
 export async function dragSelect(page: Page, target: Locator, text: string): Promise<boolean> {
-  const pts = await locateText(target, text);
+  let pts = await locateText(target, text);
   const vh = page.viewportSize()?.height ?? 900;
   // Never drag at a guess: a miss selects whatever is under the cursor (the docs banner, prose).
-  if (!pts || pts.sy < 70 || pts.ey > vh - 30) {
+  // Look B: the window frame covers the top 88 px and the taskbar the bottom 48.
+  if (!pts || pts.sy < 70 + frameInset() || pts.ey > vh - (isLookB() ? 60 : 30)) {
     console.warn(`   ⚠️ Text not on screen on ${page.url()}, not selecting: "${text.slice(0, 80)}"`);
     return false;
+  }
+  // Look B (core/look.ts): now and then the whole lines (a superset of the text, so it is still
+  // covered), and ~40% of drags run from the end back to the start.
+  if (isLookB()) {
+    if (rand() < 0.35) pts = (await lineSpan(target, text)) ?? pts;
+    if (rand() < 0.4) return dragSelectBackward(page, text, pts);
   }
   // A hand lands a few px before the first glyph and lets go a little past the
   // last one; now and then it runs a word too far and pulls back.
@@ -611,4 +635,96 @@ export async function dragSelect(page: Page, target: Locator, text: string): Pro
     await page.mouse.up();
   }
   return true;
+}
+
+/** Look B: the same drag, from just past the last glyph back to just before the first. */
+async function dragSelectBackward(page: Page, text: string, pts: TextSpan): Promise<boolean> {
+  const after = 1 + rand() * 6;
+  const before = 2 + rand() * 4;
+  await humanGlide(page, pts.ex + after, pts.ey);
+  await sleep(300 + rand() * 300);
+  await page.mouse.down();
+  await humanGlide(page, pts.sx - before, pts.sy, undefined, { drag: true });
+  await sleep(120);
+  await page.mouse.up();
+  const covered = await page
+    .evaluate((want) => {
+      const got = (window.getSelection()?.toString() ?? '').replace(/\s+/g, ' ');
+      return got.includes(want.replace(/\s+/g, ' ').trim());
+    }, text)
+    .catch(() => true);
+  if (!covered) {
+    await humanGlide(page, pts.ex + 1, pts.ey);
+    await page.mouse.down();
+    await humanGlide(page, pts.sx - 1, pts.sy, undefined, { drag: true });
+    await sleep(120);
+    await page.mouse.up();
+  }
+  return true;
+}
+
+/**
+ * Look B: the evidence text widened to the first glyph of its first visual line and the last glyph
+ * of its last (leading/trailing spaces skipped), as a hand selecting whole lines does. Always a
+ * superset of the text. Null when the text is not found.
+ */
+async function lineSpan(target: Locator, text: string): Promise<TextSpan | null> {
+  // Plain loops only: tsx's `__name` helper does not exist inside the page.
+  return target
+    .evaluate((el, needle) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes: Text[] = [];
+      let full = '';
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        nodes.push(n as Text);
+        full += (n as Text).data;
+      }
+      let flat = '';
+      const map: number[] = [];
+      for (let i = 0; i < full.length; i++) {
+        const ws = /\s/.test(full[i]);
+        if (ws && flat.endsWith(' ')) continue;
+        flat += ws ? ' ' : full[i];
+        map.push(i);
+      }
+      const want = needle.replace(/\s+/g, ' ').trim();
+      const fat = flat.indexOf(want);
+      if (fat < 0) return null;
+      // Char index -> (node, offset), so each glyph's box is one Range.
+      const nodeOf: number[] = [];
+      const offOf: number[] = [];
+      for (let ni = 0; ni < nodes.length; ni++) for (let o = 0; o < nodes[ni].data.length; o++) { nodeOf.push(ni); offOf.push(o); }
+      const range = document.createRange();
+      const a0 = map[fat];
+      const z0 = map[fat + want.length - 1];
+      range.setStart(nodes[nodeOf[a0]], offOf[a0]);
+      range.setEnd(nodes[nodeOf[a0]], offOf[a0] + 1);
+      const ra = range.getBoundingClientRect();
+      range.setStart(nodes[nodeOf[z0]], offOf[z0]);
+      range.setEnd(nodes[nodeOf[z0]], offOf[z0] + 1);
+      const rz = range.getBoundingClientRect();
+      if (!(ra.width > 0 && ra.height > 0 && rz.width > 0 && rz.height > 0)) return null;
+      let sBox: DOMRect = ra;
+      let eBox: DOMRect = rz;
+      for (let i = a0 - 1, k = 0; i >= 0 && k < 400; i--, k++) {
+        if (full[i] === '\n') break;
+        range.setStart(nodes[nodeOf[i]], offOf[i]);
+        range.setEnd(nodes[nodeOf[i]], offOf[i] + 1);
+        const r = range.getBoundingClientRect();
+        if (!(r.width > 0 && r.height > 0)) continue;
+        if (Math.abs(r.top - ra.top) > 3) break;
+        if (!/\s/.test(full[i])) sBox = r;
+      }
+      for (let i = z0 + 1, k = 0; i < full.length && k < 400; i++, k++) {
+        if (full[i] === '\n') break;
+        range.setStart(nodes[nodeOf[i]], offOf[i]);
+        range.setEnd(nodes[nodeOf[i]], offOf[i] + 1);
+        const r = range.getBoundingClientRect();
+        if (!(r.width > 0 && r.height > 0)) continue;
+        if (Math.abs(r.top - rz.top) > 3) break;
+        if (!/\s/.test(full[i])) eBox = r;
+      }
+      return { sx: sBox.left + 1, sy: sBox.top + sBox.height / 2, ex: eBox.right - 1, ey: eBox.top + eBox.height / 2 };
+    }, text)
+    .catch(() => null);
 }

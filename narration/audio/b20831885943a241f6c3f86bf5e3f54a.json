@@ -1,0 +1,11 @@
+{
+ "text": "And in the terminal, this is the error it logged for that run.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 5.581,
+ "file": "b20831885943a241f6c3f86bf5e3f54a.mp3",
+ "clip": "ANTIGRAVITY-react-28-Surfaces",
+ "at": "server-error",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

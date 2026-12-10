@@ -38,8 +38,13 @@ import { between, jitter, pause, seedTake } from './overlays/human';
 import { carryCursorToNextPage, clickTaskbarApp, ensureOverlays, IDE_ROUTE_PATH, installOverlayInitScript, TERMINAL_ROUTE_PATH } from './overlays/taskbar';
 import { timeoutsFor } from './timeouts';
 import { docEvidenceFor, dragSelect, highlightDocEvidence, highlightDocEvidenceV2, travelTo, type DocEvidenceItem } from './doc-evidence';
-import { ALSO_END_MARK, ALSO_MARK, alsoEnd, armAlso, armBeforeNotepad, beforeNotepadRan, isFlowV2, runAlso, setAlsoEnd, setFindingFlow, setV2TailCut, SERVER_ERROR_MARK, v2TailCut, setFindingShape, setV2LoadError, isV2BuildLoadError } from './finding-flow';
+import { ALSO_END_MARK, ALSO_MARK, alsoEnd, armAlso, armBeforeNotepad, beforeNotepad, beforeNotepadRan, isFlowV2, runAlso, setAlsoEnd, setFindingFlow, setV2TailCut, SERVER_ERROR_MARK, v2TailCut, setFindingShape, setV2LoadError, isV2BuildLoadError } from './finding-flow';
 import { type ActionContext, type PageRecordConfig, type RecorderTimeouts } from './types';
+import { isLookB, setLook } from './look';
+import { clickFrameTab, frameShown, installLookB } from './overlays/look-b';
+import { holdWithMotion } from './overlays/hold-motion';
+import { copilotkitLines, frontendDirFor, frontendLogLines, siblingTabs, treeExtras } from './ide/look-b';
+import { type IdeLookB } from './ide/generator';
 
 /** Optional repo hook: readies the demo off camera while the doc and IDE play (React Native: cold-starts the app on the page). */
 const prepareDemo = (repoActions as unknown as { prepareDemo?: (config: PageRecordConfig, root: string) => Promise<void> }).prepareDemo;
@@ -182,7 +187,8 @@ export async function dragSelectDocCode(
   // Plain loops only: tsx's `__name` helper does not exist inside the page.
   const text = await target
     .evaluate((el) => {
-      const limit = Math.min(window.innerHeight - 40, 1010);
+      const inset = (window as any).__arTopInset || 0; // look B: the window frame's height, else 0
+      const limit = Math.min(window.innerHeight - (inset ? 60 : 40), 1010);
       const box = el.getBoundingClientRect();
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       const nodes: Text[] = [];
@@ -222,7 +228,7 @@ export async function dragSelectDocCode(
           if (!picked.length) continue;
           break;
         }
-        if (rect.top < 70) {
+        if (rect.top < 70 + inset) {
           if (!picked.length) continue; // under the sticky header: start lower
           break;
         }
@@ -575,7 +581,7 @@ export class RecordingEngine {
    * identical launch flags, viewport and colour scheme — a terminal clip that
    * differed in any of those would cut against the rest of the suite.
    */
-  private async openStage(warmUrl?: string, docStorage?: Record<string, string>, fakeMicWav?: string): Promise<{
+  private async openStage(warmUrl?: string, docStorage?: Record<string, string>, fakeMicWav?: string, lookB?: { demoOrigin: string }): Promise<{
     browser: Browser;
     context: BrowserContext;
     page: Page;
@@ -598,6 +604,8 @@ export class RecordingEngine {
 
     // Taskbar and cursor on the first frame of every navigation (no pop-in after load).
     await installOverlayInitScript(context);
+    // Look B (core/look.ts): its own second init script (window frame, taskbar style); none otherwise.
+    if (lookB) await installLookB(context, lookB);
 
     // A page's `docStorage` (e.g. the docs site's persisted framework tab) is in place before the
     // first script of every page runs, warm-up included.
@@ -727,7 +735,7 @@ export class RecordingEngine {
     // Press a few px before the first glyph of the first line.
     await humanGlide(page, first.x - (2 + between(0, 4)), first.y + first.height / 2);
     await sleep(between(60, 140));
-    await page.evaluate(`(function(){var c=document.getElementById('playwright-virtual-mouse');if(c)c.style.transform='translate(-4px, -2px) scale(0.9)';})()`).catch(() => {});
+    if (!isLookB()) await page.evaluate(`(function(){var c=document.getElementById('playwright-virtual-mouse');if(c)c.style.transform='translate(-4px, -2px) scale(0.9)';})()`).catch(() => {});
     await paint(from);
 
     // Drag down: one visual step per line, faster on long ranges, a little
@@ -755,7 +763,7 @@ export class RecordingEngine {
 
     // Release, and leave the cursor resting on the selection.
     await sleep(between(50, 110));
-    await page.evaluate(`(function(){var c=document.getElementById('playwright-virtual-mouse');if(c)c.style.transform='translate(-4px, -2px) scale(1)';})()`).catch(() => {});
+    if (!isLookB()) await page.evaluate(`(function(){var c=document.getElementById('playwright-virtual-mouse');if(c)c.style.transform='translate(-4px, -2px) scale(1)';})()`).catch(() => {});
     return Date.now() - started;
   }
 
@@ -917,6 +925,21 @@ export class RecordingEngine {
    */
   private withVersionsTab(tabs: IdeTabConfig[]): IdeTabConfig[] {
     const isVersions = (t: IdeTabConfig) => basename(t.filePath.split('\\').join('/')) === 'VERSIONS.md';
+    // Look B (core/look.ts): the repo's real frontend package.json instead of VERSIONS.md, its
+    // `@copilotkit/*` dependency lines drag-selected under the same `versions` mark. No such file: VERSIONS.md.
+    if (isLookB()) {
+      const fe = frontendDirFor(this.rootDir, tabs[0].filePath);
+      const rel = fe ? `${fe}/package.json` : null;
+      const span = rel ? copilotkitLines(readFileSync(join(this.rootDir, rel), 'utf-8')) : null;
+      if (rel && span) {
+        const code = tabs.filter((t) => !isVersions(t) && t.filePath.split('\\').join('/') !== rel);
+        if (code.length) {
+          console.log(`   📋 Look B: ${rel} as the versions tab (lines ${span.from}-${span.to}).`);
+          return [...code, { filePath: rel, startLine: span.from, endLine: span.to, versions: true }];
+        }
+      }
+      console.log('   ℹ️  Look B: no frontend package.json with @copilotkit dependencies, VERSIONS.md as usual.');
+    }
     const listed = tabs.filter(isVersions);
     if (listed.length) {
       const code = tabs.filter((t) => !isVersions(t));
@@ -962,7 +985,7 @@ export class RecordingEngine {
    * into it can start the moment the taskbar tile is clicked (building it
    * after the click -- highlighting every file -- was most of a 2.8 s switch).
    */
-  private async prepareIde(page: Page, tabs: IdeTabConfig[], origin: string): Promise<string> {
+  private async prepareIde(page: Page, tabs: IdeTabConfig[], origin: string, look?: IdeLookB): Promise<string> {
     const [first, ...extra] = tabs;
     const ideHtml = await generateIdeHtml(
       this.rootDir,
@@ -971,12 +994,42 @@ export class RecordingEngine {
       first.endLine,
       extra,
       0,
+      ...(look ? [look] : []),
     );
     const ideUrl = new URL(IDE_ROUTE_PATH, origin).toString();
     await page.route(ideUrl, (route) =>
       route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: withWindowFade(ideHtml) }),
     );
     return ideUrl;
+  }
+
+  /**
+   * Look B: what the busier IDE shows, all from the repo: the terminal panel's prompt and the frontend's
+   * own start command (package.json `dev` script), this run's frontend log lines that pass the whitelist
+   * (ide/look-b.ts frontendLogLines; none qualify -> prompt and command only), real sibling files as
+   * extra open tabs (4-6 tabs in all), and more of the real explorer tree.
+   */
+  private lookBIde(config: PageRecordConfig, tabs: IdeTabConfig[]): IdeLookB {
+    const fe = frontendDirFor(this.rootDir, config.ideFile);
+    let command = '';
+    if (fe) {
+      try {
+        const pkg = JSON.parse(readFileSync(join(this.rootDir, fe, 'package.json'), 'utf-8'));
+        if (pkg?.scripts?.dev) command = 'npm run dev';
+      } catch {}
+    }
+    let port = '';
+    try {
+      port = new URL(config.demoUrl).port;
+    } catch {}
+    const prompt = `PS C:\\dev\\${basename(this.rootDir)}${fe ? '\\' + fe.split('/').join('\\') : ''}>`;
+    const taken = tabs.map((t) => t.filePath);
+    const room = Math.max(0, 6 - tabs.length);
+    return {
+      panel: { prompt, command, lines: command ? frontendLogLines(this.rootDir, port) : [] },
+      openTabs: siblingTabs(this.rootDir, fe, taken).slice(0, Math.min(room, Math.max(1, 5 - tabs.length))),
+      tree: treeExtras(this.rootDir, fe),
+    };
   }
 
   private async showIde(
@@ -996,7 +1049,7 @@ export class RecordingEngine {
     await ensureOverlays(page, 'vscode');
     await sleep(150);
 
-    const isVersionsTab = (t: IdeTabConfig) => basename(t.filePath.split('\\').join('/')) === 'VERSIONS.md';
+    const isVersionsTab = (t: IdeTabConfig) => t.versions === true || basename(t.filePath.split('\\').join('/')) === 'VERSIONS.md';
     for (let idx = 0; idx < tabs.length; idx++) {
       // The installed-versions tab gets its own `versions` mark when the script voices it
       // (owner, 2026-12-03: "these are the versions" as the file opens); otherwise no mark.
@@ -1048,11 +1101,12 @@ export class RecordingEngine {
       const dragMs = plain ? 0 : await this.dragSelectSnippet(page, idx, tabs[idx].startLine, tabs[idx].endLine);
       // The drag is time spent looking at the code, so it comes out of the
       // dwell rather than on top of it; the take stays the same length.
-      await pause(
-        versionsTab
-          ? Math.max(isFlowV2() ? 1000 : 1500, opts.dwellMs, voiceHoldMs('versions', isFlowV2()))
-          : tabs[idx].scrollOnly ? (isFlowV2() ? 1200 : Math.max(1500, opts.dwellMs)) : plain ? Math.max(1100, opts.dwellMs) : Math.max(400, opts.dwellMs - dragMs),
-      );
+      const dwell = versionsTab
+        ? Math.max(isFlowV2() ? 1000 : 1500, opts.dwellMs, voiceHoldMs('versions', isFlowV2()))
+        : tabs[idx].scrollOnly ? (isFlowV2() ? 1200 : Math.max(1500, opts.dwellMs)) : plain ? Math.max(1100, opts.dwellMs) : Math.max(400, opts.dwellMs - dragMs);
+      // Look B: the versions selection is held with the hand pointing at it (overlays/hold-motion.ts).
+      if (isLookB() && versionsTab) await holdWithMotion(page, Date.now() + dwell);
+      else await pause(dwell);
 
       for (const b of blocks) {
         // An ADDED block is selected only when the clip's script voices this `added#N` (a file shared
@@ -1069,7 +1123,9 @@ export class RecordingEngine {
         mark('added', `${basename(tabs[idx].filePath)}: ${b.text.slice(0, 100)}`);
         await this.dragSelectSnippet(page, idx, b.from, b.to);
         // v2: hold for the `added` line itself; its `+` lines play while the walk goes on to the next tabs.
-        await sleep(Math.max(Math.round(between(1800, 2400)), voiceHoldMs('added', isFlowV2())));
+        const addedHold = Math.max(Math.round(between(1800, 2400)), voiceHoldMs('added', isFlowV2()));
+        if (isLookB()) await holdWithMotion(page, Date.now() + addedHold);
+        else await sleep(addedHold);
       }
 
       // Several code tabs share what is left of the `ide` line, so the first one does not flash
@@ -1424,6 +1480,7 @@ export class RecordingEngine {
     if (shape === 'doc' && isFlowV2() && covered.length) await this.showAlsoPages(page, covered, timeouts, warn);
 
     if (level2) return; // already reported: the clip ends after the doc (or the terminal)
+    if (isLookB()) return; // look B: no Notepad; the clip ends like level 2 (closing line after the last evidence / also)
     const body = findings.FINDING_NOTES[config.id];
     if (!body) {
       warn(`shape ${shape}: level-1 page ${config.id} has no finding note, no Notepad`);
@@ -1471,6 +1528,12 @@ export class RecordingEngine {
       }
       let selectedAt = 0;
       try {
+        // Look B: back to the docs tab in the window frame (from the demo), or the browser on the taskbar
+        // (from a terminal); the covered pages then open in that tab.
+        if (i === 0 && isLookB()) {
+          if (await frameShown(page)) await clickFrameTab(page, 'docs');
+          else await clickTaskbarApp(page, 'chrome');
+        }
         await carryCursorToNextPage(page);
         await page.goto(c.url, { waitUntil: 'domcontentloaded', timeout: timeouts.docNavMs });
         await page.waitForSelector(SELECTORS.docContentReady, { state: 'visible', timeout: 5000 }).catch(() => {});
@@ -1723,6 +1786,7 @@ export class RecordingEngine {
    */
   async recordCliFlow(req: CliRecordRequest): Promise<RecordResult> {
     setFindingFlow(undefined); // AUTORECORDER §2c: CLI flows never take the v2 path (no leak from the previous page)
+    setLook(undefined);
     console.log(`\n======================================================`);
     console.log(`🎬 RECORDING CLI: ${req.name} (${req.id})`);
     console.log(`======================================================`);
@@ -1831,6 +1895,7 @@ export class RecordingEngine {
    * checkpoint, or at the cap. Writes videos/probe/<id>/final.png (+ failure.png) and result.json.
    */
   async probePage(config: PageRecordConfig): Promise<ProbeOutcome> {
+    setLook(undefined); // fast mode has no look; never leak one from the previous take
     const out = join(this.videosDir, 'probe', config.id);
     mkdirSync(out, { recursive: true });
     for (const f of ['failure.png', 'result.json']) rmSync(join(out, f), { force: true });
@@ -1982,11 +2047,14 @@ export class RecordingEngine {
     restCursorSomewhere();
     // AUTORECORDER §2b: a doc / doc-terminal take has no app, so nothing to prepare or boot.
     const shape = config.shape ?? 'full';
+    // Look B (core/look.ts, owner 2026-12-10): opt-in desktop style; always on the v2 flow. doc-terminal stays on the old flow, so no look B there.
+    setLook(config.look === 'b' && shape !== 'doc-terminal' ? 'b' : undefined, config.id);
+    if (config.look === 'b' && shape === 'doc-terminal') console.warn(`   ⚠️ ${config.id}: look 'b' is not available on shape doc-terminal (old flow), recorded with the default look`);
     // `build` (compile/build-error, v2) records on the full path; only `doc` / `doc-terminal` are short shapes.
     const shaped = shape === 'doc' || shape === 'doc-terminal';
     // AUTORECORDER §2c: opt-in v2 finding flow on full / build / doc-shape pages; cleared for every other page.
     // A docOnly page on v2 keeps the flag too, so its timeline carries findingFlow and gets the v2 voice-sync check.
-    setFindingFlow(shape !== 'doc-terminal' ? config.findingFlow : undefined);
+    setFindingFlow(shape !== 'doc-terminal' ? (isLookB() ? 'v2' : config.findingFlow) : undefined);
     setFindingShape(config.docOnly ? 'doc' : shape);
     const findings = shaped || isFlowV2() ? all : undefined;
     // AUTORECORDER §2a: the pages this page's video covers (v2 only; `also` segment after its own result).
@@ -1997,6 +2065,8 @@ export class RecordingEngine {
       : undefined;
 
     const timeouts = timeoutsFor(config);
+    /** Look B: when the server-error terminal (before the would-be note) ended; the tail cut never lands before it. */
+    let preNoteEnd: number | null = null;
     let recordSuccess = false;
     let recordError: string | undefined;
     let finalSavedFilename = '';
@@ -2061,7 +2131,7 @@ export class RecordingEngine {
       }
     }
 
-    const { browser, context, page } = await this.openStage(config.docUrl, config.docStorage, config.fakeMicWav);
+    const { browser, context, page } = await this.openStage(config.docUrl, config.docStorage, config.fakeMicWav, isLookB() ? { demoOrigin: config.demoUrl } : undefined);
     setTimelinePage(
       config.id,
       config.docUrl,
@@ -2070,6 +2140,7 @@ export class RecordingEngine {
             ...(shape !== 'full' ? { shape } : config.docOnly && isFlowV2() ? { shape: 'doc' } : {}),
             level: findings!.KNOWN_ISSUE.has(config.id) ? 2 : 1,
             ...(isFlowV2() ? { findingFlow: 'v2' } : {}),
+            ...(isLookB() ? { look: 'b' } : {}),
           }
         : undefined,
     );
@@ -2135,7 +2206,7 @@ export class RecordingEngine {
       let ideUrl: string | undefined;
       let ideOpened = false;
       try {
-        ideUrl = await this.prepareIde(page, ideTabs, config.demoUrl);
+        ideUrl = await this.prepareIde(page, ideTabs, config.demoUrl, isLookB() ? this.lookBIde(config, ideTabs) : undefined);
       } catch (e) {
         console.warn(`   ⚠️ IDE prebuild failed, building it after the switch: ${diagnoseError(e, 'ide-simulation')}`);
       }
@@ -2245,6 +2316,8 @@ export class RecordingEngine {
         // Applied on the navigation request, not now: the outgoing window keeps its own look.
         followDemoColorScheme(page, config.demoUrl);
 
+        // Look B: already in the browser (a doc page in the frame): the hand clicks the localhost tab.
+        if (isLookB() && (await frameShown(page))) await clickFrameTab(page, 'demo');
         const response = await page.goto(config.demoUrl, {
           waitUntil: 'domcontentloaded',
           timeout: timeouts.demoNavMs,
@@ -2335,12 +2408,16 @@ export class RecordingEngine {
               },
               holdMs: () => Math.max(2500, voiceHoldMs(SERVER_ERROR_MARK)),
             });
+            if (isLookB()) preNoteEnd = timelineNow();
           });
         }
         await voiceGate('action');
         mark('action');
         await repoActions.executePageAction(page, config, this.rootDir, ctx);
         await checkExpectUi(page, 'end');
+        // Look B: the server-error terminal and the also segment even when the page action never reached
+        // its (no-op) note; no-op when the action already ran them.
+        if (isLookB() && !all.KNOWN_ISSUE.has(config.id)) await beforeNotepad(page); // level 1 only, as the note would be
         await runAlso(page); // level 2 (no Notepad): right after the action; level 1 already ran it before the note
 
         if (actionFailures.length > 0) {
@@ -2354,6 +2431,7 @@ export class RecordingEngine {
         const msg = `Demo step failed: ${diagnoseError(e, config.demoUrl)}`;
         fail(msg);
         console.error(`\n❌ [Demo Failure on ${config.id}]:\n${msg}\n`);
+        if (isLookB() && !all.KNOWN_ISSUE.has(config.id)) await beforeNotepad(page).catch(() => {}); // look B level 1: the server-error terminal (no-op when shown)
         await runAlso(page); // a failed demo still shows the covered pages (no-op when already shown)
         await sleep(isFlowV2() ? 300 : 1000); // v2: no dead second after the Notepad close
       }
@@ -2396,7 +2474,9 @@ export class RecordingEngine {
         const ve = voiceEndS();
         // A combined failure video: never cut before the last covered page was shown (AUTORECORDER §2a).
         const ae = alsoEnd();
-        const cut = ve != null && ae != null ? Math.max(ve, ae) : ve;
+        let cut = ve != null && ae != null ? Math.max(ve, ae) : ve;
+        // Look B: never inside the server-error terminal's hold either.
+        if (isLookB() && preNoteEnd != null && cut != null) cut = Math.max(cut, preNoteEnd);
         setV2TailCut(cut != null ? cut + 0.8 : null);
       } else setV2TailCut(null);
       if (recordError) {

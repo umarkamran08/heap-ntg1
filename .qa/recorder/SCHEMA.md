@@ -50,6 +50,21 @@ the recorded page is created, which is when Playwright starts the video.
   reads the same config `shape` through `evidence_check.mjs --dump`.
 - `page.findingFlow` — `"v2"` only on a take of a page with `findingFlow: 'v2'` (opt-in trial,
   AUTORECORDER §2c); absent otherwise. `narrate.py fit` adds its `voiceSync` verdict only for those.
+- `page.look` — `"b"` only on a take of a page with `look: 'b'` in its pages.config entry (owner,
+  2026-12-10; `core/look.ts`); absent otherwise. Such a take is always v2 (`findingFlow: "v2"` is
+  written too) and has **no Notepad**: the recorder never writes `notepad` / `notepad-closed` marks for
+  it, even when a page action calls `mark('notepad')`. Mark order: full / build shape: `doc` →
+  `evidence`… → `ide` → `added`… → `versions` → `demo` → `action` → `sent` → (`waiting`) → `result`
+  (build: `build-error`) → (`server-error`, only when a server printed an error) → (`also`… `also-end`)
+  → (`failure`) → `end`, and the saved clip is cut ~0.8 s after the last voice line, never before the
+  `server-error` terminal's hold or `also-end` (`trimClipTail`). Shape `doc`: `doc` → `evidence`… →
+  (`dead-link`) → (`also`… `also-end`) → `end`. The `versions` mark opens the repo's real frontend
+  `package.json` (its `@copilotkit/*` dependency lines drag-selected) instead of `VERSIONS.md` when there
+  is one. Voice placement (`core/voice.ts`): on a look-B take only, a `+` line whose previous line was
+  dropped (its optional mark never fired, e.g. `server-error`) re-attaches to the last placed line;
+  narrate.py applies the same rule keyed on `page.look`.
+- Narration scripts may carry a top-level `"speed"`; the recorder only uses saved audio whose metadata
+  `speed` matches it (metadata without `speed` = 1.0).
 - `marks` — in time order. Repeats are allowed; narration addresses the n-th one as `label#n`
   (1-based, e.g. `demo#2`).
 - `checkpoints` — in time order. `observed` is the text the probe read (trimmed, ≤ 500 chars),

@@ -143,3 +143,19 @@ Where the engine gets the list (first match wins):
 Repos that switch over must stop calling `showDocEvidence` after the demo (keep only the Notepad
 part of `showFinding`), or the text is highlighted twice. IDE tabs: `addedText` on an
 `IdeTabConfig` = exact text of a line the tester added because the doc did not give it.
+
+## Look B (opt-in desktop style, owner 2026-12-10)
+
+`PageDefinition.look: 'b'` (not on shape `doc-terminal`). Flag per take: `core/look.ts` (`setLook` in
+`recordPage`, `isLookB()`; off in probes and CLI flows). Unset = every byte as before (the default
+overlay init script and IDE HTML are unchanged; look B adds a second init script and IDE pieces).
+
+| Item | Look B | Where |
+|---|---|---|
+| Browser frame | 88 px tab strip + toolbar over doc / demo / dead-link / also pages (shadow root on `<html>`); active tab and URL follow the real `document.title` / `location`; demo = the "localhost:<port>" tab. The page is laid out in the band under it with `body { zoom: 944/1080; transform }` from an adopted stylesheet (a `100vh` app stays whole; getBoundingClientRect, elementFromPoint and the mouse stay in viewport px). Root scrollbar hidden there. IDE and terminal windows: no frame | `overlays/look-b.ts`, `overlays/browser-frame.ts` |
+| Tabs | the also segment clicks the docs tab (from the demo) or the browser tile (from a terminal); a demo opened from a browser page clicks the localhost tab (`clickFrameTab`) | `engine.ts` |
+| Taskbar | same element and tile ids (chrome, vscode, terminal, notepad), solid style, weather / avatar / background tab titles from a hash of the page id, clock = UTC+5 in the overlay only | `overlays/look-b.ts` |
+| VS Code | terminal panel (frontend `npm run dev` + whitelisted lines of this run's `logs/frontend*.log`, never invented), up to 6 tabs (real sibling files), more of the real tree, Update pill, Go Live, extra activity icons; the versions tab is the frontend `package.json` with its `@copilotkit/*` lines drag-selected under `versions` (no such file: VERSIONS.md) | `ide/look-b.ts`, `ide/generator.ts` (`look` arg), `engine.ts` `withVersionsTab` / `lookBIde` |
+| No Notepad | `openNotepad` / `typeInNotepad` / `closeNotepad` no-ops, `notepad*` marks dropped in `mark()`; `beforeNotepad` still runs (server-error terminal, also segment; the engine also calls it after the action); level-2 style tail cut | `overlays/notepad.ts`, `timeline.ts`, `engine.ts` |
+| Cursor | no press scale-down, ~15% smaller arrow, glide x0.7, overshoot 0.5; evidence / added / versions holds: slow sweeps under the selection or small loops (idle stream); agent waits: 40-80 px moves, glances at the newest message; doc drag-select: ~40% end-to-start, ~35% widened to whole visual lines | `overlays/cursor.ts`, `overlays/hold-motion.ts`, `doc-evidence.ts` |
+
