@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { type BrowserContext, type Page } from 'playwright';
-import { FRAME_HEIGHT, isLookB, lookHash } from '../look';
+import { FRAME_HEIGHT, isLookB } from '../look';
 import { logAction } from '../timeline';
 import { humanClick, humanGlide, sleep } from './cursor';
 import { between } from './human';
@@ -33,7 +33,17 @@ const ZOOM = (1080 - FRAME_HEIGHT - 48) / 1080;
 
 const CONDITIONS = ['Partly sunny', 'Mostly cloudy', 'Sunny', 'Cloudy', 'Light rain', 'Haze', 'Mostly sunny'];
 const DOC_TITLES = ['Quickstart', 'Introduction', 'Frontend Tools', 'Shared State', 'Interrupts', 'Generative UI', 'Agentic Chat UI'];
-const AVATAR_COLORS = ['#1a73e8', '#188038', '#a142f4', '#e8710a', '#d93025', '#007b83'];
+const AVATAR = { letter: 'D', color: '#1a73e8' };
+
+/** FNV-1a of a calendar date, for the per-day weather. */
+function dayHash(day: string): number {
+  let x = 2166136261;
+  for (const ch of `weather|${day}`) {
+    x ^= ch.charCodeAt(0);
+    x = Math.imul(x, 16777619);
+  }
+  return x >>> 0;
+}
 
 function fontB64(file: string): string {
   try {
@@ -129,16 +139,18 @@ function taskbarHtml(w: TaskbarB): string {
 
 /** The look-B init script for one take. */
 export function lookBInitScript(opts: { demoOrigin: string }): string {
-  const h = lookHash('weather');
+  // One desk for every clip of a day (owner, 2026-12-10): the weather follows the local (UTC+5) date,
+  // the profile circle is a constant.
+  const day = new Date(Date.now() + 5 * 3600 * 1000).toISOString().slice(0, 10);
+  const h = dayHash(day);
   const w: TaskbarB = { condition: CONDITIONS[h % CONDITIONS.length], temp: 9 + ((h >>> 8) % 16) };
-  const t = lookHash('tabs');
+  const t = dayHash(`${day}|tabs`); // the same open tabs all day too
   const i1 = t % DOC_TITLES.length;
   const i2 = (i1 + 1 + ((t >>> 8) % (DOC_TITLES.length - 1))) % DOC_TITLES.length;
-  const a = lookHash('avatar');
   const frame = frameBuilderJs({
     demoOrigin: opts.demoOrigin,
     bgTitles: [DOC_TITLES[i1], DOC_TITLES[i2]],
-    avatar: { letter: 'ABCDEFGHJKLMNPRSTW'[a % 18], color: AVATAR_COLORS[(a >>> 8) % AVATAR_COLORS.length] },
+    avatar: AVATAR,
   });
   const r400 = fontB64('Selawik-Regular.woff2');
   const r600 = fontB64('Selawik-Semibold.woff2');

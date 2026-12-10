@@ -178,3 +178,5 @@ baf66aabb4a85631  overlays/cursor.ts
 12474a6997ca7d36  timeline.ts
 f3cbc543019b38f9  types.ts
 e45dcedb02bbded5  voice.ts
+4a7ef2f5aa46d80a  actions.ts
+6398552569c74596  prewarm.ts

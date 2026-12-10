@@ -42,7 +42,9 @@ import { ALSO_END_MARK, ALSO_MARK, alsoEnd, armAlso, armBeforeNotepad, beforeNot
 import { type ActionContext, type PageRecordConfig, type RecorderTimeouts } from './types';
 import { isLookB, setLook } from './look';
 import { clickFrameTab, frameShown, installLookB } from './overlays/look-b';
-import { holdWithMotion } from './overlays/hold-motion';
+import { demoHoldMotion, holdWithMotion, setDemoFocus } from './overlays/hold-motion';
+import { waitForPageReady } from './page-ready';
+import { idleDrift } from './overlays/cursor';
 import { copilotkitLines, frontendDirFor, frontendLogLines, siblingTabs, treeExtras } from './ide/look-b';
 import { type IdeLookB } from './ide/generator';
 
@@ -2049,6 +2051,8 @@ export class RecordingEngine {
     const shape = config.shape ?? 'full';
     // Look B (core/look.ts, owner 2026-12-10): opt-in desktop style; always on the v2 flow. doc-terminal stays on the old flow, so no look B there.
     setLook(config.look === 'b' && shape !== 'doc-terminal' ? 'b' : undefined, config.id);
+    // Look B: the page's own target region(s), for the hand during the result / closing lines.
+    setDemoFocus([config.demo?.render?.selector ?? '', ...(config.expectUi ?? []).map((e) => e.selector ?? '')]);
     if (config.look === 'b' && shape === 'doc-terminal') console.warn(`   ⚠️ ${config.id}: look 'b' is not available on shape doc-terminal (old flow), recorded with the default look`);
     // `build` (compile/build-error, v2) records on the full path; only `doc` / `doc-terminal` are short shapes.
     const shaped = shape === 'doc' || shape === 'doc-terminal';
@@ -2411,6 +2415,20 @@ export class RecordingEngine {
             if (isLookB()) preNoteEnd = timelineNow();
           });
         }
+        // Look B: the `action` line only once the chat is really ready to type into (a route or the agent
+        // endpoint still compiling on CI took 12-19 s after the mark, rollout 2026-12-10); the hand stays
+        // busy meanwhile. The repo action's own readiness wait then returns at once.
+        if (isLookB() && !isV2BuildLoadError()) {
+          let ready = false;
+          const readyWait = waitForPageReady(page, { label: `${config.id} (before the action line)` }).finally(() => {
+            ready = true;
+          });
+          while (!ready) {
+            await idleDrift(page);
+            await sleep(200);
+          }
+          await readyWait;
+        }
         await voiceGate('action');
         mark('action');
         await repoActions.executePageAction(page, config, this.rootDir, ctx);
@@ -2467,6 +2485,12 @@ export class RecordingEngine {
         const w = 'shape build: no build error was shown this take (the build passed?): its build-error line is dropped; re-check the finding or set shape full';
         warnings.push(w);
         console.warn(`   ⚠️ ${w}`);
+      }
+      // Look B: still on the demo while the last lines (result `+`, closing) play: the hand stays on the answer.
+      if (isLookB() && !page.isClosed()) {
+        const ve = voiceEndS();
+        const onDemo = await page.evaluate(() => location.href).then((u) => u.startsWith(new URL(config.demoUrl).origin) && !u.includes('/__autorecord')).catch(() => false);
+        if (ve != null && onDemo) await demoHoldMotion(page, Date.now() + Math.round((ve + 0.3 - timelineNow()) * 1000));
       }
       await voiceTail().catch(() => {}); // the last line (e.g. a level-2 demo ending) plays out
       // v2 level 2 (no Notepad): the clip ends ~0.8 s after the closing line, not after the action's tail.

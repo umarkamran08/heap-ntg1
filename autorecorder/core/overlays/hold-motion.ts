@@ -96,9 +96,144 @@ export async function holdWithMotion(page: Page, until: number): Promise<void> {
   }
 }
 
+/* ------------------------------------------------------------------------------------------------
+ * Look B in the demo: what the hand does while the `result` line, its `+` lines and the closing line
+ * play over the answer (and, in single moves, during the agent wait). Always about the thing the voice
+ * talks about: the newest reply (or where it should be), the user's prompt bubble, the page's own
+ * target region (demo.render / expectUi selectors, set per take), else the chat column. Now and then
+ * a small wheel turn of the chat when it scrolls, and back to where it was. Never a click, never a
+ * selection, never a key. Idle stream only; every move is clock-bound and ends before the hold does.
+ * ---------------------------------------------------------------------------------------------- */
+
+const ASSISTANT = '.copilotKitAssistantMessage, [data-message-role="assistant"], [data-role="assistant"]';
+const USER = '.copilotKitUserMessage, [data-message-role="user"], [data-role="user"]';
+let focusSelectors: string[] = [];
+
+/** Engine: the page's own target region(s) for this take (demo.render, expectUi selectors). */
+export function setDemoFocus(sels: string[]): void {
+  focusSelectors = sels.filter(Boolean);
+}
+
+interface Areas {
+  reply: Rect | null;
+  prompt: Rect | null;
+  focus: Rect | null;
+  chat: Rect | null;
+  /** Scrollable chat box (it really scrolls) and where it is now. */
+  scroll: (Rect & { room: number; at: number }) | null;
+}
+
+async function demoAreas(page: Page): Promise<Areas | null> {
+  // A string, not a function: tsx would wrap named page-side helpers in a `__name` the page lacks.
+  const js = `(function (A, U, F, INPUT) {
+    var top = 100, bottom = window.innerHeight - 60;
+    var vis = function (el) {
+      if (!el) return null;
+      var r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 6 || r.bottom < top || r.top > bottom) return null;
+      return { left: Math.max(4, r.left), right: Math.min(window.innerWidth - 4, r.right), top: Math.max(top, r.top), bottom: Math.min(bottom, r.bottom) };
+    };
+    var last = function (sel) { var all = document.querySelectorAll(sel); return all.length ? all[all.length - 1] : null; };
+    var reply = last(A);
+    var focus = null;
+    for (var i = 0; i < F.length && !focus; i++) { try { var el = document.querySelector(F[i]); if (el && vis(el)) focus = el; } catch (e) {} }
+    var box = document.querySelector(INPUT), chat = null;
+    for (var e = box ? box.parentElement : null; e && e !== document.body; e = e.parentElement) {
+      if (e.getBoundingClientRect().height > window.innerHeight * 0.45) { chat = e; break; }
+    }
+    var scroll = null, start = reply || last(U);
+    for (var s = start ? start.parentElement : null; s && s !== document.body; s = s.parentElement) {
+      var oy = getComputedStyle(s).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && s.scrollHeight > s.clientHeight + 60) {
+        var v = vis(s);
+        if (v) { v.room = s.scrollHeight - s.clientHeight; v.at = s.scrollTop; scroll = v; }
+        break;
+      }
+    }
+    return { reply: vis(reply), prompt: vis(last(U)), focus: vis(focus), chat: vis(chat), scroll: scroll };
+  })(${JSON.stringify(ASSISTANT)}, ${JSON.stringify(USER)}, ${JSON.stringify(focusSelectors)}, ${JSON.stringify('textarea, input[type="text"], [contenteditable="true"]')})`;
+  return (await page.evaluate(js).catch(() => null)) as Areas | null;
+}
+
+/** A slow pass along a box: across one to three of its text rows, as eyes and hand read it. */
+async function readAlong(page: Page, r: Rect, deadline: number): Promise<void> {
+  const rows = Math.min(3, Math.max(1, Math.floor((r.bottom - r.top) / 40)));
+  for (let k = 0; k < rows && Date.now() < deadline - 300; k++) {
+    const y = clampY(r.top + ((k + 0.5) / rows) * (r.bottom - r.top) + 6);
+    const w = Math.max(60, r.right - r.left);
+    await humanGlide(page, clampX(r.left + w * (0.03 + idleRand() * 0.1)), y, undefined, { idle: true, deadline });
+    await sleep(Math.min(150 + idleRand() * 250, Math.max(0, deadline - Date.now())));
+    await humanGlide(page, clampX(r.right - w * (0.05 + idleRand() * 0.2)), y + (idleRand() - 0.5) * 6, undefined, { idle: true, slow: 2.2 + idleRand(), deadline });
+  }
+}
+
+/** Rest on a box for a moment (a look at the user's own prompt). */
+async function hoverOn(page: Page, r: Rect, deadline: number): Promise<void> {
+  await humanGlide(page, clampX(r.left + (r.right - r.left) * (0.25 + idleRand() * 0.5)), clampY((r.top + r.bottom) / 2 + (idleRand() - 0.5) * 8), undefined, { idle: true, deadline });
+  await sleep(Math.min(600 + idleRand() * 700, Math.max(0, deadline - Date.now())));
+}
+
+/** A small wheel turn of the chat and back to exactly where it was (only when it scrolls). */
+async function peekScroll(page: Page, s: NonNullable<Areas['scroll']>, deadline: number): Promise<void> {
+  if (deadline - Date.now() < 2600) return;
+  const up = s.at > 120 || s.at + 120 > s.room; // at the bottom: look back up; at the top: look a bit further down
+  const dist = Math.round(120 + idleRand() * 140) * (up ? -1 : 1);
+  await humanGlide(page, clampX(s.left + (s.right - s.left) * (0.3 + idleRand() * 0.4)), clampY((s.top + s.bottom) / 2), undefined, { idle: true, deadline });
+  const notches = 3;
+  for (let k = 0; k < notches; k++) {
+    await page.mouse.wheel(0, dist / notches).catch(() => {});
+    await sleep(60 + idleRand() * 60);
+  }
+  await sleep(Math.min(700 + idleRand() * 600, Math.max(0, deadline - Date.now() - 700)));
+  for (let k = 0; k < notches; k++) {
+    await page.mouse.wheel(0, -dist / notches).catch(() => {});
+    await sleep(60 + idleRand() * 60);
+  }
+  // Exactly back where it was (a smooth-scrolling box can stop a few px off).
+  await sleep(250);
+  await page
+    .evaluate(([sel, at]) => {
+      const all = Array.from(document.querySelectorAll(sel as string));
+      const start = all[all.length - 1];
+      for (let e = start?.parentElement ?? null; e && e !== document.body; e = e.parentElement) {
+        const oy = getComputedStyle(e).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && e.scrollHeight > e.clientHeight + 60) {
+          if (Math.abs(e.scrollTop - (at as number)) > 2) e.scrollTop = at as number;
+          return;
+        }
+      }
+    }, [`${ASSISTANT}, ${USER}`, s.at] as [string, number])
+    .catch(() => {});
+}
+
 /**
- * Look-B idle hand during an agent wait (called from cursor.ts idleDrift when look B): a move of
- * 40-80 px every 0.8-2 s, now and then a glance at the newest message. Idle stream only.
+ * Look B, demo segment: keep the hand busy about the answer until `until` (Date.now() ms). Outside
+ * look B it only sleeps. Never throws.
+ */
+export async function demoHoldMotion(page: Page, until: number): Promise<void> {
+  try {
+    while (Date.now() < until) {
+      await sleep(Math.min(Math.max(0, until - Date.now()), 250 + idleRand() * 550));
+      const deadline = until - 250;
+      if (!isLookB() || deadline - Date.now() < 900) continue;
+      const a = await demoAreas(page);
+      if (!a) continue;
+      const roll = idleRand();
+      const target = a.reply ?? a.focus ?? a.chat;
+      if (roll < 0.14 && a.scroll) await peekScroll(page, a.scroll, deadline);
+      else if (roll < 0.3 && a.prompt) await hoverOn(page, a.prompt, deadline);
+      else if (roll < 0.5 && a.focus) await readAlong(page, a.focus, deadline);
+      else if (target) await readAlong(page, target, deadline);
+    }
+  } catch {
+    /* a gesture failing never breaks the hold */
+  }
+}
+
+/**
+ * Look-B idle hand during an agent wait (called from cursor.ts idleDrift when look B): one move every
+ * 0.8-2 s: to the newest reply (or where it will appear), the prompt bubble, the page's target region,
+ * or 40-80 px around. No scrolling here (a streaming chat follows its own scroll). Idle stream only.
  */
 let nextAt = 0;
 export function resetLookBIdle(): void {
@@ -109,18 +244,12 @@ export async function lookBIdleDrift(page: Page, driftY = 0): Promise<void> {
   if (now < nextAt) return;
   nextAt = now + 800 + idleRand() * 1200;
   const { x, y } = getGlobalCursorPos();
-  if (idleRand() < 0.18) {
-    const m = (await page
-      .evaluate(() => {
-        const els = Array.from(document.querySelectorAll('.copilotKitAssistantMessage, [data-message-role="assistant"]')) as HTMLElement[];
-        const el = els[els.length - 1];
-        if (!el) return null;
-        const r = el.getBoundingClientRect();
-        return r.width > 10 && r.height > 6 ? { x: r.left + Math.min(r.width * 0.4, 160), y: r.top + Math.min(r.height / 2, 40) } : null;
-      })
-      .catch(() => null)) as { x: number; y: number } | null;
-    if (m) {
-      await humanGlide(page, clampX(m.x + (idleRand() - 0.5) * 40), clampY(m.y + (idleRand() - 0.5) * 20), undefined, { idle: true });
+  const roll = idleRand();
+  if (roll < 0.45) {
+    const a = await demoAreas(page);
+    const r = roll < 0.2 ? a?.reply ?? a?.chat : roll < 0.32 ? a?.prompt : a?.focus ?? a?.reply;
+    if (r) {
+      await humanGlide(page, clampX(r.left + (r.right - r.left) * (0.15 + idleRand() * 0.6)), clampY(r.top + Math.min(r.bottom - r.top, 80) * (0.3 + idleRand() * 0.5)), undefined, { idle: true, deadline: Date.now() + 1500 });
       return;
     }
   }
