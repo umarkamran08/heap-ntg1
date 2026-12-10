@@ -1,57 +1,19 @@
 {
  "clip": "ANTIGRAVITY-react-33-Transports",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "Here's the Transports page, Google Antigravity on React, and umm, it doesn't work as written."
+   "text": "Okay, this is the Transports page, Antigravity on React, and I'm reporting an issue."
   },
   {
    "at": "evidence",
-   "text": "It says your agent has to use the run's tools and context, but the only setup here is this LangChain middleware, uh, nothing for Antigravity."
-  },
-  {
-   "at": "ide",
-   "text": "Over in my project, I've got the page's code pasted in, umm, exactly as it's shown."
-  },
-  {
-   "at": "versions",
-   "text": "And these are the versions I'm on."
-  },
-  {
-   "at": "demo",
-   "text": "Alright, I'll start it up and open the transports page in the browser, umm, just a moment."
-  },
-  {
-   "at": "action",
-   "text": "I'm asking for the starter, team and enterprise plans laid out in a table."
+   "text": "The setup here is for LangChain, and, uh, there isn't one for Antigravity."
   },
   {
    "at": "+",
-   "text": "That should stream back as generated UI, umm, a proper table, since the run's tools and context are supposed to be wired through."
-  },
-  {
-   "at": "sent",
-   "text": "It's working, ok."
-  },
-  {
-   "at": "waiting",
-   "text": "Hmm, still waiting on it."
-  },
-  {
-   "at": "result",
-   "text": "It just writes markdown in the reply, umm, no generated UI component renders."
-  },
-  {
-   "at": "server-error",
-   "text": "And here's the terminal, umm, the error it logged during that run."
-  },
-  {
-   "at": "notepad",
-   "text": "So the only setup given is for LangChain, the Antigravity side is missing, and no UI gets streamed."
-  },
-  {
-   "at": "+",
-   "text": "Anyway, umm, please have a look."
+   "text": "So please add that. Thank you."
   }
  ],
  "page": "gui-transports"

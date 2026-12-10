@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 /**
  * Look B (core/look.ts) for the simulated VS Code: a busier, real-looking window. Everything shown is
@@ -20,6 +21,12 @@ export interface IdeLookB {
 
 const esc = (t: string): string =>
   t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+
+/** Frontend-folder files shown although HIDDEN or dotted (names only, as in any project's tree). */
+const SHOWN_IN_FRONTEND = /^(\.env\.local|\.gitignore|AGENTS\.md|package-lock\.json)$/;
+
+/** Git-ignored files: greyed in the explorer. */
+export const GREYED_FILE = /^(\.env(\..+)?|next-env\.d\.ts)$/;
 
 /** Never shown in the explorer: harness folders, secrets, build output. */
 const HIDDEN = /^(\.env.*|\.git|\.github|\.qa|autorecorder|narration|doc-snapshot|reference|report|out|tools|ci|ci-logs|logs|assignment\.json|FINDINGS\.md|CLAUDE\.md|AGENTS\.md|node_modules|\.next|__pycache__|\.venv|uv\.lock|package-lock\.json)$/;
@@ -117,7 +124,7 @@ export function treeExtras(rootDir: string, frontendDir: string | null): string[
       return;
     }
     for (const n of names.sort()) {
-      if (HIDDEN.test(n) || n.startsWith('.')) continue;
+      if ((HIDDEN.test(n) || n.startsWith('.')) && !(rel && SHOWN_IN_FRONTEND.test(n))) continue;
       const p = rel ? `${rel}/${n}` : n;
       let dir = false;
       try {
@@ -131,6 +138,37 @@ export function treeExtras(rootDir: string, frontendDir: string | null): string[
   list('');
   if (frontendDir) list(frontendDir);
   return out;
+}
+
+/*
+ * File icons: VS Code's default file icon theme, Seti (its own font and name/extension table,
+ * assets/seti.woff + seti-icons.json, MIT, seti-LICENSE.txt), so a file shows the icon VS Code shows.
+ */
+type SetiGlyph = [string, string];
+let seti: { font: string; map: { default: SetiGlyph; name: Record<string, SetiGlyph>; ext: Record<string, SetiGlyph> } } | null = null;
+function loadSeti() {
+  if (!seti) {
+    const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
+    seti = {
+      font: readFileSync(join(dir, 'seti.woff')).toString('base64'),
+      map: JSON.parse(readFileSync(join(dir, 'seti-icons.json'), 'utf8')),
+    };
+  }
+  return seti;
+}
+
+/** The icon for a file name: exact name first, then the longest extension, then the default. */
+export function setiIcon(fileName: string): string {
+  const { map } = loadSeti();
+  const n = fileName.toLowerCase();
+  let g = Object.hasOwn(map.name, n) ? map.name[n] : undefined;
+  const parts = n.split('.');
+  for (let i = 1; !g && i < parts.length; i++) {
+    const e = parts.slice(i).join('.');
+    if (Object.hasOwn(map.ext, e)) g = map.ext[e];
+  }
+  const [code, color] = g ?? map.default;
+  return `<i class="ar-seti" style="color:${color}">&#x${code};</i>`;
 }
 
 /** Simple outline icons for the extra activity-bar entries (drawn here, no product artwork). */
@@ -153,16 +191,25 @@ export interface IdeLookBParts {
 }
 
 /**
- * The HTML pieces the generator splices in for look B. `icon(ext)` and `ci(code, size)` are the
+ * The HTML pieces the generator splices in for look B. `icon(fileName)` and `ci(code, size)` are the
  * generator's own icon helpers, so the extra tabs and panel use the same glyphs.
  */
 export function lookBIdeParts(
   lb: IdeLookB,
-  icon: (ext: string) => string,
+  icon: (fileName: string) => string,
   ci: (code: string, size?: number, extra?: string) => string,
   mono: string,
 ): IdeLookBParts {
+  // The window's own logo (the generator's simplified one is hidden for look B).
+  let logo = '';
+  try {
+    const f = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'icons', 'vscode.svg');
+    logo = `data:image/svg+xml;base64,${readFileSync(f).toString('base64')}`;
+  } catch {}
   const css = [
+    `@font-face{font-family:'AR Seti';src:url(data:font/woff;base64,${loadSeti().font}) format('woff');font-display:block}`,
+    ".ar-seti{font-family:'AR Seti';font-style:normal;font-weight:400;font-size:19.5px;line-height:22px;height:22px;width:16px;display:inline-block;flex:none;-webkit-font-smoothing:antialiased}",
+    logo ? `.titlebar-left .vs-logo{display:none}.titlebar-left::before{content:"";width:17px;height:17px;background:url("${logo}") center/contain no-repeat;flex:none}` : '',
     '.ar-update{height:22px;padding:0 9px;margin-right:12px;border-radius:4px;background:#0078d4;color:#fff;font-size:12px;display:inline-flex;align-items:center}',
     '.ar-panel{height:238px;flex:none;border-top:1px solid #2b2b2b;background:#181818;display:flex;flex-direction:column}',
     '.ar-ptabs{height:35px;display:flex;align-items:center;padding:0 8px 0 12px;gap:2px;font-size:11px;letter-spacing:.3px;color:#9d9d9d}',
@@ -177,8 +224,7 @@ export function lookBIdeParts(
   const tabsExtra = lb.openTabs
     .map((f) => {
       const name = basename(f);
-      const ext = name.split('.').pop() ?? '';
-      return `<div class="tab" style="background:#181818;border-top:1px solid transparent;color:#9d9d9d;"><span class="file-icon">${icon(ext)}</span><span>${esc(name)}</span><span class="close-btn" style="visibility:hidden">${ci('ea76', 16)}</span></div>`;
+      return `<div class="tab" style="background:#181818;border-top:1px solid transparent;color:#9d9d9d;"><span class="file-icon">${icon(name)}</span><span>${esc(name)}</span><span class="close-btn" style="visibility:hidden">${ci('ea76', 16)}</span></div>`;
     })
     .join('');
   const [cmdHead, ...cmdRest] = lb.panel.command.split(' ');

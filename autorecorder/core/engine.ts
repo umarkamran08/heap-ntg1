@@ -37,8 +37,9 @@ import { firstCursorMoveS, getGlobalCursorPos, humanClick, humanGlide, humanScro
 import { between, jitter, pause, seedTake } from './overlays/human';
 import { carryCursorToNextPage, clickTaskbarApp, ensureOverlays, IDE_ROUTE_PATH, installOverlayInitScript, TERMINAL_ROUTE_PATH } from './overlays/taskbar';
 import { timeoutsFor } from './timeouts';
-import { docEvidenceFor, dragSelect, highlightDocEvidence, highlightDocEvidenceV2, travelTo, type DocEvidenceItem } from './doc-evidence';
-import { ALSO_END_MARK, ALSO_MARK, alsoEnd, armAlso, armBeforeNotepad, beforeNotepad, beforeNotepadRan, isFlowV2, runAlso, setAlsoEnd, setFindingFlow, setV2TailCut, SERVER_ERROR_MARK, v2TailCut, setFindingShape, setV2LoadError, isV2BuildLoadError } from './finding-flow';
+import { docEvidenceFor, dragSelect, highlightDocEvidence, highlightDocEvidenceV2, selectDocTitle, travelTo, type DocEvidenceItem } from './doc-evidence';
+import { showAlsoPages } from './also-pages';
+import { armBeforeNotepad, beforeNotepad, beforeNotepadRan, isFlowV2, setFindingFlow, setV2TailCut, SERVER_ERROR_MARK, v2TailCut, setFindingShape, setV2LoadError, isV2BuildLoadError } from './finding-flow';
 import { type ActionContext, type PageRecordConfig, type RecorderTimeouts } from './types';
 import { isLookB, setLook } from './look';
 import { clickFrameTab, frameShown, installLookB } from './overlays/look-b';
@@ -796,6 +797,8 @@ export class RecordingEngine {
     timeouts: RecorderTimeouts,
     evidence: DocEvidenceItem[] = [],
     navigateNext?: () => Promise<unknown>,
+    /** v2: runs after the page's own evidence, before the switch (the covered pages, AUTORECORDER §2a). */
+    afterEvidence?: () => Promise<void>,
   ): Promise<string | null> {
     // A spot near (cx, cy), never the same pixel twice: +-60-120 px on each axis.
     const near = (cx: number, cy: number): [number, number] => [
@@ -833,7 +836,8 @@ export class RecordingEngine {
       }
 
       // v2: the doc line covers the settle; the first evidence line starts when it ends, not after a full 6 s wait.
-      if (isFlowV2()) await Promise.race([hydration, sleep(Math.max(800, voiceHoldMs('doc')))]);
+      if (isLookB()) await selectDocTitle(page); // look B: the title under the doc line, then on to the spot
+      else if (isFlowV2()) await Promise.race([hydration, sleep(Math.max(800, voiceHoldMs('doc')))]);
       else if (!(await hydration)) {
         console.warn(`   ⚠️ Doc page height still changing after 6s; scrolling anyway.`);
       }
@@ -849,6 +853,7 @@ export class RecordingEngine {
           if (box) await dragSelectDocCode(page, box);
           await pause(500);
         }
+        if (afterEvidence) await afterEvidence();
         console.log(`   🖱️ Switching to ${nextApp} via Windows 11 Taskbar...`);
         await clickTaskbarApp(page, nextApp, navigateNext);
         return null;
@@ -1479,7 +1484,10 @@ export class RecordingEngine {
       if (note) warn(note);
     }
     // AUTORECORDER §2a: a combined failure video shows the covered pages after the evidence, before the note.
-    if (shape === 'doc' && isFlowV2() && covered.length) await this.showAlsoPages(page, covered, timeouts, warn);
+    if (shape === 'doc' && isFlowV2() && covered.length) {
+      if (config.docLink) await page.goBack({ waitUntil: 'domcontentloaded', timeout: timeouts.docNavMs }).catch(() => {}); // from the dead link's 404
+      await showAlsoPages(page, covered, timeouts.docNavMs, warn);
+    }
 
     if (level2) return; // already reported: the clip ends after the doc (or the terminal)
     if (isLookB()) return; // look B: no Notepad; the clip ends like level 2 (closing line after the last evidence / also)
@@ -1495,93 +1503,6 @@ export class RecordingEngine {
     await typeInNotepad(page, humanizeNote(body));
     await closeNotepad(page, 4000);
     mark('notepad-closed');
-  }
-
-  /**
-   * AUTORECORDER §2a (owner, 2026-12-09): the `also` segment of a combined failure video. After the main
-   * page's own result, each covered (`sameAs`) page's doc opens in the same window under its own `also`
-   * mark (`also`, `also#2` ...): a look at its title, a quick travel to its first evidence text, which is
-   * drag-selected (no evidence: its first code block), and a hold. A page with its own `also#n` line is held
-   * for that line (at least ALSO_MIN_MS); pages without one share the voice still playing (a long group named
-   * in one line). Ends with an unvoiced `also-end` mark (v2-marks.json `waitWindows`). Never throws.
-   */
-  private async showAlsoPages(
-    page: Page,
-    covered: CoveredPage[],
-    timeouts: RecorderTimeouts,
-    warn: (m: string) => void,
-  ): Promise<void> {
-    if (isFast() || !covered.length) return;
-    const ALSO_MIN_MS = 4000; // mark to leaving: the load (~1 s) plus ~3 s on the highlighted text
-    const SELECTED_MIN_MS = 2500; // the highlight stays at least this long
-    console.log(`\n🔁 Also affects ${covered.length} page(s): ${covered.map((c) => c.label).join(', ')}`);
-    await page.evaluate(() => window.getSelection()?.removeAllRanges()).catch(() => {});
-    let voiceEndAt = 0;
-    for (let i = 0; i < covered.length; i++) {
-      const c = covered[i];
-      await voiceGate(ALSO_MARK);
-      mark(ALSO_MARK, `${c.id}: ${c.label}`);
-      const t0 = Date.now();
-      const ownLine = voiceHasLine(`${ALSO_MARK}#${i + 1}`);
-      voiceEndAt = Math.max(voiceEndAt, t0 + voiceHoldMs(ALSO_MARK));
-      if (!c.url) {
-        warn(`also: ${c.id} has no doc URL, not shown`);
-        continue;
-      }
-      let selectedAt = 0;
-      try {
-        // Look B: back to the docs tab in the window frame (from the demo), or the browser on the taskbar
-        // (from a terminal); the covered pages then open in that tab.
-        if (i === 0 && isLookB()) {
-          if (await frameShown(page)) await clickFrameTab(page, 'docs');
-          else await clickTaskbarApp(page, 'chrome');
-        }
-        await carryCursorToNextPage(page);
-        await page.goto(c.url, { waitUntil: 'domcontentloaded', timeout: timeouts.docNavMs });
-        await page.waitForSelector(SELECTORS.docContentReady, { state: 'visible', timeout: 5000 }).catch(() => {});
-        await ensureOverlays(page, 'chrome');
-        await humanGlide(page, 760 + between(-80, 80), 300 + between(-40, 40));
-        await waitForDocSettled(page, 2500);
-        await sleep(300 + between(0, 250)); // a look at the title
-        const snip = await this.alsoSnippet(page, c);
-        if (snip?.text) {
-          await travelTo(page, snip.target, snip.text);
-          let ok = await dragSelect(page, snip.target, snip.text);
-          if (!ok) ok = await dragSelect(page, snip.target, snip.text).catch(() => false);
-          if (ok) selectedAt = Date.now();
-          void checkpoint('also', `${c.id}: doc shows "${snip.text}" (selected)`, () => (ok ? snip.text ?? null : null));
-        } else if (snip) {
-          await travelTo(page, snip.target);
-          const box = await scrollDocCodeBlockIntoView(page, { scroll: false });
-          if (box) {
-            await dragSelectDocCode(page, box);
-            selectedAt = Date.now();
-          }
-        } else warn(`also: ${c.id}: no evidence text or code block found on ${c.url}, title only`);
-        keyframe(ALSO_MARK, 600);
-      } catch (e) {
-        warn(`also: ${c.id} (${c.url}): ${diagnoseError(e, 'doc-page')}`);
-      }
-      // Own line: hold for it. No line of its own: share whatever voice is still playing with the pages left.
-      const target = ownLine
-        ? Math.max(ALSO_MIN_MS, voiceHoldMs(ALSO_MARK) + (Date.now() - t0))
-        : Math.max(ALSO_MIN_MS, Math.max(0, voiceEndAt - t0) / (covered.length - i));
-      const minSel = selectedAt ? SELECTED_MIN_MS - (Date.now() - selectedAt) : 0;
-      await pause(Math.max(800, target - (Date.now() - t0), minSel), 0.1);
-    }
-    mark(ALSO_END_MARK);
-    setAlsoEnd(timelineNow());
-  }
-
-  /** The covered page's spot for the `also` look: its first evidence text when visible, else its first code block. */
-  private async alsoSnippet(page: Page, c: CoveredPage): Promise<{ target: Locator; text?: string } | null> {
-    const text = c.evidence[0]?.text;
-    if (text) {
-      const loc = page.getByText(text, { exact: false }).first();
-      if (await loc.waitFor({ state: 'visible', timeout: 1500 }).then(() => true).catch(() => false)) return { target: loc, text };
-    }
-    if (await scrollDocCodeBlockIntoView(page, { scroll: false })) return { target: page.locator('[data-autorecord-doc-code]').first() };
-    return null;
   }
 
   /**
@@ -2061,7 +1982,7 @@ export class RecordingEngine {
     setFindingFlow(shape !== 'doc-terminal' ? (isLookB() ? 'v2' : config.findingFlow) : undefined);
     setFindingShape(config.docOnly ? 'doc' : shape);
     const findings = shaped || isFlowV2() ? all : undefined;
-    // AUTORECORDER §2a: the pages this page's video covers (v2 only; `also` segment after its own result).
+    // AUTORECORDER §2a: the pages this page's video covers (v2 only; `also` segment after its own doc evidence).
     const covered: CoveredPage[] = all.COVERS[config.id] ?? [];
     if (covered.length && !isFlowV2()) console.warn(`   ⚠️ ${config.id} covers ${covered.length} sameAs page(s) but is not on the v2 flow: no also segment`);
     const demoReady = prepareDemo && !config.docOnly && !shaped
@@ -2219,12 +2140,20 @@ export class RecordingEngine {
         config.docUrl,
         'vscode',
         timeouts,
-        docEvidenceFor(config.id, config.findingEvidence),
+        // A combined failure video highlights its own evidence on level 2 too (AUTORECORDER §2a).
+        isFlowV2() && covered.length ? config.findingEvidence ?? all.FINDING_EVIDENCE[config.id] ?? [] : docEvidenceFor(config.id, config.findingEvidence),
         ideUrl
           ? async () => {
               await page.goto(ideUrl!, { waitUntil: 'commit', timeout: 20000 });
               ideOpened = true;
             }
+          : undefined,
+        isFlowV2() && covered.length
+          ? () =>
+              showAlsoPages(page, covered, timeouts.docNavMs, (m) => {
+                warnings.push(m);
+                console.warn(`   ⚠️ ${m}`);
+              })
           : undefined,
       );
       if (docNote) warnings.push(docNote);
@@ -2294,18 +2223,6 @@ export class RecordingEngine {
       mark('demo');
       console.log(`\n🚀 Step 3: Opening Demo (${config.demoUrl})...`);
       console_ = captureConsole(page);
-      // AUTORECORDER §2a: the covered pages, after this page's own result (armed before the demo loads, so a
-      // demo that fails at load still shows them). The demo's console capture stops first: the docs site's
-      // own console errors are not the app's.
-      if (isFlowV2() && covered.length) {
-        armAlso(async (p) => {
-          console_?.stop();
-          await this.showAlsoPages(p, covered, timeouts, (m) => {
-            warnings.push(m);
-            console.warn(`   ⚠️ ${m}`);
-          });
-        });
-      }
       try {
         // Belt-and-braces: paint the outgoing document dark so that even a slow
         // demo compile holds on a dark frame rather than anything bright.
@@ -2436,7 +2353,6 @@ export class RecordingEngine {
         // Look B: the server-error terminal and the also segment even when the page action never reached
         // its (no-op) note; no-op when the action already ran them.
         if (isLookB() && !all.KNOWN_ISSUE.has(config.id)) await beforeNotepad(page); // level 1 only, as the note would be
-        await runAlso(page); // level 2 (no Notepad): right after the action; level 1 already ran it before the note
 
         if (actionFailures.length > 0) {
           throw new Error(actionFailures.join('; '));
@@ -2450,7 +2366,6 @@ export class RecordingEngine {
         fail(msg);
         console.error(`\n❌ [Demo Failure on ${config.id}]:\n${msg}\n`);
         if (isLookB() && !all.KNOWN_ISSUE.has(config.id)) await beforeNotepad(page).catch(() => {}); // look B level 1: the server-error terminal (no-op when shown)
-        await runAlso(page); // a failed demo still shows the covered pages (no-op when already shown)
         await sleep(isFlowV2() ? 300 : 1000); // v2: no dead second after the Notepad close
       }
 
@@ -2496,9 +2411,7 @@ export class RecordingEngine {
       // v2 level 2 (no Notepad): the clip ends ~0.8 s after the closing line, not after the action's tail.
       if (isFlowV2() && timelineMarks().some((m) => m.label === 'result' || m.label === 'build-error') && !timelineMarks().some((m) => m.label === 'notepad')) {
         const ve = voiceEndS();
-        // A combined failure video: never cut before the last covered page was shown (AUTORECORDER §2a).
-        const ae = alsoEnd();
-        let cut = ve != null && ae != null ? Math.max(ve, ae) : ve;
+        let cut = ve;
         // Look B: never inside the server-error terminal's hold either.
         if (isLookB() && preNoteEnd != null && cut != null) cut = Math.max(cut, preNoteEnd);
         setV2TailCut(cut != null ? cut + 0.8 : null);
@@ -2514,7 +2427,6 @@ export class RecordingEngine {
         });
       }
       armBeforeNotepad(null);
-      armAlso(null);
 
       finalSavedFilename = await this.closeStage(
         browser,

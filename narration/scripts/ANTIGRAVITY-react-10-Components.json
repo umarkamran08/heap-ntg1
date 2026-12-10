@@ -1,29 +1,19 @@
 {
  "clip": "ANTIGRAVITY-react-10-Components",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok, I'm on Components and surfaces for Google Antigravity in React, reporting an issue with this one."
+   "text": "This is the Components and Surfaces page, Antigravity on React, and I'm reporting an issue."
   },
   {
    "at": "evidence",
-   "text": "It says if you already have CopilotKit running, just do step three, but that step only covers the built-in agent and LangChain, nothing for Antigravity."
-  },
-  {
-   "at": "evidence#2",
-   "text": "And the one full setup here is a built-in agent on an OpenAI model, umm, not an Antigravity agent."
+   "text": "The agent it sets up here is a built-in agent, uh, it's not the Antigravity one."
   },
   {
    "at": "+",
-   "text": "So there's no way to get components rendering on Antigravity from what this page gives you."
-  },
-  {
-   "at": "notepad",
-   "text": "Basically the page never shows the Antigravity side, only a different kind of agent."
-  },
-  {
-   "at": "+",
-   "text": "That's the one, worth a look when someone gets a chance."
+   "text": "So please add the Antigravity setup for this. Thank you."
   }
  ],
  "page": "generative-ui-components"

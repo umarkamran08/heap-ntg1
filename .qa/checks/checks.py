@@ -472,6 +472,18 @@ def run_checks(clip: Path, out: Path, timeline: Path | None = None, events: Path
         elif still_tail_from is not None and f["start"] >= still_tail_from - 6.0 and f["end"] is None:  # RN: the reply settles ~3.5 s before `result`
             rec["ok"], rec["exempt"] = True, ("v2 look-B closing lines over the result" if page_info.get("level") != 2
                                               else "v2 level-2 closing lines over the result")
+        elif still_tail_from is not None and f["end"] is None:
+            # A still that starts inside the agent wait and runs on under the result / closing lines to the end:
+            # exempt when it lies wholly in the union of the wait windows and the tail (from result - 6 s).
+            reach = None
+            for w0, w1 in sorted([(w0 - 0.5, w1) for w0, w1 in wait_windows] + [(still_tail_from - 6.0, float("inf"))]):
+                if reach is None:
+                    if w0 <= f["start"] <= w1:
+                        reach = w1
+                elif w0 <= reach:
+                    reach = max(reach, w1)
+            if reach == float("inf"):
+                rec["ok"], rec["exempt"] = True, "v2 agent wait, then closing lines over the result"
         fz_out.append(rec)
         if not rec["ok"]:
             issues.append(f"frozen {dur:.0f}s at {fmt_t(f['start'])} in '{rec['segment']}' ({kind}, limit {limit}s)")

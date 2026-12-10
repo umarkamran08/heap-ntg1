@@ -1,5 +1,5 @@
 import { type Page } from 'playwright';
-import { isLookB } from '../look';
+import { FRAME_HEIGHT, isLookB } from '../look';
 import { getGlobalCursorPos, humanGlide, sleep } from './cursor';
 import { idleRand } from './human';
 
@@ -13,6 +13,81 @@ import { idleRand } from './human';
  */
 
 type Rect = { left: number; right: number; top: number; bottom: number };
+
+/* ------------------------------------------------------------------------------------------------
+ * Hover safety (look B, run 2 2026-12-10: a hover opened a message's tool menu and an announcement
+ * card). Every hold/wait move lands only on plain text or empty space: a target point is rejected
+ * when it, or any point within ~24 px of it, sits on or inside a button, link, [role=button],
+ * menu item, svg icon, input, textarea, select, [title], [data-tooltip], focusable control, a custom
+ * widget (the inspector), anything with cursor:pointer, or inside a small block (a message row, a
+ * card) that holds such controls (they may appear on hover). The straight path to it is sampled too.
+ * A rejected point is nudged (below / above / beside); with no safe point the move is skipped.
+ * ---------------------------------------------------------------------------------------------- */
+
+const SAFE_JS = `(function (pts, from) {
+  var SEL = 'button, a, [role="button"], [role="menuitem"], [role="link"], [role="tab"], input, textarea, select, svg, [title], [data-tooltip], [tabindex]:not([tabindex="-1"]), [contenteditable=""], [contenteditable="true"], summary, label, iframe';
+  var ours = function (el) { return !!(el.closest && el.closest('#win11-taskbar-overlay, #ar-browser-frame, #playwright-virtual-mouse')); };
+  var bad = function (el) {
+    for (var e = el, d = 0; e && e !== document.body && e !== document.documentElement && d < 40; e = e.parentElement, d++) {
+      var tag = (e.tagName || '').toLowerCase();
+      if (tag.indexOf('-') > 0 && /inspector|cpk|copilot.*(dev|inspect)/.test(tag)) return true;
+      if (e.matches && e.matches(SEL)) return true;
+      var cs = getComputedStyle(e);
+      if (cs.cursor === 'pointer') return true;
+    }
+    // A small block (message row, card) that holds controls: they may show up on hover.
+    for (var b = el, k = 0; b && b !== document.body && k < 12; b = b.parentElement, k++) {
+      var r = b.getBoundingClientRect();
+      if (r.height > 320 || r.width > 1000) break;
+      if (b.querySelector && b.querySelector(SEL)) return true;
+    }
+    return false;
+  };
+  var clear = function (x, y) {
+    var offs = [[0, 0], [24, 0], [-24, 0], [0, 24], [0, -24], [17, 17], [-17, 17], [17, -17], [-17, -17]];
+    for (var i = 0; i < offs.length; i++) {
+      var px = x + offs[i][0], py = y + offs[i][1];
+      if (px < 2 || py < 2 || px > innerWidth - 2 || py > innerHeight - 2) continue;
+      var el = document.elementFromPoint(px, py);
+      if (!el || ours(el)) continue;
+      if (bad(el)) return false;
+    }
+    return true;
+  };
+  for (var c = 0; c < pts.length; c++) {
+    var p = pts[c];
+    if (!clear(p[0], p[1])) continue;
+    var ok = true;
+    if (from) for (var s = 1; s <= 4 && ok; s++) {
+      var t = s / 5;
+      ok = clear(from[0] + (p[0] - from[0]) * t, from[1] + (p[1] - from[1]) * t);
+    }
+    if (ok) return { x: p[0], y: p[1] };
+  }
+  return null;
+})`;
+
+/**
+ * Look B hold/wait move: humanGlide to (x, y) or the nearest safe point next to it (see above).
+ * Returns false (no move) when nothing near is safe. Outside look B: a plain glide.
+ */
+async function safeGlide(page: Page, x: number, y: number, opts: { idle: true; slow?: number; deadline?: number }): Promise<boolean> {
+  if (!isLookB()) {
+    await humanGlide(page, x, y, undefined, opts);
+    return true;
+  }
+  const cands: [number, number][] = [];
+  for (const [dx, dy] of [[0, 0], [0, 30], [0, -30], [-50, 0], [50, 0], [0, 60], [0, -60], [-110, 0], [110, 0]]) {
+    cands.push([clampX(x + dx), clampY(y + dy)]);
+  }
+  const { x: fx, y: fy } = getGlobalCursorPos();
+  const pt = (await page.evaluate(`${SAFE_JS}(${JSON.stringify(cands)}, ${JSON.stringify([fx, fy])})`).catch(() => null)) as
+    | { x: number; y: number }
+    | null;
+  if (!pt) return false;
+  await humanGlide(page, pt.x, pt.y, undefined, opts);
+  return true;
+}
 
 /** The held selection on screen: the doc's text selection, else the IDE's highlighted lines. */
 async function selectionRect(page: Page): Promise<Rect | null> {
@@ -42,7 +117,7 @@ async function selectionRect(page: Page): Promise<Rect | null> {
 }
 
 const clampX = (x: number): number => Math.min(1880, Math.max(30, x));
-const clampY = (y: number): number => Math.min(1010, Math.max(100, y));
+const clampY = (y: number): number => Math.min(1010, Math.max(FRAME_HEIGHT + 20, y));
 
 /** One slow sweep under the selection, left to right or back (~1-1.8 s). */
 async function sweep(page: Page, r: Rect, budgetMs: number, deadline: number): Promise<void> {
@@ -52,10 +127,10 @@ async function sweep(page: Page, r: Rect, budgetMs: number, deadline: number): P
   const b = r.right - w * (idleRand() * 0.15);
   const [x0, x1] = idleRand() < 0.7 ? [a, b] : [b, a];
   const slow = Math.min(4, Math.max(1.6, budgetMs / 700));
-  await humanGlide(page, clampX(x0), y, undefined, { idle: true, deadline });
+  if (!(await safeGlide(page, clampX(x0), y, { idle: true, deadline }))) return;
   if (Date.now() >= deadline) return;
   await sleep(Math.min(120 + idleRand() * 200, Math.max(0, deadline - Date.now())));
-  await humanGlide(page, clampX(x1), y + (idleRand() - 0.5) * 4, undefined, { idle: true, slow, deadline });
+  await safeGlide(page, clampX(x1), y + (idleRand() - 0.5) * 4, { idle: true, slow, deadline });
 }
 
 /** A small loop (30-60 px across) near the end of the selection. */
@@ -68,7 +143,7 @@ async function loop(page: Page, r: Rect, deadline: number): Promise<void> {
   for (let k = 0; k <= 6; k++) {
     if (Date.now() >= deadline) return;
     const a = a0 + dir * (k / 6) * Math.PI * 2;
-    await humanGlide(page, clampX(cx + Math.cos(a) * rad), clampY(cy + Math.sin(a) * rad * 0.8), undefined, { idle: true, slow: 1.3, deadline });
+    await safeGlide(page, clampX(cx + Math.cos(a) * rad), clampY(cy + Math.sin(a) * rad * 0.8), { idle: true, slow: 1.3, deadline });
   }
 }
 
@@ -99,7 +174,7 @@ export async function holdWithMotion(page: Page, until: number): Promise<void> {
 /* ------------------------------------------------------------------------------------------------
  * Look B in the demo: what the hand does while the `result` line, its `+` lines and the closing line
  * play over the answer (and, in single moves, during the agent wait). Always about the thing the voice
- * talks about: the newest reply (or where it should be), the user's prompt bubble, the page's own
+ * talks about: beside / under the newest reply (or blank chat space), beside the user's prompt, the page's own
  * target region (demo.render / expectUi selectors, set per take), else the chat column. Now and then
  * a small wheel turn of the chat when it scrolls, and back to where it was. Never a click, never a
  * selection, never a key. Idle stream only; every move is clock-bound and ends before the hold does.
@@ -126,7 +201,7 @@ interface Areas {
 async function demoAreas(page: Page): Promise<Areas | null> {
   // A string, not a function: tsx would wrap named page-side helpers in a `__name` the page lacks.
   const js = `(function (A, U, F, INPUT) {
-    var top = 100, bottom = window.innerHeight - 60;
+    var top = ${FRAME_HEIGHT + 20}, bottom = window.innerHeight - 60;
     var vis = function (el) {
       if (!el) return null;
       var r = el.getBoundingClientRect();
@@ -159,17 +234,21 @@ async function demoAreas(page: Page): Promise<Areas | null> {
 async function readAlong(page: Page, r: Rect, deadline: number): Promise<void> {
   const rows = Math.min(3, Math.max(1, Math.floor((r.bottom - r.top) / 40)));
   for (let k = 0; k < rows && Date.now() < deadline - 300; k++) {
-    const y = clampY(r.top + ((k + 0.5) / rows) * (r.bottom - r.top) + 6);
+    // Under the text line (between lines / below the block), never on a control: safeGlide checks it.
+    const y = clampY(k === rows - 1 ? r.bottom + 12 : r.top + ((k + 1) / rows) * (r.bottom - r.top));
     const w = Math.max(60, r.right - r.left);
-    await humanGlide(page, clampX(r.left + w * (0.03 + idleRand() * 0.1)), y, undefined, { idle: true, deadline });
+    if (!(await safeGlide(page, clampX(r.left + w * (0.03 + idleRand() * 0.1)), y, { idle: true, deadline }))) continue;
     await sleep(Math.min(150 + idleRand() * 250, Math.max(0, deadline - Date.now())));
-    await humanGlide(page, clampX(r.right - w * (0.05 + idleRand() * 0.2)), y + (idleRand() - 0.5) * 6, undefined, { idle: true, slow: 2.2 + idleRand(), deadline });
+    await safeGlide(page, clampX(r.right - w * (0.05 + idleRand() * 0.2)), y + (idleRand() - 0.5) * 6, { idle: true, slow: 2.2 + idleRand(), deadline });
   }
 }
 
-/** Rest on a box for a moment (a look at the user's own prompt). */
+/** Rest beside a box for a moment (a look at the user's own prompt), in the blank space next to it. */
 async function hoverOn(page: Page, r: Rect, deadline: number): Promise<void> {
-  await humanGlide(page, clampX(r.left + (r.right - r.left) * (0.25 + idleRand() * 0.5)), clampY((r.top + r.bottom) / 2 + (idleRand() - 0.5) * 8), undefined, { idle: true, deadline });
+  const left = idleRand() < 0.7;
+  const x = left ? r.left - 30 - idleRand() * 40 : r.left + (r.right - r.left) * (0.3 + idleRand() * 0.4);
+  const y = left ? (r.top + r.bottom) / 2 + (idleRand() - 0.5) * 8 : r.bottom + 16 + idleRand() * 8;
+  if (!(await safeGlide(page, clampX(x), clampY(y), { idle: true, deadline }))) return;
   await sleep(Math.min(600 + idleRand() * 700, Math.max(0, deadline - Date.now())));
 }
 
@@ -178,7 +257,7 @@ async function peekScroll(page: Page, s: NonNullable<Areas['scroll']>, deadline:
   if (deadline - Date.now() < 2600) return;
   const up = s.at > 120 || s.at + 120 > s.room; // at the bottom: look back up; at the top: look a bit further down
   const dist = Math.round(120 + idleRand() * 140) * (up ? -1 : 1);
-  await humanGlide(page, clampX(s.left + (s.right - s.left) * (0.3 + idleRand() * 0.4)), clampY((s.top + s.bottom) / 2), undefined, { idle: true, deadline });
+  if (!(await safeGlide(page, clampX(s.left + (s.right - s.left) * (0.3 + idleRand() * 0.4)), clampY((s.top + s.bottom) / 2), { idle: true, deadline }))) return;
   const notches = 3;
   for (let k = 0; k < notches; k++) {
     await page.mouse.wheel(0, dist / notches).catch(() => {});
@@ -249,11 +328,11 @@ export async function lookBIdleDrift(page: Page, driftY = 0): Promise<void> {
     const a = await demoAreas(page);
     const r = roll < 0.2 ? a?.reply ?? a?.chat : roll < 0.32 ? a?.prompt : a?.focus ?? a?.reply;
     if (r) {
-      await humanGlide(page, clampX(r.left + (r.right - r.left) * (0.15 + idleRand() * 0.6)), clampY(r.top + Math.min(r.bottom - r.top, 80) * (0.3 + idleRand() * 0.5)), undefined, { idle: true, deadline: Date.now() + 1500 });
+      await safeGlide(page, clampX(r.left + (r.right - r.left) * (0.15 + idleRand() * 0.6)), clampY(r.top + Math.min(r.bottom - r.top, 80) * (0.3 + idleRand() * 0.5)), { idle: true, deadline: Date.now() + 1500 });
       return;
     }
   }
   const ang = idleRand() * Math.PI * 2;
   const d = 40 + idleRand() * 40;
-  await humanGlide(page, clampX(x + Math.cos(ang) * d), clampY(y + Math.sin(ang) * d * 0.7 + driftY), undefined, { idle: true });
+  await safeGlide(page, clampX(x + Math.cos(ang) * d), clampY(y + Math.sin(ang) * d * 0.7 + driftY), { idle: true });
 }

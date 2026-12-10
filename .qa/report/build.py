@@ -22,8 +22,17 @@ FRESH_ONLY = None  # report date (YYYY-MM-DD) when --fresh-only is given
 TODAY_ONLY = None  # date (YYYY-MM-DD) when --today-only is given: rows not filmed that day get an empty result cell
 
 
+def no_finding_refs(s):
+    """Owner 2026-12-10: no finding numbers in the report docs. Drops 'FINDINGS.md #N' / 'finding #N'
+    references from a note ('(FINDINGS.md #12; runs 1, 2)' -> '(runs 1, 2)', '(FINDINGS.md #12)' -> '')."""
+    s = re.sub(r'\(\s*(?:see\s+)?(?:FINDINGS(?:\.md)?|findings?)\s*#\d+(?:\s*,\s*#\d+)*\s*\)', '', s)
+    s = re.sub(r'(?:see\s+)?(?:FINDINGS(?:\.md)?|findings?)\s*#\d+(?:\s*,\s*#\d+)*\s*[;,]?\s*', '', s)
+    return re.sub(r'\s+([.,;:])', r'\1', re.sub(r'  +', ' ', s)).strip()
+
+
 def esc(s):
-    return html.escape(s.replace('`', ''))   # notes may carry `code` marks; the doc gets plain text
+    # notes may carry `code` marks; the doc gets plain text
+    return html.escape(no_finding_refs(s.replace('`', '')))
 
 
 def href(l):
@@ -93,7 +102,8 @@ def covered_by(a, p):
 
 
 def findings_tag(p):
-    return '(' + ', '.join(f'#{n}' for n in p.get('findings') or []) + ')' if p.get('findings') else ''
+    """Owner 2026-12-10: no finding numbers (#N) in the report docs; they stay in FINDINGS.md / assignment.json."""
+    return ''
 
 
 def same_as_cell(a, p, m):
@@ -113,19 +123,19 @@ def same_as_cell(a, p, m):
 
 
 def not_available(p):
-    """A page that only shows the "Not available for <framework> yet" banner: no clip (AUTORECORDER §2b shape D)."""
-    return (p['status'] in ('❌', 'N/A') and not p.get('links')
-            and any(re.search(r'not available for [\w-]+ yet', n, re.I) for n in p.get('notes', [])))
+    """A page that says it is not available for the framework: no clip (AUTORECORDER §2b shape D)."""
+    return (p['status'] == '❌' and not p.get('links')
+            and any(re.search(r'not available|page says', n, re.I) for n in p.get('notes', [])))
 
 
 def not_available_cell(a, p):
-    """Owner 2026-12-10: those rows read "❌ N/A" plus the note, never a video."""
+    """Owner 2026-12-10: never a video. Owner 2026-12-11: the rows read "❌" plus the note (was "N/A")."""
     if TODAY_ONLY and not any(l.get('filmed') == TODAY_ONLY for q in a['pages'] for l in q.get('links') or []):
         return ''
     notes = [esc(n) for n in p['notes']]
     if a['report']['style'] != 'team':
         notes = [f'<span style="font-size:9pt">{n}</span>' for n in notes]
-    return '<br>'.join(['❌ N/A'] + notes)
+    return '<br>'.join(['❌'] + notes)
 
 
 def cell(a, p):

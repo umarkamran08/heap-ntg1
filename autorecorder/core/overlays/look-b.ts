@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { type BrowserContext, type Page } from 'playwright';
@@ -14,26 +14,26 @@ import { FRAME_HOST_ID, FRAME_TAB_IDS, frameBuilderJs } from './browser-frame';
  *  - restyles the taskbar (same element and tile ids, so clickTaskbarApp / TASKBAR_APPS still work)
  *    and the drawn cursor (a little smaller, lighter shadow; same hotspot);
  *  - on browser pages (doc, demo, dead link: anything not served at /__autorecord*), draws the
- *    window frame (overlays/browser-frame.ts) over the top 88 px and lays the page out in the band
- *    below it: `body { zoom; transform }` from an adopted stylesheet (not in the DOM, so React never
- *    sees it). The zoom (944/1080, like a browser zoomed to ~87%) keeps a `100vh` app whole between
+ *    window frame (overlays/browser-frame.ts, FRAME_HEIGHT px) over the top and lays the page out in
+ *    the band below it: `body { zoom; transform }` from an adopted stylesheet (not in the DOM, so React
+ *    never sees it). The zoom (band height / 1080, ~82%) keeps a `100vh` app whole between
  *    the frame and the taskbar; the transform puts it under the frame. Coordinates stay viewport
  *    true (getBoundingClientRect, elementFromPoint and the mouse agree), so no caller changes maths.
  *    The root scrollbar is hidden there (a viewport scrollbar paints over fixed elements, so it ran
  *    through the frame); the page still scrolls as before.
- *    Known cost: the app under test is shown at ~87% and its fixed elements are positioned inside
+ *    Known cost: the app under test is shown at ~82% and its fixed elements are positioned inside
  *    <body>; a library that mixes zoomed and unzoomed coordinates could misplace a popover.
  * The IDE and terminal windows get neither the frame nor the zoom.
  */
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
-/** Page band under the frame and above the taskbar: 944 px of the 1080 viewport. */
+/** Page band under the frame and above the taskbar (of the 1080 px viewport). */
 const ZOOM = (1080 - FRAME_HEIGHT - 48) / 1080;
 
 const CONDITIONS = ['Partly sunny', 'Mostly cloudy', 'Sunny', 'Cloudy', 'Light rain', 'Haze', 'Mostly sunny'];
-const DOC_TITLES = ['Quickstart', 'Introduction', 'Frontend Tools', 'Shared State', 'Interrupts', 'Generative UI', 'Agentic Chat UI'];
-const AVATAR = { letter: 'D', color: '#1a73e8' };
+/** Profile chip in the frame, as on the owner's desktop (a constant). */
+const PROFILE = { letter: 'M', color: '#00569f', label: 'Work' };
 
 /** FNV-1a of a calendar date, for the per-day weather. */
 function dayHash(day: string): number {
@@ -45,6 +45,41 @@ function dayHash(day: string): number {
   return x >>> 0;
 }
 
+/** A vendored icon (core/assets/icons, sources and licences in LICENSES.txt there) at `size` px. */
+function icon(name: string, size = 28): string {
+  try {
+    const svg = readFileSync(join(HERE, '..', 'assets', 'icons', `${name}.svg`), 'utf8').replace(/<\?xml[^>]*\?>/, '').trim();
+    return svg.replace(/^<svg\b/, `<svg width="${size}" height="${size}"`);
+  } catch {
+    return '';
+  }
+}
+
+function assetDataUrl(file: string, mime: string): string {
+  try {
+    return `data:${mime};base64,${readFileSync(join(HERE, '..', 'assets', 'icons', file)).toString('base64')}`;
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * The demo tab's icon: a Next app gets create-next-app's triangle (owner, 2026-12-10), a Vue or
+ * Angular app the favicon it serves; '' if it has none (Chrome's globe then).
+ */
+function appFavicon(): string {
+  const root = join(HERE, '..', '..', '..');
+  if (['frontend/app', 'frontend/src/app'].some((d) => existsSync(join(root, d, 'layout.tsx')))) {
+    return assetDataUrl('next-favicon.ico', 'image/x-icon');
+  }
+  for (const f of ['frontend/public/favicon.ico', 'my-copilot-app/public/favicon.ico']) {
+    try {
+      return `data:image/x-icon;base64,${readFileSync(join(root, f)).toString('base64')}`;
+    } catch {}
+  }
+  return '';
+}
+
 function fontB64(file: string): string {
   try {
     return readFileSync(join(HERE, '..', 'assets', file)).toString('base64');
@@ -53,30 +88,10 @@ function fontB64(file: string): string {
   }
 }
 
-/* Taskbar icons, look B: simple shapes drawn for this recorder, no product artwork copied. */
+/* Tray / weather / search glyphs: simple outlines drawn for this recorder. App icons: core/assets/icons. */
 const I = {
-  start:
-    '<svg width="22" height="22" viewBox="0 0 24 24"><g fill="#3aa0f2"><rect x="2.5" y="2.5" width="9" height="9" rx=".8"/><rect x="12.5" y="2.5" width="9" height="9" rx=".8"/><rect x="2.5" y="12.5" width="9" height="9" rx=".8"/><rect x="12.5" y="12.5" width="9" height="9" rx=".8"/></g></svg>',
   search:
     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>',
-  folder:
-    '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M2.5 6A1.5 1.5 0 0 1 4 4.5h5l2 2h9A1.5 1.5 0 0 1 21.5 8v1h-19z" fill="#d79a1d"/><path d="M2.5 9h19v9.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5z" fill="#f6c343"/><rect x="2.5" y="15" width="19" height="2" fill="#2f7fd6"/></svg>',
-  browser:
-    '<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e9473b"/><path d="M12 12 3.4 17A10 10 0 0 0 13 22z" fill="#2e9e4f"/><path d="M12 12h9.6A10 10 0 0 1 13 22z" fill="#f6b80e"/><circle cx="12" cy="12" r="4.6" fill="#fff"/><circle cx="12" cy="12" r="3.5" fill="#3b7ded"/></svg>',
-  code:
-    '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M17 2.5 21.5 4.6v14.8L17 21.5 7.6 13l-3.4 2.6-2-1V9.4l2-1L7.6 11z" fill="#1f88d8"/><path d="M17 7.3 11.4 12l5.6 4.7z" fill="#0b5ea3"/></svg>',
-  term:
-    '<svg width="24" height="24" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.6" fill="#2b2b2b" stroke="#5a5a5a" stroke-width="1"/><path d="m6.5 9.5 3 2.5-3 2.5" stroke="#f0f0f0" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 15.5h5" stroke="#bdbdbd" stroke-width="1.7" stroke-linecap="round"/></svg>',
-  pad:
-    '<svg width="24" height="24" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17.5" rx="2" fill="#3fa3e8"/><rect x="6" y="6.5" width="12" height="13" rx="1" fill="#f4fbff"/><path d="M8 10h8M8 12.8h8M8 15.6h5" stroke="#5aa9db" stroke-width="1.1" stroke-linecap="round"/></svg>',
-  mail:
-    '<svg width="24" height="24" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="#2a7bd6"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" stroke="#cfe6ff" stroke-width="1.4" fill="none"/></svg>',
-  chat:
-    '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="#2fb556"/><path d="M8 10h8M8 13.5h5.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>',
-  media:
-    '<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#f08a24"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg>',
-  gear:
-    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9c9c9" stroke-width="1.6"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg>',
   up: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e0e0e0" stroke-width="2.4" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg>',
   mic: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f0f0f0" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',
   wifi: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f0f0f0" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>',
@@ -105,27 +120,20 @@ function taskbarHtml(w: TaskbarB): string {
       : run
         ? '<div style="position:absolute;bottom:2px;width:6px;height:3px;background:rgba(255,255,255,0.45);border-radius:2px;"></div>'
         : '';
-  const tile = (id: string, icon: string, indId = '', run = false, badge = ''): string =>
-    `<div ${id ? `id="${id}" ` : ''}style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;position:relative;border-radius:4px;">${icon}${ind(indId, run)}` +
-    (badge
-      ? `<span style="position:absolute;top:3px;right:3px;min-width:14px;height:14px;border-radius:7px;background:#3d9ff0;color:#fff;font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 3px;box-sizing:border-box;line-height:1;">${badge}</span>`
-      : '') +
-    '</div>';
+  const tile = (id: string, icon: string, indId = '', run = false): string =>
+    `<div ${id ? `id="${id}" ` : ''}style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;position:relative;border-radius:6px;">${icon}${ind(indId, run)}</div>`;
   const wIcon = /rain/i.test(w.condition) ? I.rain : /cloud|haze/i.test(w.condition) ? I.cloud : /^sunny/i.test(w.condition) ? I.clear : I.sun;
   return [
     `<div style="display:flex;align-items:center;gap:8px;padding:0 10px;height:40px;">${wIcon}<div style="display:flex;flex-direction:column;line-height:1.2;"><span style="font-size:12px;color:#f3f3f3;">${w.temp}°C</span><span style="font-size:12px;color:#b9b9b9;">${w.condition}</span></div></div>`,
     '<div id="win11-taskbar-center-icons" style="display:flex;align-items:center;gap:2px;position:absolute;left:50%;transform:translateX(-50%);">',
-    tile('win11-taskbar-start', I.start),
-    `<div style="width:200px;height:32px;margin:0 6px;border-radius:16px;background:#2b2b2b;border:1px solid #3a3a3a;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 14px;color:#cfcfcf;font-size:14px;">${I.search}<span>Search</span></div>`,
-    tile('win11-taskbar-explorer', I.folder, '', true),
-    tile('win11-taskbar-chrome', I.browser, 'win11-chrome-indicator'),
-    tile('win11-taskbar-vscode', I.code, 'win11-vscode-indicator'),
-    tile('win11-taskbar-terminal', I.term, 'win11-terminal-indicator'),
-    tile('', I.mail),
-    tile('', I.chat, '', true, '3'),
-    tile('win11-taskbar-notepad', I.pad, 'win11-notepad-indicator'),
-    tile('', I.media),
-    tile('', I.gear),
+    tile('win11-taskbar-start', icon('windows11', 24)),
+    `<div style="width:220px;height:34px;margin:0 8px 0 4px;border-radius:17px;background:#2b2b2b;border:1px solid #3a3a3a;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 14px;color:#cfcfcf;font-size:14px;">${I.search}<span>Search</span></div>`,
+    tile('', icon('vlc')),
+    tile('win11-taskbar-vscode', icon('vscode', 28), 'win11-vscode-indicator'),
+    tile('win11-taskbar-chrome', icon('chrome', 28), 'win11-chrome-indicator'),
+    tile('win11-taskbar-explorer', icon('explorer', 30), '', true),
+    tile('win11-taskbar-terminal', icon('terminal', 27), 'win11-terminal-indicator'),
+    tile('', icon('edge', 27)),
     '</div>',
     '<div style="display:flex;align-items:center;gap:2px;font-size:12px;color:#f3f3f3;height:40px;">',
     `<div style="width:26px;height:40px;display:flex;align-items:center;justify-content:center;">${I.up}</div>`,
@@ -144,18 +152,16 @@ export function lookBInitScript(opts: { demoOrigin: string }): string {
   const day = new Date(Date.now() + 5 * 3600 * 1000).toISOString().slice(0, 10);
   const h = dayHash(day);
   const w: TaskbarB = { condition: CONDITIONS[h % CONDITIONS.length], temp: 9 + ((h >>> 8) % 16) };
-  const t = dayHash(`${day}|tabs`); // the same open tabs all day too
-  const i1 = t % DOC_TITLES.length;
-  const i2 = (i1 + 1 + ((t >>> 8) % (DOC_TITLES.length - 1))) % DOC_TITLES.length;
   const frame = frameBuilderJs({
     demoOrigin: opts.demoOrigin,
-    bgTitles: [DOC_TITLES[i1], DOC_TITLES[i2]],
-    avatar: AVATAR,
+    favicon: assetDataUrl('copilotkit-favicon.png', 'image/png'),
+    demoFavicon: appFavicon(),
+    profile: PROFILE,
   });
   const r400 = fontB64('Selawik-Regular.woff2');
   const r600 = fontB64('Selawik-Semibold.woff2');
   const barCss =
-    'position:fixed!important;bottom:0!important;left:0!important;width:100vw!important;height:48px!important;background:#1c1c1c!important;border-top:1px solid #2a2a2a!important;box-shadow:none!important;z-index:2147483645!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 4px 0 6px!important;box-sizing:border-box!important;font-family:"AR Selawik","Segoe UI Variable Small","Segoe UI",system-ui,sans-serif!important;user-select:none!important;pointer-events:auto!important;';
+    'position:fixed!important;bottom:0!important;left:0!important;width:100vw!important;height:48px!important;background:#1f1f1f!important;border-top:1px solid #2a2a2a!important;box-shadow:none!important;z-index:2147483645!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 4px 0 6px!important;box-sizing:border-box!important;font-family:"AR Selawik","Segoe UI Variable Small","Segoe UI",system-ui,sans-serif!important;user-select:none!important;pointer-events:auto!important;';
   return `(function () {
     try {
       if (window.top !== window) return;
@@ -171,12 +177,32 @@ export function lookBInitScript(opts: { demoOrigin: string }): string {
       var browserPage = /^https?:$/.test(location.protocol) && path.indexOf('/__autorecord') !== 0;
       window.__arTopInset = browserPage ? ${FRAME_HEIGHT} : 0;
       var app = path.indexOf('/__autorecord_ide__') === 0 ? 'vscode' : path.indexOf('/__autorecord_terminal__') === 0 ? 'terminal' : 'chrome';
+      if (document.adoptedStyleSheets !== undefined && window.CSSStyleSheet) {
+        try {
+          // The taskbar's running / active app pills, as on the owner's desktop (accent colour); the
+          // default painter (taskbar.ts) still sets them inline, these rules only restyle them.
+          var tb = new CSSStyleSheet();
+          tb.replaceSync('#win11-taskbar-overlay [id$="-indicator"]{height:3px!important;bottom:2px!important;border-radius:2px!important}#win11-taskbar-overlay [id$="-indicator"][style*="width: 16px"]{background:#f38064!important}#win11-taskbar-overlay [id$="-indicator"][style*="width: 6px"]{background:#9a9a9a!important}#win11-taskbar-center-icons > div[style*="rgba(255, 255, 255, 0.06)"]{background-color:#2e2e2e!important}');
+          document.adoptedStyleSheets = document.adoptedStyleSheets.concat([tb]);
+        } catch (e) {}
+      }
       if (browserPage && document.adoptedStyleSheets !== undefined && window.CSSStyleSheet) {
         try {
           var sh = new CSSStyleSheet();
           sh.replaceSync('body{zoom:${ZOOM.toFixed(5)}!important;transform:translateY(${(FRAME_HEIGHT / ZOOM).toFixed(3)}px)!important;transform-origin:0 0!important}html{scrollbar-width:none!important}');
           document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]);
         } catch (e) {}
+      }
+      // The docs site scrolls an inner box. An "On this page" jump also scrolls the window (or a clipped
+      // wrapper) by the frame's and taskbar's heights, which pulled the page up and left an empty strip
+      // above the taskbar (doc-only trial, 2026-12-11): put those back; the inner box keeps its scroll.
+      if (location.hostname === 'docs.copilotkit.ai') {
+        document.addEventListener('scroll', function (e) {
+          var t = e.target === document ? document.scrollingElement : e.target;
+          if (!t || !(t.scrollTop > 0)) return;
+          var root = t === document.documentElement || t === document.body;
+          if (root || /hidden|clip/.test(getComputedStyle(t).overflowY)) t.scrollTop = 0;
+        }, true);
       }
       var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
       var tick = function () {

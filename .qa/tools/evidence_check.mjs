@@ -179,13 +179,16 @@ function v2ScriptIssues(pages) {
     // without one is scrolled past unvoiced (heap-ntg1 gui-from-a2ui, 2026-12-07).
     const addedLines = labels.filter((at) => base(at) === "added").length;
     if (p.added && addedLines < p.added) why.push(`${p.added} ADDED block(s) in the IDE tabs but only ${addedLines} 'added' line(s)`);
-    for (const f of spec.forbidden[lv] || []) if (labels.some((at) => base(at) === f)) why.push(`'${f}' line on a ${lv} clip (never marked)`);
-    // A combined failure video (AUTORECORDER §2a): an `also` line naming the covered pages; on level 2 the
-    // closing `+` follows it. A page that covers nothing never shows an `also` segment.
+    for (const f of spec.forbidden[lv] || []) if (labels.some((at) => base(at) === f) && !(p.covers && (spec.coveringRequired || []).includes(f))) why.push(`'${f}' line on a ${lv} clip (never marked)`);
+    // A combined failure video (AUTORECORDER §2a): the main page's `evidence` lines, then one `also#n` line
+    // per covered page, all before `ide`. A page that covers nothing never shows an `also` segment.
     const alsoLines = labels.filter((at) => base(at) === "also");
     if (p.covers) {
       for (const r of spec.coveringRequired || ["also"]) if (!labels.some((at) => base(at) === r)) why.push(`no '${r}' line (the video covers ${p.covers} sameAs page(s))`);
       for (const at of alsoLines) if (Number(at.split("#")[1] || 1) > p.covers) why.push(`line '${at}': only ${p.covers} covered page(s)`);
+      if (alsoLines.length && alsoLines.length < p.covers) why.push(`${p.covers} covered pages but only ${alsoLines.length} 'also' line(s)`);
+      const ideAt = labels.findIndex((at) => base(at) === "ide");
+      if (ideAt >= 0 && labels.slice(ideAt).some((at) => base(at) === "also")) why.push("'also' line after 'ide' (the covered pages are shown in the doc step)");
     } else if (alsoLines.length) why.push("'also' line, but no page is sameAs this one (the take shows no covered pages)");
     const closing = (p.covers && (spec.closingPlusAfterCovering || {})[lv]) || spec.closingPlusAfter[lv];
     const lastAnchor = [...segs].reverse().find((x) => x.at !== "+")?.at;
@@ -218,7 +221,9 @@ async function main() {
     try { hs = haystacks(await get(p.docUrl.split("#")[0])); }
     catch (e) { errors.push(id); warn(`${id}: could not fetch ${p.docUrl} (${e.message}); recording anyway`); continue; }
     for (const ev of p.evidence) {
-      const ok = found(ev.text, hs);
+      let ok = found(ev.text, hs);
+      // Code inside a Demo/Code viewer tab loads on the click, so the fetched page never holds it: not checkable here.
+      if (!ok && String(ev.clickTab ?? "").includes(" > ")) { warn(`${id}: text is inside tab "${ev.clickTab}", not checked`); ok = true; }
       rows.push({ id, ok, text: ev.text });
       if (!ok) (missing[id] ||= []).push(ev.text);
     }

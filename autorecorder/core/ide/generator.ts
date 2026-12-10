@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { codiconFace, ICON_FAMILY, monoFontFace, MONO_STACK, uiFontFace, VSCODE_UI_STACK as UI_STACK } from '../assets/fonts';
 import { basename, join } from 'node:path';
 import { createHighlighter, type Highlighter } from 'shiki';
-import { lookBIdeParts, type IdeLookB } from './look-b';
+import { GREYED_FILE, lookBIdeParts, setiIcon, type IdeLookB } from './look-b';
 
 export { type IdeLookB };
 
@@ -129,6 +129,11 @@ const CI = {
   method: 'ea8c', klass: 'eb5b', remote: 'eb3a', check: 'eab2', copilot: 'ec1e',
 } as const;
 
+/** A file's icon: look B draws VS Code's own (Seti), every other take the glyphs below. */
+function fileIcon(name: string, look?: IdeLookB): string {
+  return look ? setiIcon(name) : getFileIcon(name.split('.').pop() ?? '');
+}
+
 function getFileIcon(ext: string): string {
   const isTsx = ext === 'tsx' || ext === 'ts' || ext === 'js' || ext === 'jsx';
   const isPython = ext === 'py';
@@ -207,7 +212,7 @@ export async function generateIdeHtml(
     .map((tab, idx) => {
       const fileName = basename(tab.filePath);
       const ext = fileName.split('.').pop() ?? '';
-      const icon = getFileIcon(ext);
+      const icon = fileIcon(fileName, look);
       const isActive = idx === activeTabIdx;
 
       return `
@@ -302,7 +307,7 @@ export async function generateIdeHtml(
             <span class="breadcrumb-item ${isLast ? 'active' : ''}">
               ${
                 isLast
-                  ? getFileIcon(ext)
+                  ? fileIcon(part, look)
                   : ''
               }
               <span>${escapeHtml(part)}</span>
@@ -396,19 +401,18 @@ export async function generateIdeHtml(
       walk(child, depth + 1);
     }
     for (const [name, tIdx] of [...node.files.entries()].sort(byName)) {
-      const ext = name.split('.').pop() ?? '';
       if (tIdx < 0) {
         // Look B: a real file that is not open (plain colour, no git tag).
         treeNodes.push(`
         <div class="tree-node file-node" style="padding-left:${8 + depth * 8 + 16}px">
-          ${guides(depth)}<span class="file-icon">${getFileIcon(ext)}</span>
-          <span class="file-label">${escapeHtml(name)}</span>
+          ${guides(depth)}<span class="file-icon">${fileIcon(name, look)}</span>
+          <span class="file-label"${GREYED_FILE.test(name) ? ' style="color:#8c8c8c"' : ''}>${escapeHtml(name)}</span>
         </div>`);
         continue;
       }
       treeNodes.push(`
         <div class="tree-node file-node${tIdx === activeTabIdx ? ' active-file' : ''}" data-tab-idx="${tIdx}" style="padding-left:${8 + depth * 8 + 16}px" onclick="window.switchIdeTab(${tIdx})">
-          ${guides(depth)}<span class="file-icon">${getFileIcon(ext)}</span>
+          ${guides(depth)}<span class="file-icon">${fileIcon(name, look)}</span>
           <span class="file-label" style="color:#e2c08d">${escapeHtml(name)}</span><span class="gtag">M</span>
         </div>`);
     }
@@ -418,7 +422,7 @@ export async function generateIdeHtml(
   const primaryExt = basename(primaryFilePath).split('.').pop() ?? '';
   const primaryLang = getLangLabel(primaryExt);
   const projectName = basename(rootDir) || 'workspace';
-  const lb = look ? lookBIdeParts(look, getFileIcon, ci, MONO_STACK) : null;
+  const lb = look ? lookBIdeParts(look, setiIcon, ci, MONO_STACK) : null;
 
   return `<!DOCTYPE html>
 <html lang="en">

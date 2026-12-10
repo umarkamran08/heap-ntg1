@@ -1,57 +1,19 @@
 {
  "clip": "ANTIGRAVITY-react-34-MarkdownMode",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "So I'm on Markdown mode, Google Antigravity for React, and umm, there's an issue here."
+   "text": "I'm on the Markdown Mode page, Antigravity on React, and I wanted to report an issue."
   },
   {
    "at": "evidence",
-   "text": "It says any other agent just needs the run's context in its system prompt, but uh, never how you'd do that for an Antigravity agent."
-  },
-  {
-   "at": "ide",
-   "text": "Here's my app, page code dropped straight in, umm, nothing changed."
-  },
-  {
-   "at": "versions",
-   "text": "And these are the versions it installed today."
-  },
-  {
-   "at": "demo",
-   "text": "Alright, let's run this one."
-  },
-  {
-   "at": "action",
-   "text": "I'm asking for a seat estimator with a slider, twenty nine dollars a seat."
+   "text": "It says to put the context into the system prompt, but, uh, it doesn't show how for Antigravity."
   },
   {
    "at": "+",
-   "text": "So, umm, a small UI block should show up right here in the chat, with a slider I can drag."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, give it a second."
-  },
-  {
-   "at": "waiting",
-   "text": "Hmm, still going."
-  },
-  {
-   "at": "result",
-   "text": "And there's no UI block, the estimator never shows up, the reply is empty or just text."
-  },
-  {
-   "at": "server-error",
-   "text": "And here's the terminal, umm, the error it logged during that run."
-  },
-  {
-   "at": "notepad",
-   "text": "So markdown mode should render a small UI in the chat, nothing renders, and the page skips how to pass the context to Antigravity."
-  },
-  {
-   "at": "+",
-   "text": "So that one's worth fixing."
+   "text": "So please add the code for it. Thank you."
   }
  ],
  "page": "gui-markdown-mode"

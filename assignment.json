@@ -841,12 +841,8 @@
     "page": "components",
     "evidence": [
      {
-      "text": "Already have CopilotKit running? Do step 3 only.",
-      "caption": "Step 3 shortcut has guidance for built-in and LangChain agents only, nothing for Antigravity (FINDINGS.md #42)"
-     },
-     {
       "text": "The agent is a built-in agent in factory mode",
-      "caption": "The only full setup is an OpenAI/TanStack BuiltInAgent, no Antigravity agent (FINDINGS.md #42)"
+      "caption": "The only agent setup is a built-in agent, not Antigravity"
      }
     ],
     "note": [
@@ -942,12 +938,8 @@
     "level": 1,
     "evidence": [
      {
-      "text": "The agent gets the descriptions and the schemas.",
-      "caption": "Says the agent gets the catalog; the page never shows an Antigravity agent that does (FINDINGS.md #89)"
-     },
-     {
       "text": "generativeUI={{ ui: shopUI }}",
-      "caption": "Only the frontend provider; no Antigravity agent setup on the page (FINDINGS.md #89)"
+      "caption": "Frontend only; no Antigravity agent setup"
      }
     ],
     "note": [
@@ -1042,11 +1034,7 @@
     "evidence": [
      {
       "text": "state: { cart: cartSchema },",
-      "caption": "Cart state is frontend only; no Antigravity agent setup on the page (FINDINGS.md #91)"
-     },
-     {
-      "text": "Now the card shows live cart data, its button runs your code, and the form keeps the user's input.",
-      "caption": "Promises a working card; the agent side that renders it is never shown (FINDINGS.md #91)"
+      "caption": "Frontend only; no Antigravity agent setup"
      }
     ],
     "note": [
@@ -1141,7 +1129,7 @@
     "evidence": [
      {
       "text": "For a LangChain Python agent, add CopilotKitMiddleware.",
-      "caption": "Reply is text only, no component (FINDINGS.md #95)"
+      "caption": "Only LangChain middleware, no Antigravity setup"
      }
     ],
     "note": [
@@ -1189,7 +1177,7 @@
     "evidence": [
      {
       "text": "Any other agent needs one thing: put the run's context entries into its system prompt.",
-      "caption": "Run fails or the reply is text only, no component (FINDINGS.md #97)"
+      "caption": "Never says how to do this on Antigravity"
      }
     ],
     "note": [
@@ -1765,7 +1753,7 @@
    "child": true,
    "docPath": "human-in-the-loop/useInterrupt",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "❌",
    "findings": [],
    "notes": [
     "Note: not available, the page says Google Antigravity doesn't support it."
@@ -1786,7 +1774,7 @@
    "child": true,
    "docPath": "human-in-the-loop/headless",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "❌",
    "findings": [],
    "notes": [
     "Note: not available, the page says Google Antigravity doesn't support it."

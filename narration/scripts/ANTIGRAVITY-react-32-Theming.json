@@ -13,7 +13,7 @@
     { "at": "action", "text": "and if I ask it for a card with a subscribe button and a short description of the team plan, it should theoretically come out in the amber colors from the page." },
     { "at": "sent", "text": "So the request has gone through and it is, uh, working on it," },
     { "at": "waiting", "text": "and the run is still in progress here." },
-    { "at": "result", "text": "But as you can see the reply is empty and nothing rendered at all, so there is no themed card, or rather no card of any kind." },
+    { "at": "result", "text": "But as you can see there is no card here at all, whatever it replies it never renders one, so the theme has nothing to show up on." },
     { "at": "+", "text": "It seems the render UI call has no renderer behind it, and the page never names the Antigravity agent either." },
     { "at": "server-error", "text": "And in the terminal, this is the error it logged for that run." },
     { "at": "+", "text": "So kindly look into this issue, thank you." }

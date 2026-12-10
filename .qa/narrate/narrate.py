@@ -474,11 +474,11 @@ def v2_voice_sync(segs, starts, durs, marks, total, spec=None, checkpoints=(), s
     for r in (spec.get("required") or {}).get(f"level{level}", []):
         if r not in labels:
             issues.append(f"script has no '{r}' line (required on a level-{level} v2 clip)")
+    covering = any(m["label"] == "also" for m in marks) or "also" in labels
     if has_look:
         for f in (spec.get("forbidden") or {}).get(f"level{level}", []):
-            if f in labels:
+            if f in labels and not (covering and f in (spec.get("coveringRequired") or [])):
                 issues.append(f"script has a '{f}' line (look {look}, level {level}: never marked)")
-        covering = any(m["label"] == "also" for m in marks) or "also" in labels
         closing = ((spec.get("closingPlusAfterCovering") or {}).get(f"level{level}") if covering else None)             or (spec.get("closingPlusAfter") or {}).get(f"level{level}")
         anchors = [sg["at"] for sg in segs if sg["at"] != "+"]
         if closing and (not segs or segs[-1]["at"] != "+" or not anchors or not _closing_ok(_base(anchors[-1]), closing)):
@@ -496,8 +496,7 @@ def v2_voice_sync(segs, starts, durs, marks, total, spec=None, checkpoints=(), s
         for ts in sents:
             tr = next((r for r in results if r >= ts), total if total is not None else ts)
             windows.append((ts, tr + LEAD))
-    # A combined failure video's `also` segment (one `also` mark per covered page, AUTORECORDER §2a) gives
-    # nested windows to the same `also-end`: merge them, so no stretch of time is subtracted twice.
+    # Overlapping windows (two `sent` marks before one `result`) are merged, so no time is subtracted twice.
     merged = []
     for w0, w1 in sorted(windows):
         if merged and w0 <= merged[-1][1]:
@@ -735,6 +734,7 @@ def cmd_mix(a):
     # compressor, no echo. LEAD and FOLLOW_GAP are unchanged.
     mix_b = script.get("mix") == "b"
     bg = BG_LEVEL * (MIX_B_BG if mix_b else 1.0)
+    mix_b_iv = []   # mix b: each line's [start, end] in the clip (for the room-tone match)
     for k, (audio, start) in enumerate(placed):
         inputs += ["-i", audio]
         ms = int(start * 1000)
@@ -743,13 +743,17 @@ def cmd_mix(a):
         tempo = ""
         h = int(hashlib.sha256(texts[k].encode("utf8")).hexdigest()[:8], 16)
         if mix_b:
-            tempo = f",atempo={1.0 + (h % 31) / 1000:.3f}"
+            tp = 1.0 + (h % 31) / 1000
+            tempo = f",atempo={tp:.3f}"
             g = int(hashlib.sha256(("gain\0" + texts[k]).encode("utf8")).hexdigest()[:8], 16)
             tempo += f",volume={-1.5 + (g % 31) / 10:.1f}dB"
+            mix_b_iv.append((start, start + probe_dur(audio) / float(f"{tp:.3f}")))
         elif natural:
             tempo = f",atempo={0.97 + (h % 61) / 1000:.3f}"
         filters.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=mono{tempo},adelay={ms}|{ms}[v{k}]")
     n = len(placed)
+    if mix_b:
+        return mix_b_finish(a, inputs, filters, n, total, mix_b_iv)
     # Room tone: brown noise + faint 110 Hz hum at one fixed level, no fades/ducking (VOICE.md section 3).
     # BG_LEVEL scales the room tone and the mic hiss together (owner, 2026-12-02: 0.6).
     filters.append(f"anoisesrc=color=brown:amplitude=0.07:duration={total:.2f}:sample_rate=48000:seed=7,"
@@ -793,6 +797,84 @@ def cmd_mix(a):
         if foley_wav and os.path.exists(foley_wav):
             os.remove(foley_wav)
     print(f"wrote {a.out} ({probe_dur(a.out):.2f}s, {n} lines, {len(ev)} click/key sounds)")
+    return 0
+
+
+# Mix b room tone (owner, 2026-12-10: one continuous floor, no step when a line starts or ends). The saved
+# lines carry the cloned reference's own noise floor (about -45 dBFS before loudnorm, ~-36 after); a room
+# tone far below it made the hiss switch on and off with the voice. So: a mild expander on each line (before
+# tempo/gain; durations unchanged) lowers its floor between words, the remaining floor is measured in the
+# voice as heard, and one steady room tone (the usual fan + hiss, no hum) runs under the whole clip at that
+# level + MIX_B_ROOM_DB, with no fades and no gating.
+MIX_B_VOICE = "highpass=f=95,lowpass=f=8000,equalizer=f=2800:t=q:w=1.2:g=2,acompressor=threshold=-22dB:ratio=3:attack=8:release=150,loudnorm=I=-16:TP=-1.5"
+MIX_B_EXPAND = "agate=threshold=-36dB:ratio=3:range=0.2:knee=4:attack=5:release=140:detection=rms"
+MIX_B_ROOM_DB = 3.5   # in a pause inside a line its residual floor adds to the room tone (~+1.5 dB over the
+                      # room tone alone), so pauses and the gaps between lines sit within 2 dB
+MIX_B_BED = ("anoisesrc=color=brown:amplitude=0.07:duration={d:.2f}:sample_rate=48000:seed=7,highpass=f=60,lowpass=f=1000,volume=0.9[fan];"
+             "anoisesrc=color=pink:amplitude=0.16:duration={d:.2f}:sample_rate=48000:seed=3,highpass=f=150,lowpass=f=6000[hiss];"
+             "[fan][hiss]amix=inputs=2:normalize=0[bed]")
+
+def _f32(args):
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", *args, "-ac", "1", "-ar", "48000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).astype(np.float64)
+
+def mix_b_floor(x, intervals, sr=48000):
+    """RMS of the noise floor inside the voice lines: per line, the 21 ms windows within 3 dB of its 5th
+    percentile (digital silence left out); the median over lines."""
+    import numpy as np
+    w, out = 1024, []
+    for s0, e0 in intervals:
+        seg = x[int((s0 + 0.1) * sr):int((e0 - 0.05) * sr)]
+        db = np.array([10 * np.log10(np.mean(seg[i:i + w] ** 2) + 1e-20) for i in range(0, len(seg) - w, w // 2)])
+        db = db[db > -90]
+        if len(db) >= 8:
+            lo = np.percentile(db, 5)
+            out.append(10 ** (np.mean(db[db <= lo + 3.0]) / 20))
+    return float(np.median(out)) if out else None
+
+def mix_b_finish(a, inputs, filters, n, total, intervals):
+    """Mix b output: the voice (cmd_mix's per-line chains + expander, then the voice chain) over one
+    continuous room tone matched to the voice's own floor."""
+    import numpy as np
+    out_abs = os.path.abspath(a.out)
+    os.makedirs(os.path.dirname(out_abs) or ".", exist_ok=True)
+    voice_wav, room_raw = out_abs + ".voice.wav", out_abs + ".room.f32"
+    foley_wav = None
+    try:
+        fs = [f.replace("aformat=channel_layouts=mono,", f"aformat=channel_layouts=mono,{MIX_B_EXPAND},", 1) for f in filters]
+        fs.append("".join(f"[v{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,{MIX_B_VOICE},"
+                  f"apad,atrim=0:{total:.3f}[vn]")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fs), "-map", "[vn]",
+                        "-ar", "48000", "-ac", "1", "-c:a", "pcm_f32le", voice_wav], check=True)
+        floor = mix_b_floor(_f32(["-i", voice_wav]), intervals)
+        if floor is None:
+            sys.exit("error: mix b: no quiet stretch inside the lines to measure the floor")
+        bed = _f32(["-filter_complex", MIX_B_BED.format(d=total + 0.5), "-map", "[bed]"])
+        target = floor * 10 ** (MIX_B_ROOM_DB / 20)
+        (bed * (target / max(1e-9, float(np.sqrt(np.mean(bed * bed)))))).astype("<f4").tofile(room_raw)
+        ev = input_events(a.timeline) if getattr(a, "foley", False) else []
+        fx_in, fx_f = [], ""
+        if ev:
+            foley_wav = out_abs + ".foley.wav"
+            make_foley(ev, total, foley_wav)
+            fx_in, fx_f = ["-i", foley_wav], "[3:a]aformat=sample_rates=48000:channel_layouts=mono,volume=0.8[fx];"
+        mixf = (f"{fx_f}[1:a]aformat=sample_rates=48000:channel_layouts=mono[vn];"
+                "[2:a]aformat=sample_rates=48000:channel_layouts=mono[room];"
+                f"[vn][room]{'[fx]' if ev else ''}amix=inputs={3 if ev else 2}:normalize=0,aresample=48000,"
+                "aformat=sample_rates=48000:channel_layouts=stereo[aout]")
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", a.clip, "-i", voice_wav, "-f", "f32le", "-ar", "48000", "-ac", "1", "-i", room_raw,
+               *fx_in, "-filter_complex", mixf, "-map", "0:v", "-map", "[aout]",
+               *(["-c:v", "copy"] if video_codec(a.clip) == "h264" else MIX_X264),
+               "-movflags", "+faststart", "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}", a.out]
+        subprocess.run(cmd, check=True)
+    finally:
+        for f in (voice_wav, room_raw, foley_wav):
+            if f and os.path.exists(f):
+                os.remove(f)
+    print(f"wrote {a.out} ({probe_dur(a.out):.2f}s, {n} lines, mix b: room tone {20 * math.log10(target):.1f} dBFS, "
+          f"lines' floor {20 * math.log10(floor):.1f} dBFS)")
     return 0
 
 

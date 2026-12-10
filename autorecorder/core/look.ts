@@ -26,8 +26,8 @@ export function isLookB(): boolean {
   return look === 'b' && !isFast();
 }
 
-/** Height of the browser window frame (tab strip + toolbar) over the doc and demo, CSS px. */
-export const FRAME_HEIGHT = 88;
+/** Height of the browser window frame (tab strip + toolbar + bookmarks bar) over the doc and demo, CSS px. */
+export const FRAME_HEIGHT = 145;
 
 /** Taskbar height (same as overlays/taskbar.ts TASKBAR_HEIGHT; repeated to keep this module dependency-free). */
 const BAR = 48;

@@ -191,6 +191,19 @@ export function voiceHoldMs(label: string, ownLineOnly = false): number {
 }
 
 /**
+ * Milliseconds left until the line at `key` (with its `+` lines) has ended, on the same clock as
+ * voiceGate (the head the recorder trims counts, which voiceHoldMs ignores); 0 when there is none.
+ */
+export function voiceLeftMs(key: string): number {
+  if (!plan || !enabled || !timelineNow()) return 0;
+  let i = plan.segs.findIndex((s) => s.at === key);
+  if (i < 0) return 0;
+  while (i + 1 < plan.segs.length && plan.segs[i + 1].at === '+') i++;
+  const end = ends(plan, i + 1)[i];
+  return end == null ? 0 : Math.max(0, Math.round((end + SAFETY - timelineNow()) * 1000));
+}
+
+/**
  * Whether the take's script has a line at `key` (`label#n`; `#1` also matches the bare label).
  * No script → false. Independent of the voice being on, so probes select the same blocks as takes.
  * ADDED blocks are selected only when voiced (owner, 2026-11-25).

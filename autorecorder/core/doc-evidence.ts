@@ -3,7 +3,7 @@ import { isFast } from './fast';
 import { getGlobalCursorPos, humanGlide, idleNudge, sleep, smoothWheelBurst } from './overlays/cursor';
 import { rand } from './overlays/human';
 import { checkpoint, keyframe, keyframeNow, mark, probeText } from './timeline';
-import { voiceGate, voiceHoldMs } from './voice';
+import { voiceGate, voiceHoldMs, voiceLeftMs } from './voice';
 import { frameInset, isLookB } from './look';
 import { holdWithMotion } from './overlays/hold-motion';
 
@@ -269,6 +269,11 @@ async function jumpViaToc(page: Page, target: Locator, dist: number): Promise<vo
 
 /** `strict` (item.tabStrict): exact label, and no click when the tab is already selected. */
 async function clickDocTab(page: Page, label: string, strict = false, fast = false): Promise<void> {
+  // "Code > delegation-log.tsx": tabs inside tabs (the embedded demo's Code tab, then its file), in order.
+  if (label.includes(' > ')) {
+    for (const part of label.split(' > ')) await clickDocTab(page, part.trim(), strict, fast);
+    return;
+  }
   const tab = page.getByRole('tab', strict ? { name: label, exact: true } : { name: label }).first();
   let box = (await tab.count()) ? await tab.boundingBox().catch(() => null) : null;
   if (!box) {
@@ -285,6 +290,25 @@ async function clickDocTab(page: Page, label: string, strict = false, fast = fal
   await humanGlide(page, box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await sleep(strict ? 1500 : 700);
+}
+
+/**
+ * Look B: the page title drag-selected under the `doc` line, as a person names the page they are on,
+ * then held until that line ends. Nothing is selected when there is no visible title. Never throws.
+ */
+export async function selectDocTitle(page: Page): Promise<void> {
+  if (isFast()) return;
+  try {
+    const h1 = page.locator('h1:visible').first();
+    const text = ((await h1.innerText({ timeout: 2000 })) ?? '').trim();
+    if (!text || text.split(/\s/).length > 12) return;
+    await sleep(400 + rand() * 400);
+    await dragSelect(page, h1, text);
+    await holdWithMotion(page, Date.now() + Math.min(9000, Math.max(800, voiceLeftMs('doc'))));
+    await page.evaluate(() => window.getSelection()?.removeAllRanges()).catch(() => {});
+  } catch (e) {
+    console.warn(`   ⚠️ Doc title not selected: ${String(e).slice(0, 120)}`);
+  }
 }
 
 /** `inTab`: look only inside the open tab panel (item.tabStrict). */
@@ -426,6 +450,7 @@ async function wheelIntoView(page: Page, target: Locator, text?: string, fast = 
   const low = isLookB() ? 60 : 30;
   const mid = isLookB() ? (top + vh - 48) / 2 : vh * 0.5;
   let lastPageY: number | null = null;
+  let lastInnerY: number | null = null;
   let stalls = 0;
   let retried = false;
   for (let i = 0; i < 60; i++) {
@@ -434,11 +459,14 @@ async function wheelIntoView(page: Page, target: Locator, text?: string, fast = 
     const { textY, inner } = await scrollInfo(target, text);
     const ty = textY ?? box.y + Math.min(box.height, 120) / 2;
     // 1. The box is on screen but the line is scrolled away inside it: wheel over the box.
-    if (inner && inner.top > 60 + top && inner.bottom < vh - low && (ty < inner.top + 24 || ty > inner.bottom - 24)) {
+    // Look B: a line at the very top (or bottom) of its box can't move further in: stop wheeling over it.
+    const innerStuck: boolean = isLookB() && lastInnerY !== null && Math.abs(ty - lastInnerY) < 2;
+    if (!innerStuck && inner && inner.top > 60 + top && inner.bottom < vh - low && (ty < inner.top + 24 || ty > inner.bottom - 24)) {
       const cx = inner.left + Math.min(220, (inner.right - inner.left) / 2);
       const cy = (inner.top + inner.bottom) / 2;
       const { x, y } = getGlobalCursorPos();
       if (Math.abs(x - cx) > 40 || Math.abs(y - cy) > 40) await humanGlide(page, cx, cy);
+      lastInnerY = ty;
       const want = ty - cy;
       await wheelBurst(page, Math.sign(want) * Math.min(Math.abs(want), 420), fast);
       continue;
@@ -588,9 +616,10 @@ async function textCentreY(target: Locator, text: string): Promise<number | null
 /**
  * Real mouse drag over `text` inside `target`; the browser's selection grows under the cursor.
  * Returns false (and drags nothing) when the text isn't on screen. Also used by engine.ts for the
- * plain doc-code selection on clips without evidence.
+ * plain doc-code selection on clips without evidence. `quick` (the `also` segment): clock-bound moves,
+ * so a slow-painting CI browser never stretches them, and a shorter look before the drag.
  */
-export async function dragSelect(page: Page, target: Locator, text: string): Promise<boolean> {
+export async function dragSelect(page: Page, target: Locator, text: string, quick = false): Promise<boolean> {
   let pts = await locateText(target, text);
   const vh = page.viewportSize()?.height ?? 900;
   // Never drag at a guess: a miss selects whatever is under the cursor (the docs banner, prose).
@@ -609,14 +638,15 @@ export async function dragSelect(page: Page, target: Locator, text: string): Pro
   // last one; now and then it runs a word too far and pulls back.
   const before = 2 + rand() * 4;
   const after = rand() * 8;
-  await humanGlide(page, pts.sx - before, pts.sy);
-  await sleep(300 + rand() * 300);
+  const clock = () => (quick ? { deadline: Date.now() + 4000 } : {});
+  await humanGlide(page, pts.sx - before, pts.sy, undefined, clock());
+  await sleep(quick ? 100 + rand() * 120 : 300 + rand() * 300);
   await page.mouse.down();
-  if (rand() < 0.3) {
+  if (!quick && rand() < 0.3) {
     await humanGlide(page, pts.ex + 30 + rand() * 30, pts.ey, undefined, { drag: true });
     await sleep(120 + rand() * 120);
   }
-  await humanGlide(page, pts.ex + after, pts.ey, undefined, { drag: true });
+  await humanGlide(page, pts.ex + after, pts.ey, undefined, { drag: true, ...clock() });
   await sleep(120);
   await page.mouse.up();
   // The selection must still cover the whole evidence text; if the loose
@@ -727,4 +757,30 @@ async function lineSpan(target: Locator, text: string): Promise<TextSpan | null>
       return { sx: sBox.left + 1, sy: sBox.top + sBox.height / 2, ex: eBox.right - 1, ey: eBox.top + eBox.height / 2 };
     }, text)
     .catch(() => null);
+}
+
+/**
+ * Opens (its tab, callout), travels to and drag-selects one evidence text on the doc page that just
+ * opened; no mark, no hold. For the `also` segment (core/also-pages.ts). False: not found / not selected.
+ */
+export async function selectDocEvidence(page: Page, item: DocEvidenceItem, findMs = 3000): Promise<boolean> {
+  const strict = !!(item.clickTab && item.tabStrict);
+  if (item.clickTab) await clickDocTab(page, item.clickTab, strict, true);
+  const find = async () => (strict && (await findEvidence(page, item.text, true))) || (await findEvidence(page, item.text));
+  const deadline = Date.now() + findMs;
+  let target = await find();
+  while (!target && Date.now() < deadline) {
+    await sleep(150);
+    target = await find();
+  }
+  if (!target && (await revealHiddenMatch(page, item.text))) target = await find();
+  if (!target && (await openDetailsFor(page, item.text))) target = await find();
+  if (!target) return false;
+  // Already comfortably on screen (most covered pages: near the top): no scrolling.
+  const y = await textCentreY(target, item.text);
+  const vh = page.viewportSize()?.height ?? 900;
+  if (y == null || y < 150 + frameInset() || y > vh - 260) await travelTo(page, target, item.text);
+  if (await dragSelect(page, target, item.text, true)) return true;
+  await wheelIntoView(page, target, item.text, true);
+  return dragSelect(page, target, item.text, true);
 }

@@ -1,29 +1,19 @@
 {
  "clip": "ANTIGRAVITY-react-29-Catalogs",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "Next up, the Catalogs page for Google Antigravity on React, and there's a gap on it."
+   "text": "I'm on the Catalogs page, Antigravity on React, and I wanted to report an issue."
   },
   {
    "at": "evidence",
-   "text": "It says the agent gets the component descriptions and schemas, uh, but there's no Antigravity agent setup anywhere on the page."
-  },
-  {
-   "at": "evidence#2",
-   "text": "All you get is the catalog handed to the provider here, which is just the frontend half."
+   "text": "So this snippet passes the catalog on the frontend, but, uh, there's no Antigravity agent setup on this page."
   },
   {
    "at": "+",
-   "text": "So nothing on the agent side would ever render these components as written."
-  },
-  {
-   "at": "notepad",
-   "text": "Same story as Components and surfaces, the Antigravity setup is just missing."
-  },
-  {
-   "at": "+",
-   "text": "Please take a look when you can."
+   "text": "Please add that part. Thank you."
   }
  ],
  "page": "gui-catalogs"
