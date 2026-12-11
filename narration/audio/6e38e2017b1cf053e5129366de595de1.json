@@ -1,0 +1,11 @@
+{
+ "text": "This declares the cart state in the catalog. But, uh, the page is all frontend, there's nothing for the Antigravity agent that renders the card.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 10.896,
+ "file": "6e38e2017b1cf053e5129366de595de1.mp3",
+ "clip": "ANTIGRAVITY-react-31-StateAndActions",
+ "at": "evidence#2",
+ "speed": 0.9,
+ "speedVia": "fish"
+}
