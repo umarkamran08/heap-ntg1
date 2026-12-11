@@ -1,0 +1,11 @@
+{
+ "text": "For your own agent, it says to pass the run's tools and context to the model, like in step two.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 7.594,
+ "file": "bf161f5826779876d4dbbd2c1ac8fd1a.mp3",
+ "clip": "ANTIGRAVITY-react-10-Components",
+ "at": "evidence#2",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

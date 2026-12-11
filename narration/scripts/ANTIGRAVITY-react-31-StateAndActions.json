@@ -9,11 +9,15 @@
   },
   {
    "at": "evidence",
-   "text": "This snippet sets up the cart on the frontend, and, uh, the Antigravity side of it isn't on the page."
+   "text": "So the agent's supposed to render a product card that reads and updates the cart in your app."
+  },
+  {
+   "at": "evidence#2",
+   "text": "This declares the cart state in the catalog. But, uh, the page is all frontend, there's nothing for the Antigravity agent that renders the card."
   },
   {
    "at": "+",
-   "text": "So please add the agent setup. Thank you."
+   "text": "So you don't know how to set up the agent side. Please add that. Thank you."
   }
  ],
  "page": "gui-state-and-actions"

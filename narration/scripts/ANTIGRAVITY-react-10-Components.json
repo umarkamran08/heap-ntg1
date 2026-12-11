@@ -9,11 +9,19 @@
   },
   {
    "at": "evidence",
-   "text": "The agent it sets up here is a built-in agent, uh, it's not the Antigravity one."
+   "text": "So the agent's supposed to render real components in the chat, like a table for a prompt like this."
+  },
+  {
+   "at": "evidence#2",
+   "text": "For your own agent, it says to pass the run's tools and context to the model, like in step two."
+  },
+  {
+   "at": "evidence#3",
+   "text": "But step two is, uh, CopilotKit's built-in agent, so it doesn't show how to do that with Antigravity."
   },
   {
    "at": "+",
-   "text": "So please add the Antigravity setup for this. Thank you."
+   "text": "So please add the Antigravity setup. Thank you."
   }
  ],
  "page": "generative-ui-components"

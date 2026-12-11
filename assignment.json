@@ -837,8 +837,17 @@
     "page": "components",
     "evidence": [
      {
+      "text": "\"Compare these three plans\" wants a table.",
+      "select": "\"Compare these three plans\" wants a table."
+     },
+     {
+      "text": "Your agent must pass the run's tools and context to its model, as in step 2.",
+      "select": "Your agent must pass the run's tools and context to its model, as in step 2."
+     },
+     {
       "text": "The agent is a built-in agent in factory mode",
-      "caption": "The only agent setup is a built-in agent, not Antigravity"
+      "caption": "The only agent setup is a built-in agent, not Antigravity",
+      "select": "The agent is a built-in agent in factory mode"
      }
     ],
     "note": [
@@ -934,8 +943,13 @@
     "level": 1,
     "evidence": [
      {
+      "text": "A catalog lists the components that the agent can use.",
+      "select": "A catalog lists the components that the agent can use."
+     },
+     {
       "text": "generativeUI={{ ui: shopUI }}",
-      "caption": "Frontend only; no Antigravity agent setup"
+      "caption": "Frontend only; no Antigravity agent setup",
+      "select": "generativeUI={{ ui: shopUI }}"
      }
     ],
     "note": [
@@ -1029,8 +1043,13 @@
     "level": 1,
     "evidence": [
      {
+      "text": "You want a product card that the agent rendered to act like the rest of your app.",
+      "select": "You want a product card that the agent rendered to act like the rest of your app."
+     },
+     {
       "text": "state: { cart: cartSchema },",
-      "caption": "Frontend only; no Antigravity agent setup"
+      "caption": "Frontend only; no Antigravity agent setup",
+      "select": "state: { cart: cartSchema },"
      }
     ],
     "note": [
@@ -1124,8 +1143,13 @@
     "level": 1,
     "evidence": [
      {
+      "text": "The agent must send the UI to the app somehow",
+      "select": "The agent must send the UI to the app somehow"
+     },
+     {
       "text": "For a LangChain Python agent, add CopilotKitMiddleware.",
-      "caption": "Only LangChain middleware, no Antigravity setup"
+      "caption": "Only LangChain middleware, no Antigravity setup",
+      "select": "For a LangChain Python agent, add CopilotKitMiddleware."
      }
     ],
     "note": [
@@ -1172,8 +1196,17 @@
     "level": 1,
     "evidence": [
      {
-      "text": "Any other agent needs one thing: put the run's context entries into its system prompt.",
-      "caption": "Never says how to do this on Antigravity"
+      "text": "Move the slider to change the seat count.",
+      "select": "Move the slider to change the seat count."
+     },
+     {
+      "text": "put the run's context entries into its system prompt",
+      "select": "put the run's context entries into its system prompt"
+     },
+     {
+      "text": "ui = input.forwarded_props[\"copilotkit\"][\"ui\"]",
+      "caption": "Only a generic Python example, nothing for Antigravity",
+      "select": "ui = input.forwarded_props[\"copilotkit\"][\"ui\"]"
      }
     ],
     "note": [
