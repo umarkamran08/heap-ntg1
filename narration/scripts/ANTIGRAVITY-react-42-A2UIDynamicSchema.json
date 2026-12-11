@@ -1,62 +1,40 @@
 {
  "clip": "ANTIGRAVITY-react-42-A2UIDynamicSchema",
+ "page": "a2ui-dynamic-schema",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "Now the Dynamic Schema page, Google Antigravity on React, and umm, it isn't working."
+   "text": "This is the Dynamic Schema page under A2UI, Antigravity on React, and there's an issue here."
   },
   {
    "at": "evidence",
-   "text": "It says that's all the default path needs, so, uh, I followed exactly that and nothing more."
+   "text": "So this line is all it needs, and the agent should build the UI itself."
   },
   {
    "at": "ide",
-   "text": "My project here, it's wired just like the page, umm, the definitions first."
-  },
-  {
-   "at": "+",
-   "text": "And then the second file, also straight from the doc."
+   "text": "This is my project, so this file has the code from the page, and this one is the agent,"
   },
   {
    "at": "versions",
-   "text": "And these are the versions I'm on."
+   "text": "and these are my CopilotKit versions."
   },
   {
    "at": "demo",
-   "text": "Ok, let's start it."
+   "text": "Now moving to the demo,"
   },
   {
    "at": "action",
-   "text": "I'm asking for a quick sales dashboard with revenue, deals and win rate."
-  },
-  {
-   "at": "+",
-   "text": "That's the example the page itself uses, umm, so with the default path it should just build the dashboard, uh, cards and all."
-  },
-  {
-   "at": "sent",
-   "text": "Alright, it's on it."
-  },
-  {
-   "at": "waiting",
-   "text": "Hmm, still going."
+   "text": "if I ask it for a sales dashboard with revenue, deals and win rate, it should show one."
   },
   {
    "at": "result",
-   "text": "No dashboard, uh, the chat shows an A2UI render error instead."
-  },
-  {
-   "at": "server-error",
-   "text": "And here's the terminal, umm, the error it logged during that run."
-  },
-  {
-   "at": "notepad",
-   "text": "So with my code exactly like the page, you get a render error in place of the dashboard, so the doc setup itself breaks."
+   "text": "But, uh, as you can see there's just a render error, and no dashboard."
   },
   {
    "at": "+",
-   "text": "Please have someone check it."
+   "text": "So please fix this one. Thank you."
   }
- ],
- "page": "a2ui-dynamic-schema"
+ ]
 }

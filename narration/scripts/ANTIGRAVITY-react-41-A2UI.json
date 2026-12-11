@@ -1,62 +1,48 @@
 {
  "clip": "ANTIGRAVITY-react-41-A2UI",
+ "page": "a2ui",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so, the A2UI overview page for Google Antigravity on React, and umm, there's a problem on it."
+   "text": "I'm on the A2UI page, Antigravity on React, and I wanted to report an issue."
   },
   {
    "at": "evidence",
-   "text": "It says the frontend renders the agent's schema as cards, rows, columns and badges, so, umm, a dashboard is what should show."
+   "text": "So this line should let the agent answer with cards and rows."
   },
   {
    "at": "ide",
-   "text": "This is the app, the code from the doc in place, umm, just like the page has it."
+   "text": "This is my project, with the code from the page here,"
   },
   {
    "at": "added",
-   "text": "This catalog import isn't explained here, I pulled it from the Dynamic Schema page."
+   "text": "and I took this import from the Dynamic Schema page,"
+  },
+  {
+   "at": "+",
+   "text": "and this one is the agent,"
   },
   {
    "at": "versions",
-   "text": "And these are the versions it's on today."
+   "text": "and these are the CopilotKit versions I'm on."
   },
   {
    "at": "demo",
-   "text": "Let's give it a run."
+   "text": "So moving to the demo,"
   },
   {
    "at": "action",
-   "text": "I'm asking for a quick sales dashboard with revenue, deals and win rate."
-  },
-  {
-   "at": "+",
-   "text": "So that should come back as A2UI cards, umm, a few rows with the numbers in them."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, it's building something."
-  },
-  {
-   "at": "waiting",
-   "text": "Hmm, still working on it."
+   "text": "if I ask it for a sales dashboard, it should build one here in the chat."
   },
   {
    "at": "result",
-   "text": "Whatever the reply is, text, tool calls or an error, umm, no A2UI dashboard renders."
-  },
-  {
-   "at": "server-error",
-   "text": "And here's the terminal, umm, the error it logged during that run."
-  },
-  {
-   "at": "notepad",
-   "text": "So the schema should come out as a dashboard, it never renders, and the Dynamic Schema setup the page sends you to breaks too."
+   "text": "But, uh, as you can see no dashboard shows up, whatever it replies."
   },
   {
    "at": "+",
-   "text": "So yeah, umm, needs a look."
+   "text": "So please have a look at this one. Thank you."
   }
- ],
- "page": "a2ui"
+ ]
 }

@@ -1,70 +1,40 @@
 {
  "clip": "ANTIGRAVITY-react-25-Reasoning",
+ "page": "reasoning",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "So this one's the Reasoning page for Antigravity on React, and umm, it's not working the way it should."
+   "text": "So this is the Reasoning page, Antigravity on React, and I've got an issue with it."
   },
   {
    "at": "evidence",
-   "text": "This agent id points to a backend that needs a reasoning model, uh, and the page never shows you which one or where it comes from."
-  },
-  {
-   "at": "+",
-   "text": "So you'd have to guess that part."
+   "text": "This one should show the agent's thinking in its own block inside the chat."
   },
   {
    "at": "ide",
-   "text": "Ok so this is the project, everything from the doc is copied straight in."
-  },
-  {
-   "at": "+",
-   "text": "There's the page itself, umm, and the reasoning block component it uses."
-  },
-  {
-   "at": "added",
-   "text": "This suggestions file wasn't given, so I wrote a tiny stand-in, umm, just to get it compiling."
-  },
-  {
-   "at": "+",
-   "text": "The rest on screen is the doc's own code."
+   "text": "Here's my project, with the code from the page in this file,"
   },
   {
    "at": "versions",
-   "text": "And these are the versions it's on today."
+   "text": "and here are the CopilotKit versions I'm on."
   },
   {
    "at": "demo",
-   "text": "Alright, let's give it a go."
+   "text": "So in the demo,"
   },
   {
    "at": "action",
-   "text": "I'm sending it a question that should make it reason a bit, umm, something with a few steps to it."
-  },
-  {
-   "at": "+",
-   "text": "Seventeen times twenty three, so, uh, it should show its working first."
-  },
-  {
-   "at": "sent",
-   "text": "Taking a moment, ok."
-  },
-  {
-   "at": "waiting",
-   "text": "Hmm, still going."
+   "text": "if I ask it for seventeen times twenty three, it should show a reasoning block and then the answer."
   },
   {
    "at": "result",
-   "text": "Hmm, there's no reasoning block at all, just a plain text answer."
-  },
-  {
-   "at": "notepad",
-   "text": "Basically, the page says the agent's thinking shows up as a reasoning block, but it just replies in plain text, and the backend needs a reasoning model the page never shows."
+   "text": "But as you can see it's, uh, just a plain text answer, there's no reasoning block."
   },
   {
    "at": "+",
-   "text": "Could you have a look at this one?"
+   "text": "It needs a reasoning model, and the page doesn't say which one. So please add it. Thank you."
   }
- ],
- "page": "reasoning"
+ ]
 }

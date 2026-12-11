@@ -1,70 +1,40 @@
 {
  "clip": "ANTIGRAVITY-react-40-ReasoningMessages",
+ "page": "clf-reasoning-messages",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "Alright, this is the Reasoning Messages page, Google Antigravity on React, and umm, I've got a problem to report here."
+   "text": "I'm on the Reasoning Messages page, Antigravity on React, and I'm reporting an issue."
   },
   {
    "at": "evidence",
-   "text": "So, umm, it says some models emit reasoning tokens and they show in the chat, but it never tells you which model or setting to use for Antigravity."
-  },
-  {
-   "at": "evidence#2",
-   "text": "And this agent id points at a backend that builds its model from a common module, uh, that the page never shows you."
+   "text": "So this snippet is supposed to show the agent's thinking in the chat."
   },
   {
    "at": "ide",
-   "text": "Here's my app, the page's frontend code is pasted in as is, nothing changed."
-  },
-  {
-   "at": "+",
-   "text": "And the second tab is that common module, the one the backend imports."
-  },
-  {
-   "at": "added",
-   "text": "It isn't anywhere on the page, so, umm, I had to copy it over myself."
+   "text": "This is my project, and this file has the code from the page,"
   },
   {
    "at": "versions",
-   "text": "And these are the versions it's on today."
+   "text": "and these are the CopilotKit versions I'm on."
   },
   {
    "at": "demo",
-   "text": "Ok, let's fire it up."
+   "text": "So moving to the demo,"
   },
   {
    "at": "action",
-   "text": "I'm asking it to think through a small math problem step by step, umm, so it should reason first."
-  },
-  {
-   "at": "+",
-   "text": "Seventeen times twenty three, nothing fancy."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, it's thinking."
-  },
-  {
-   "at": "waiting",
-   "text": "Hmm, still going."
+   "text": "if I ask it a math problem, it should show its thinking first and then the answer."
   },
   {
    "at": "result",
-   "text": "And, uh, the reasoning doesn't show up the way the page says, it's just the normal answer."
-  },
-  {
-   "at": "server-error",
-   "text": "And here's the terminal, umm, the error it logged during that run."
-  },
-  {
-   "at": "notepad",
-   "text": "So the page says the reasoning should show in the chat, it doesn't, and the backend needs a common module and a model the page never names."
+   "text": "Uh, it replies, but as you can see the thinking doesn't show up the way the page says."
   },
   {
    "at": "+",
-   "text": "So yeah, that needs looking at."
+   "text": "The page never says which Gemini model to use for this. So please add that. Thank you."
   }
- ],
- "page": "clf-reasoning-messages"
+ ]
 }

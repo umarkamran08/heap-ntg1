@@ -503,12 +503,8 @@
     "level": 1,
     "evidence": [
      {
-      "text": "Some models (like gpt-6-luna) emit reasoning tokens",
-      "caption": "Promises reasoning; the Code tab backend needs agents._common.REASONING_MODEL, not shown on the page, and no model is named (FINDINGS.md #61)"
-     },
-     {
       "text": "const AGENT_ID = \"reasoning-default\";",
-      "caption": "Agent backed by reasoning.py, which needs agents._common"
+      "caption": "Reasoning demo agent; the page names no Gemini model or setting that gives reasoning (FINDINGS.md #61)"
      }
     ],
     "note": [
@@ -614,7 +610,7 @@
     "evidence": [
      {
       "text": "const AGENT_ID = \"reasoning-custom\";",
-      "caption": "Backed by reasoning.py, which needs agents._common.REASONING_MODEL, not shown on the page (FINDINGS.md #64)"
+      "caption": "Reasoning demo agent; its REASONING_MODEL is not shown on the page (FINDINGS.md #64)"
      }
     ],
     "note": [
@@ -826,9 +822,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-10-Components",
-     "loom": "https://www.loom.com/share/fea2c87b112c4234a3e196e500be928b",
+     "loom": "https://www.loom.com/share/faddcb5f91264c5b9cc4905271cd55fc",
      "narration": "narration/scripts/ANTIGRAVITY-react-10-Components.json",
-     "filmed": "2026-12-09"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -923,9 +919,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-29-Catalogs",
-     "loom": "https://www.loom.com/share/dc96878e23ad4ad1a2b5c3a535c4587d",
+     "loom": "https://www.loom.com/share/fcf7f0afad0447a18ecdbd095553e2b6",
      "narration": "narration/scripts/ANTIGRAVITY-react-29-Catalogs.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -1018,9 +1014,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-31-StateAndActions",
-     "loom": "https://www.loom.com/share/9d1c55f36b89476da8c79d2f12518efa",
+     "loom": "https://www.loom.com/share/90cc3631270e43bc8ecc942f454f6546",
      "narration": "narration/scripts/ANTIGRAVITY-react-31-StateAndActions.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -1081,7 +1077,7 @@
     "evidence": [
      {
       "text": "\"--a2ui-color-accent\": \"#d97706\",",
-      "caption": "render_ui has no renderer (FINDINGS.md #94)"
+      "caption": "No component renders, so the theme shows on nothing (FINDINGS.md #94)"
      }
     ],
     "note": [
@@ -1113,9 +1109,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-33-Transports",
-     "loom": "https://www.loom.com/share/402739b315744e3ba166fbbfaa933c19",
+     "loom": "https://www.loom.com/share/169666ddd9234b5281bc6de65d89a197",
      "narration": "narration/scripts/ANTIGRAVITY-react-33-Transports.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -1161,9 +1157,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-34-MarkdownMode",
-     "loom": "https://www.loom.com/share/4ff5c1a06f7a4b1083dc4d72da8e1fc2",
+     "loom": "https://www.loom.com/share/e93999d61152462ea3d4d7463134d64d",
      "narration": "narration/scripts/ANTIGRAVITY-react-34-MarkdownMode.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -1225,7 +1221,7 @@
     "evidence": [
      {
       "text": "generativeUI={{ ui: appUI }}",
-      "caption": "Run fails; the agent uses built-in file tools instead of render_ui (FINDINGS.md #99, #40)"
+      "caption": "No Airport / Arrow UI; the agent uses built-in file tools instead of render_ui (FINDINGS.md #99)"
      }
     ],
     "note": [
@@ -1271,7 +1267,7 @@
     "level": 1,
     "evidence": [
      {
-      "text": "renders that schema as cards, rows, columns, badges",
+      "text": "a2ui={{ catalog: myCatalog }}",
       "caption": "The A2UI surface fails to render (FINDINGS.md #103)"
      }
     ],
@@ -1318,7 +1314,7 @@
     "level": 1,
     "evidence": [
      {
-      "text": "That is all the default path needs.",
+      "text": "a2ui={{ catalog: myCatalog }}",
       "caption": "Wired as shown; A2UI render error instead of a dashboard (FINDINGS.md #72)"
      }
     ],
@@ -1365,7 +1361,7 @@
     "level": 1,
     "evidence": [
      {
-      "text": "binder resolves each path before your renderer runs",
+      "text": "const DynString = z.union([z.string(), z.object({ path: z.string() })]);",
       "caption": "Card renders but no bound value shows (FINDINGS.md #73)"
      }
     ],
@@ -1412,7 +1408,7 @@
     "level": 1,
     "evidence": [
      {
-      "text": "A2UI surfaces support theming through CSS custom properties",
+      "text": "--a2ui-color-surface: #ffffff;",
       "caption": "Flight card renders empty, nothing to theme (FINDINGS.md #104)"
      }
     ],
@@ -1459,7 +1455,7 @@
     "level": 1,
     "evidence": [
      {
-      "text": "a secondary LLM generates the UI schema and data",
+      "text": "a2ui={{ loadingComponent: A2UIProgress }}",
       "caption": "A2UI render error reading map, no dashboard (FINDINGS.md #105)"
      }
     ],

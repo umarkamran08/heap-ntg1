@@ -1,70 +1,44 @@
 {
  "clip": "ANTIGRAVITY-react-35-FromA2UI",
+ "page": "gui-from-a2ui",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "This is Adopt from A2UI, Antigravity on React, and umm, I've hit a problem with it."
+   "text": "So this is the Adopt from A2UI page, Antigravity on React, and I'm reporting an issue."
   },
   {
    "at": "evidence",
-   "text": "This passes in the app's components, so the airport and arrow pieces, uh, should render right in the chat."
+   "text": "This line is supposed to let the agent use my own components in the chat."
   },
   {
    "at": "ide",
-   "text": "Ok, my project, with what the page gives, umm, copied in as is."
+   "text": "This is my project, so this file has the code from the page,"
   },
   {
    "at": "added",
-   "text": "The airport and arrow renderers aren't on the page, so these are simple stand-ins I wrote."
-  },
-  {
-   "at": "+",
-   "text": "Everything else in this file is the doc's own code."
-  },
-  {
-   "at": "added#2",
-   "text": "And the agent id on the chat, umm, the page never names it, so I added that one too."
+   "text": "and the airport and arrow parts here are mine, they're not on the page,"
   },
   {
    "at": "versions",
-   "text": "And these are the versions I'm on."
+   "text": "and here are the CopilotKit versions I'm on."
   },
   {
    "at": "demo",
-   "text": "Ok, now I'll run the app and bring up the flight page, uh, it takes a second to come up."
+   "text": "Now moving to the demo,"
   },
   {
    "at": "action",
-   "text": "I'm asking it to show my flight from SFO to JFK with the airport pieces and an arrow."
-  },
-  {
-   "at": "+",
-   "text": "So those custom components should show up."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, it's running."
-  },
-  {
-   "at": "waiting",
-   "text": "Hmm, still going."
+   "text": "if I ask it for my flight, it should show the two airports and an arrow."
   },
   {
    "at": "result",
-   "text": "Uh, none of that UI appears, no airports, no arrow, the reply is empty or the run fails."
-  },
-  {
-   "at": "server-error",
-   "text": "And here's the terminal, umm, the error it logged during that run."
-  },
-  {
-   "at": "notepad",
-   "text": "So the airport and arrow components should render, but the agent uses its own file tools instead of render UI, so nothing renders."
+   "text": "Uh, but as you can see none of that shows up, no airports and no arrow."
   },
   {
    "at": "+",
-   "text": "Could you take a look at this?"
+   "text": "The agent uses its own file tools instead. So please check this one. Thank you."
   }
- ],
- "page": "gui-from-a2ui"
+ ]
 }

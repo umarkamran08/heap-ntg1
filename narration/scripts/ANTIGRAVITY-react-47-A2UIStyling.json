@@ -1,66 +1,40 @@
 {
  "clip": "ANTIGRAVITY-react-47-A2UIStyling",
+ "page": "a2ui-styling",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok, A2UI Styling for Google Antigravity on React, umm, I've got an issue on this one."
+   "text": "So this is the A2UI Styling page, Antigravity on React, and I wanted to report an issue."
   },
   {
    "at": "evidence",
-   "text": "It says A2UI surfaces can be themed with these CSS custom properties, so, umm, there should be a styled card to see."
+   "text": "These colors are supposed to style the cards that the agent shows."
   },
   {
    "at": "ide",
-   "text": "So, my app, the CSS and layout straight from the page."
-  },
-  {
-   "at": "+",
-   "text": "And the page file that puts it all together."
-  },
-  {
-   "at": "added",
-   "text": "The page has no surface of its own, so I brought in the flight catalog from Fixed Schema."
-  },
-  {
-   "at": "added#2",
-   "text": "And the chat from there too."
+   "text": "This is my project, so this file has the styles from the page, and this one is the agent from Fixed Schema,"
   },
   {
    "at": "versions",
-   "text": "And these are the versions I'm on."
+   "text": "and these are my CopilotKit versions."
   },
   {
    "at": "demo",
-   "text": "Alright, running it."
+   "text": "So moving to the demo,"
   },
   {
    "at": "action",
-   "text": "I'm asking for a United flight from SFO to JFK, so there's a card to style."
-  },
-  {
-   "at": "+",
-   "text": "Two eighty nine, same as the Fixed Schema page."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, let's see."
-  },
-  {
-   "at": "waiting",
-   "text": "Hmm, still going."
+   "text": "if I ask it for a United flight, it should show me a styled flight card."
   },
   {
    "at": "result",
-   "text": "The card appears, but it's blank inside, no airline, no airports, no price, so nothing styled to see."
-  },
-  {
-   "at": "notepad",
-   "text": "So the styling has nothing to show, because the Fixed Schema setup it builds on never binds its data."
+   "text": "But as you can see the card is, uh, empty inside, no airline and no price,"
   },
   {
    "at": "+",
-   "text": "So, umm, worth a look when you get a chance."
+   "text": "so there's nothing in it to style. Please take a look. Thank you."
   }
- ],
- "page": "a2ui-styling"
+ ]
 }

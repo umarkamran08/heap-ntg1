@@ -1,62 +1,44 @@
 {
  "clip": "ANTIGRAVITY-react-48-A2UIAdvanced",
+ "page": "a2ui-advanced",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "This is the A2UI Advanced page, Antigravity with React, and umm, it's not behaving."
+   "text": "This is the Advanced page under A2UI, Antigravity on React, and I'm reporting an issue."
   },
   {
    "at": "evidence",
-   "text": "It says a second model builds the UI and the data while your progress component shows, so, umm, that's what should happen here."
+   "text": "So this snippet shows my own loader while the agent builds the UI."
   },
   {
    "at": "ide",
-   "text": "Here's my project, with the doc's code in it."
+   "text": "This is my project, so this file has the code from the page,"
   },
   {
    "at": "added",
-   "text": "The catalog's not on this page, umm, I took it from the Dynamic Schema page instead."
-  },
-  {
-   "at": "+",
-   "text": "And this progress component is the one the doc shows, umm, it's meant to show while it builds."
+   "text": "I took this import from the Dynamic Schema page, it's not on this one,"
   },
   {
    "at": "versions",
-   "text": "And these are the versions I'm on."
+   "text": "and these are my CopilotKit versions."
   },
   {
    "at": "demo",
-   "text": "Ok, here goes."
+   "text": "So in the demo,"
   },
   {
    "at": "action",
-   "text": "I'm asking for the sales dashboard, the example the page uses, so, umm, it should build that with the progress bit first."
-  },
-  {
-   "at": "+",
-   "text": "Revenue, deals and win rate, umm, that kind of dashboard."
-  },
-  {
-   "at": "sent",
-   "text": "It's going, give it a bit."
-  },
-  {
-   "at": "waiting",
-   "text": "Hmm, still working on it."
+   "text": "if I ask it for a sales dashboard, I should see the loader and then the dashboard."
   },
   {
    "at": "result",
-   "text": "And no dashboard, just a render error in the chat."
-  },
-  {
-   "at": "notepad",
-   "text": "So the generated dashboard never appears, it breaks the same way as the Dynamic Schema page it builds on."
+   "text": "But as you can see, uh, there's no dashboard, it's just a render error."
   },
   {
    "at": "+",
-   "text": "Hope someone can fix this one."
+   "text": "It's the same error as on the Dynamic Schema page. So please look into it. Thank you."
   }
- ],
- "page": "a2ui-advanced"
+ ]
 }

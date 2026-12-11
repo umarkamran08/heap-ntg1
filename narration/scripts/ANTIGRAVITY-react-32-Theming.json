@@ -4,18 +4,37 @@
   "mix": "b",
   "speed": 0.9,
   "segments": [
-    { "at": "doc", "text": "I'm reporting an issue on the Theming page, React with Google Antigravity." },
-    { "at": "evidence", "text": "So these A2UI colors are supposed to style whatever UI the agent generates, which means I should, uh, get a themed card out of it," },
-    { "at": "ide", "text": "and moving towards the implementation, this is my project, and the theme code is exactly as the page has it," },
-    { "at": "+", "text": "so nothing is changed in here." },
-    { "at": "versions", "text": "And in the package file, these are the CopilotKit versions I have installed." },
-    { "at": "demo", "text": "So moving towards the demo, this is the theming route of the app," },
-    { "at": "action", "text": "and if I ask it for a card with a subscribe button and a short description of the team plan, it should theoretically come out in the amber colors from the page." },
-    { "at": "sent", "text": "So the request has gone through and it is, uh, working on it," },
-    { "at": "waiting", "text": "and the run is still in progress here." },
-    { "at": "result", "text": "But as you can see there is no card here at all, whatever it replies it never renders one, so the theme has nothing to show up on." },
-    { "at": "+", "text": "It seems the render UI call has no renderer behind it, and the page never names the Antigravity agent either." },
-    { "at": "server-error", "text": "And in the terminal, this is the error it logged for that run." },
-    { "at": "+", "text": "So kindly look into this issue, thank you." }
+    {
+      "at": "doc",
+      "text": "I'm on the Theming page, Antigravity on React, and there's an issue here."
+    },
+    {
+      "at": "evidence",
+      "text": "So this is supposed to style the UI that the agent makes, like this orange color."
+    },
+    {
+      "at": "ide",
+      "text": "So this is my project, this file has the code from the page, and this one is the agent,"
+    },
+    {
+      "at": "versions",
+      "text": "and these are my CopilotKit versions."
+    },
+    {
+      "at": "demo",
+      "text": "Now moving to the demo,"
+    },
+    {
+      "at": "action",
+      "text": "if I ask it for a card with a subscribe button, it should come out in that color."
+    },
+    {
+      "at": "result",
+      "text": "But, uh, as you can see there's no card at all,"
+    },
+    {
+      "at": "+",
+      "text": "so there's nothing for the theme to style. Please look into this one. Thank you."
+    }
   ]
 }

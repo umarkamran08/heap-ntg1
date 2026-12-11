@@ -1,0 +1,11 @@
+{
+ "text": "So this line should let the agent answer with cards and rows.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 5.117,
+ "file": "173e13c2b01e0bbf552fbe389e588c57.mp3",
+ "clip": "ANTIGRAVITY-react-41-A2UI",
+ "at": "evidence",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

@@ -1,58 +1,40 @@
 {
  "clip": "ANTIGRAVITY-react-30-StandardCatalog",
+ "page": "gui-standard-catalog",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "So this is the Standard catalog page, Google Antigravity with React, and umm, I'm flagging a problem on it."
+   "text": "This is the Standard Catalog page, Antigravity on React, and I wanted to report an issue."
   },
   {
    "at": "evidence",
-   "text": "Here the standard catalog gets plugged in, which should give you ready made components, uh, and the page never says which Antigravity agent to point it at."
+   "text": "So this line is supposed to give the agent ready-made components, like tables and charts."
   },
   {
    "at": "ide",
-   "text": "Ok, my app, uh, with the page's code copied over, and I only added the agent id myself to get this far."
+   "text": "This is my project, so this file has the code from the page, and this one is the agent,"
   },
   {
    "at": "versions",
-   "text": "And these are the versions it installed today."
+   "text": "and these are the CopilotKit versions I'm on."
   },
   {
    "at": "demo",
-   "text": "Ok, let's see it running."
+   "text": "So moving to the demo,"
   },
   {
    "at": "action",
-   "text": "I'll ask it to compare the starter, team and enterprise plans in a table."
-  },
-  {
-   "at": "+",
-   "text": "So, umm, that should come back as a table component."
-  },
-  {
-   "at": "sent",
-   "text": "Right, it's on it."
-  },
-  {
-   "at": "waiting",
-   "text": "Hmm, still waiting."
+   "text": "if I ask it to compare three plans in a table, it should show a table component."
   },
   {
    "at": "result",
-   "text": "It just writes a markdown table in the reply, umm, no table component renders."
-  },
-  {
-   "at": "server-error",
-   "text": "And here's the terminal, umm, the error it logged during that run."
-  },
-  {
-   "at": "notepad",
-   "text": "So those ready made components never show, the reply is just text, and the page doesn't even say which agent to use."
+   "text": "Uh, it replies, but as you can see it's only text, there's no component here."
   },
   {
    "at": "+",
-   "text": "Worth checking this one."
+   "text": "So please look into it. Thank you."
   }
- ],
- "page": "gui-standard-catalog"
+ ]
 }
