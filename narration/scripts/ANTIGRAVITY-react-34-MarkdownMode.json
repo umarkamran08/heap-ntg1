@@ -9,11 +9,19 @@
   },
   {
    "at": "evidence",
-   "text": "It says to put the context into the system prompt, but, uh, it doesn't show how for Antigravity."
+   "text": "So the agent's supposed to write UI right inside its markdown reply, like a working slider."
+  },
+  {
+   "at": "evidence#2",
+   "text": "For other agents, it says to put the run's context entries into the system prompt."
+  },
+  {
+   "at": "evidence#3",
+   "text": "But, uh, all it gives you is this generic Python example. There's nothing for Antigravity."
   },
   {
    "at": "+",
-   "text": "So please add the code for it. Thank you."
+   "text": "So it's not clear where that goes in an Antigravity agent. Please add that step. Thank you."
   }
  ],
  "page": "gui-markdown-mode"

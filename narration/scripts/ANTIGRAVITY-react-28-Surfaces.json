@@ -1,24 +1,48 @@
 {
-  "clip": "ANTIGRAVITY-react-28-Surfaces",
-  "page": "gui-surfaces",
-  "mix": "b",
-  "speed": 0.9,
-  "segments": [
-    { "at": "doc", "text": "I'm reporting an issue on the Surfaces page, React with Google Antigravity." },
-    { "at": "evidence", "text": "So this page says the agent fills the featured products row with its own UI, and this fallback here is, uh, only what shows until it does," },
-    { "at": "ide", "text": "and moving towards the implementation, this is my project with the page's code in it as written," },
-    { "at": "added", "text": "but this product type is not on the page, so I had to add it," },
-    { "at": "added#2", "text": "and the same for this product row component, which is just a stand-in," },
-    { "at": "added#3", "text": "and these sample products as well." },
-    { "at": "added#4", "text": "The catalog file is imported by the page but never shown, so I, uh, copied it over from the Catalogs page." },
-    { "at": "versions", "text": "And in the package file, these are the CopilotKit versions I have installed." },
-    { "at": "demo", "text": "So moving towards the demo, this is the surfaces route with the featured products row at the top," },
-    { "at": "action", "text": "and if I ask it for two cheap running shoes in the featured row, it should theoretically replace these items with its own." },
-    { "at": "sent", "text": "So the request has gone through and the agent is, uh, working on it," },
-    { "at": "waiting", "text": "and the run is still in progress here." },
-    { "at": "result", "text": "But as you can see the row did not change, it still has the stand-in items, so the agent never rendered anything into the surface," },
-    { "at": "+", "text": "which seems to be the same thing as on the Catalogs page, nothing gets rendered with the Antigravity agent." },
-    { "at": "server-error", "text": "And in the terminal, this is the error it logged for that run." },
-    { "at": "+", "text": "So kindly look into this issue, thank you." }
-  ]
+ "clip": "ANTIGRAVITY-react-28-Surfaces",
+ "page": "gui-surfaces",
+ "mix": "b",
+ "speed": 0.9,
+ "segments": [
+  {
+   "at": "doc",
+   "text": "I'm on the Surfaces page, Antigravity on React, and I wanted to report an issue."
+  },
+  {
+   "at": "evidence",
+   "text": "So the agent is supposed to fill this product row, and this fallback only shows until it does."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, and this file has the code from the page,"
+  },
+  {
+   "at": "added",
+   "text": "I added this product row, because the page uses it but never shows it,"
+  },
+  {
+   "at": "added#2",
+   "text": "and this catalog is from the Catalogs page,"
+  },
+  {
+   "at": "versions",
+   "text": "and these are the CopilotKit versions I'm on."
+  },
+  {
+   "at": "demo",
+   "text": "So moving to the demo,"
+  },
+  {
+   "at": "action",
+   "text": "if I ask it for two running shoes, they should show up here in the featured row."
+  },
+  {
+   "at": "result",
+   "text": "But, uh, as you can see the row didn't change, it's still the same two items."
+  },
+  {
+   "at": "+",
+   "text": "The agent never renders anything into it. So please look into this one. Thank you."
+  }
+ ]
 }

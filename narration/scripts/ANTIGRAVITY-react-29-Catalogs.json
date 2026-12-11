@@ -9,11 +9,15 @@
   },
   {
    "at": "evidence",
-   "text": "So this snippet passes the catalog on the frontend, but, uh, there's no Antigravity agent setup on this page."
+   "text": "So a catalog's what tells the agent which components it can render, and what props they take."
+  },
+  {
+   "at": "evidence#2",
+   "text": "This passes the catalog to the provider. But, uh, that's only the frontend. There's nothing on this page for the Antigravity agent."
   },
   {
    "at": "+",
-   "text": "Please add that part. Thank you."
+   "text": "So you can't tell how your agent gets that catalog. Please add that part. Thank you."
   }
  ],
  "page": "gui-catalogs"

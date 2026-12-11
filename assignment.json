@@ -488,9 +488,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-40-ReasoningMessages",
-     "loom": "https://www.loom.com/share/84198cb35c8f4d64820003c85b9a179d",
+     "loom": "https://www.loom.com/share/050711d9a2704b62b11d510840825d5c",
      "narration": "narration/scripts/ANTIGRAVITY-react-40-ReasoningMessages.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -594,9 +594,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-25-Reasoning",
-     "loom": "https://www.loom.com/share/3f5d8cb573a441ae892451dba29fcb66",
+     "loom": "https://www.loom.com/share/f2856ce535cc45e78d462d4b8369ef44",
      "narration": "narration/scripts/ANTIGRAVITY-react-25-Reasoning.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -822,7 +822,7 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-10-Components",
-     "loom": "https://www.loom.com/share/faddcb5f91264c5b9cc4905271cd55fc",
+     "loom": "https://www.loom.com/share/4580696d337741a8a50f431e83d05a34",
      "narration": "narration/scripts/ANTIGRAVITY-react-10-Components.json",
      "filmed": "2026-12-11"
     }
@@ -837,8 +837,17 @@
     "page": "components",
     "evidence": [
      {
+      "text": "\"Compare these three plans\" wants a table.",
+      "select": "\"Compare these three plans\" wants a table."
+     },
+     {
+      "text": "Your agent must pass the run's tools and context to its model, as in step 2.",
+      "select": "Your agent must pass the run's tools and context to its model, as in step 2."
+     },
+     {
       "text": "The agent is a built-in agent in factory mode",
-      "caption": "The only agent setup is a built-in agent, not Antigravity"
+      "caption": "The only agent setup is a built-in agent, not Antigravity",
+      "select": "The agent is a built-in agent in factory mode"
      }
     ],
     "note": [
@@ -871,9 +880,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-28-Surfaces",
-     "loom": "https://www.loom.com/share/9525acb4967d40499167ad158c25fee0",
+     "loom": "https://www.loom.com/share/ffb69a243ce3486786c8618587f1cda6",
      "narration": "narration/scripts/ANTIGRAVITY-react-28-Surfaces.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -919,7 +928,7 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-29-Catalogs",
-     "loom": "https://www.loom.com/share/fcf7f0afad0447a18ecdbd095553e2b6",
+     "loom": "https://www.loom.com/share/877a21827d1e4845809cb65962af0fc4",
      "narration": "narration/scripts/ANTIGRAVITY-react-29-Catalogs.json",
      "filmed": "2026-12-11"
     }
@@ -934,8 +943,13 @@
     "level": 1,
     "evidence": [
      {
+      "text": "A catalog lists the components that the agent can use.",
+      "select": "A catalog lists the components that the agent can use."
+     },
+     {
       "text": "generativeUI={{ ui: shopUI }}",
-      "caption": "Frontend only; no Antigravity agent setup"
+      "caption": "Frontend only; no Antigravity agent setup",
+      "select": "generativeUI={{ ui: shopUI }}"
      }
     ],
     "note": [
@@ -966,9 +980,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-30-StandardCatalog",
-     "loom": "https://www.loom.com/share/4a6f743843a34cb7940cc613580ce539",
+     "loom": "https://www.loom.com/share/5c6e5b5eb4d24d8395decf7c48e77bd4",
      "narration": "narration/scripts/ANTIGRAVITY-react-30-StandardCatalog.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -1014,7 +1028,7 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-31-StateAndActions",
-     "loom": "https://www.loom.com/share/90cc3631270e43bc8ecc942f454f6546",
+     "loom": "https://www.loom.com/share/845fc65c6fd94c7db9427e359b5d565b",
      "narration": "narration/scripts/ANTIGRAVITY-react-31-StateAndActions.json",
      "filmed": "2026-12-11"
     }
@@ -1029,8 +1043,13 @@
     "level": 1,
     "evidence": [
      {
+      "text": "You want a product card that the agent rendered to act like the rest of your app.",
+      "select": "You want a product card that the agent rendered to act like the rest of your app."
+     },
+     {
       "text": "state: { cart: cartSchema },",
-      "caption": "Frontend only; no Antigravity agent setup"
+      "caption": "Frontend only; no Antigravity agent setup",
+      "select": "state: { cart: cartSchema },"
      }
     ],
     "note": [
@@ -1061,9 +1080,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-32-Theming",
-     "loom": "https://www.loom.com/share/18d3056c12e5485abc53a251bf22d34c",
+     "loom": "https://www.loom.com/share/3c18fcf0fa80475e95e231626dec6f1d",
      "narration": "narration/scripts/ANTIGRAVITY-react-32-Theming.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -1109,7 +1128,7 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-33-Transports",
-     "loom": "https://www.loom.com/share/169666ddd9234b5281bc6de65d89a197",
+     "loom": "https://www.loom.com/share/2617804f3ee344319177cb7c31cb12d6",
      "narration": "narration/scripts/ANTIGRAVITY-react-33-Transports.json",
      "filmed": "2026-12-11"
     }
@@ -1124,8 +1143,13 @@
     "level": 1,
     "evidence": [
      {
+      "text": "The agent must send the UI to the app somehow",
+      "select": "The agent must send the UI to the app somehow"
+     },
+     {
       "text": "For a LangChain Python agent, add CopilotKitMiddleware.",
-      "caption": "Only LangChain middleware, no Antigravity setup"
+      "caption": "Only LangChain middleware, no Antigravity setup",
+      "select": "For a LangChain Python agent, add CopilotKitMiddleware."
      }
     ],
     "note": [
@@ -1157,7 +1181,7 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-34-MarkdownMode",
-     "loom": "https://www.loom.com/share/e93999d61152462ea3d4d7463134d64d",
+     "loom": "https://www.loom.com/share/6cf12c913c8a47d1afe9d5ac786b2362",
      "narration": "narration/scripts/ANTIGRAVITY-react-34-MarkdownMode.json",
      "filmed": "2026-12-11"
     }
@@ -1172,8 +1196,17 @@
     "level": 1,
     "evidence": [
      {
-      "text": "Any other agent needs one thing: put the run's context entries into its system prompt.",
-      "caption": "Never says how to do this on Antigravity"
+      "text": "Move the slider to change the seat count.",
+      "select": "Move the slider to change the seat count."
+     },
+     {
+      "text": "put the run's context entries into its system prompt",
+      "select": "put the run's context entries into its system prompt"
+     },
+     {
+      "text": "ui = input.forwarded_props[\"copilotkit\"][\"ui\"]",
+      "caption": "Only a generic Python example, nothing for Antigravity",
+      "select": "ui = input.forwarded_props[\"copilotkit\"][\"ui\"]"
      }
     ],
     "note": [
@@ -1205,9 +1238,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-35-FromA2UI",
-     "loom": "https://www.loom.com/share/aa104d7ed06e4ebfa9922d1ae04790e0",
+     "loom": "https://www.loom.com/share/021ca286e55742c8aa402eb137a40146",
      "narration": "narration/scripts/ANTIGRAVITY-react-35-FromA2UI.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -1252,9 +1285,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-41-A2UI",
-     "loom": "https://www.loom.com/share/4b0f50bf65614412994644902db1e5e0",
+     "loom": "https://www.loom.com/share/eef04449bb0c418a9ef63ed70637f716",
      "narration": "narration/scripts/ANTIGRAVITY-react-41-A2UI.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -1299,9 +1332,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-42-A2UIDynamicSchema",
-     "loom": "https://www.loom.com/share/34945d4dc68742e4817e804b1ed9df37",
+     "loom": "https://www.loom.com/share/c3b80c8fb33d4f4fa500294ef2afb5ee",
      "narration": "narration/scripts/ANTIGRAVITY-react-42-A2UIDynamicSchema.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -1346,9 +1379,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-43-A2UIFixedSchema",
-     "loom": "https://www.loom.com/share/44f3b794c7ed4edaa72f1fa33213a91c",
+     "loom": "https://www.loom.com/share/2d72b903e4a04fe5ab8e7e2d41adfb65",
      "narration": "narration/scripts/ANTIGRAVITY-react-43-A2UIFixedSchema.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -1393,9 +1426,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-47-A2UIStyling",
-     "loom": "https://www.loom.com/share/2f798b485a424e2badc22f81878b0f0c",
+     "loom": "https://www.loom.com/share/7f0104df1c8d465fb4b73f63b0ccd193",
      "narration": "narration/scripts/ANTIGRAVITY-react-47-A2UIStyling.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -1440,9 +1473,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-48-A2UIAdvanced",
-     "loom": "https://www.loom.com/share/04fa07d4fb9349a38abc09e7cc300e10",
+     "loom": "https://www.loom.com/share/f4691aa8bf364da2a66d1046be0af398",
      "narration": "narration/scripts/ANTIGRAVITY-react-48-A2UIAdvanced.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {

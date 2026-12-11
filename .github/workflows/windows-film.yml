@@ -34,10 +34,7 @@ jobs:
       fail-fast: false
       matrix:
         include:   # pages: <page id>:<clip>
-          - {shard: 1, pages: "clf-reasoning-messages:ANTIGRAVITY-react-40-ReasoningMessages reasoning:ANTIGRAVITY-react-25-Reasoning gui-standard-catalog:ANTIGRAVITY-react-30-StandardCatalog"}
-          - {shard: 2, pages: "gui-theming:ANTIGRAVITY-react-32-Theming gui-from-a2ui:ANTIGRAVITY-react-35-FromA2UI a2ui:ANTIGRAVITY-react-41-A2UI"}
-          - {shard: 3, pages: "a2ui-dynamic-schema:ANTIGRAVITY-react-42-A2UIDynamicSchema a2ui-fixed-schema:ANTIGRAVITY-react-43-A2UIFixedSchema"}
-          - {shard: 4, pages: "a2ui-styling:ANTIGRAVITY-react-47-A2UIStyling a2ui-advanced:ANTIGRAVITY-react-48-A2UIAdvanced"}
+          - {shard: 1, pages: "gui-surfaces:ANTIGRAVITY-react-28-Surfaces"}
     env:
       PAGES: ${{ matrix.pages }}
     steps:

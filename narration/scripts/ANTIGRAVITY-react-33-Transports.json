@@ -9,11 +9,15 @@
   },
   {
    "at": "evidence",
-   "text": "The setup here is for LangChain, and, uh, there isn't one for Antigravity."
+   "text": "So the agent's supposed to send UI to the app, either with a tool call or inside its markdown."
+  },
+  {
+   "at": "evidence#2",
+   "text": "For LangChain, it tells you which middleware to add, but, uh, there's nothing for Antigravity."
   },
   {
    "at": "+",
-   "text": "So please add that. Thank you."
+   "text": "So you don't know what your agent needs. Could you add that? Thank you."
   }
  ],
  "page": "gui-transports"
