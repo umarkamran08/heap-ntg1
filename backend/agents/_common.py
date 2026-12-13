@@ -11,6 +11,7 @@ import os
 
 from google.antigravity import CapabilitiesConfig
 from google.antigravity.models import DEFAULT_MODEL
+from google.antigravity.models import GeminiModelOptions, ThinkingLevel  # HARNESS (QA-RULES §7a): see reasoning_endpoint()
 from google.antigravity.types import BuiltinTools, GeminiAPIEndpoint
 
 from agents._header_forwarding import get_forwarded_headers
@@ -109,6 +110,19 @@ def endpoint() -> GeminiAPIEndpoint | None:
     )
 
 
+# HARNESS (QA-RULES §7a, 2026-12-14): the Reasoning pages name no Gemini model or setting that shows
+# thinking. Gemini 4 Hydrogen always thinks, but the harness only asks Gemini for thought summaries
+# (generationConfig.thinkingConfig.includeThoughts) when the endpoint carries a thinking_level; without
+# one no thought reaches the chat. HIGH is the model's own default level, so the only change is that
+# thoughts are requested. Used by build() for the reasoning agent only (agents/reasoning.py).
+def reasoning_endpoint() -> GeminiAPIEndpoint:  # HARNESS: endpoint() plus thinking_level
+    ep = endpoint()  # HARNESS: same base_url / key / headers as every other agent
+    options = GeminiModelOptions(thinking_level=ThinkingLevel.HIGH)  # HARNESS: makes the harness send includeThoughts
+    if ep is None:  # HARNESS: no base URL -> Google's API directly
+        return GeminiAPIEndpoint(api_key=api_key(), options=options)  # HARNESS
+    return ep.model_copy(update={"options": options})  # HARNESS
+
+
 def chat_only_capabilities() -> CapabilitiesConfig:
     """Only ``finish`` stays enabled.
 
@@ -172,6 +186,8 @@ def build(**kwargs):
         max_sessions=MAX_SESSIONS,
         max_tool_calls_per_turn=MAX_TOOL_CALLS_PER_TURN,
     )
+    if "endpoint" not in kwargs and kwargs.get("model") == REASONING_MODEL:  # HARNESS (QA-RULES §7a): only reasoning.py passes model=REASONING_MODEL
+        defaults["endpoint"] = reasoning_endpoint  # HARNESS: request thought summaries for the Reasoning pages
     defaults.update(kwargs)
     return AntigravityAgent(**defaults)
 
