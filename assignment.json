@@ -582,21 +582,20 @@
    "child": true,
    "docPath": "generative-ui/reasoning",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     64
    ],
    "notes": [
-    "Issue: no reasoning block renders; the page never names a Gemini reasoning model."
+    "Note: works with thinking on; the page names no model."
    ],
    "block": null,
    "links": [
     {
-     "text": "Issue",
+     "text": null,
      "clip": "ANTIGRAVITY-react-25-Reasoning",
-     "loom": "https://www.loom.com/share/f2856ce535cc45e78d462d4b8369ef44",
-     "narration": "narration/scripts/ANTIGRAVITY-react-25-Reasoning.json",
-     "filmed": "2026-12-11"
+     "loom": "https://www.loom.com/share/d458067643c048d9ba04b7ff3c6311b7",
+     "filmed": "2026-12-14"
     }
    ],
    "review": {
@@ -604,21 +603,7 @@
     "approvedAt": null,
     "by": null
    },
-   "added": "2026-11-10",
-   "finding": {
-    "level": 1,
-    "evidence": [
-     {
-      "text": "const AGENT_ID = \"reasoning-custom\";",
-      "caption": "Reasoning demo agent; its REASONING_MODEL is not shown on the page (FINDINGS.md #64)"
-     }
-    ],
-    "note": [
-     "reasoning page says the agents thinking shows up as a reasoning block",
-     "with the antigravity agent the chat replies in plain text, no reasoning block renders",
-     "backend reasoning.py needs reasoning_model from agents._common, not shown on the page"
-    ]
-   }
+   "added": "2026-11-10"
   },
   {
    "id": "threads-drawer",

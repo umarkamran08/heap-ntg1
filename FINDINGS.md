@@ -14,12 +14,6 @@ Stack: `@copilotkit/react-core`/`runtime` 1.91.0 (npm latest, CI 2026-12-07), `@
 - **Doc:** "Some models (like gpt-6-luna) emit reasoning tokens". Code tab `src/agents/reasoning.py`: `from agents._common import REASONING_MODEL, build` … `build(system_instructions=SYSTEM_PROMPT, model=REASONING_MODEL)`. `agents._common` is not shown on the page (it is in the linked showcase source, which names no model either), so `REASONING_MODEL` (env `ANTIGRAVITY_REASONING_MODEL`, default the showcase's default model) is never named on the page.
 - **Result (CI 2026-11-16, CopilotKit 1.88.0, on the doc's own `reasoning.py` with the showcase `_common` defaults):** "Think step by step: what is 17 times 23?" does not give the reasoning message the page describes; what shows varies by run (a plain step-by-step answer, sometimes a "Show reasoning" toggle under it).
 
-### [Reasoning](https://docs.copilotkit.ai/google-antigravity/generative-ui/reasoning)
-**#64 No reasoning block renders; the backend needs `agents._common`, which is not shown on the page.**
-- **Doc:** Code tab `reasoning.py` imports `REASONING_MODEL, build` from `agents._common`, which is not shown on the page; no Gemini reasoning model is named (as #61).
-- **Minor (level 3):** Code tab `page.tsx` imports `useReasoningCustomSuggestions` from `./suggestions`; the page's only `suggestions.ts` tab (reasoning-default) defines `useReasoningDefaultSuggestions`. The hook is only in the linked source (`demos/reasoning-custom/suggestions.ts`).
-- **Result (CI 2026-11-16, on the doc's own `reasoning.py`):** the chat answers the train problem in plain step-by-step text; no reasoning block renders (same model gap as #61).
-
 ### [Dynamic Schema](https://docs.copilotkit.ai/google-antigravity/generative-ui/a2ui/dynamic-schema)
 **#72 No dashboard renders; the chat shows "A2UI render error: Cannot read properties of undefined (reading 'map')"; on 2026-11-25 a Markdown KPI table showed under the red render error.**
 - **Doc:** Code tab `a2ui_dynamic.py`, `catalog.ts`, `definitions.ts`, `page.tsx`, `renderers.tsx`, `route.ts` (harness frontend files identical to the tabs).
@@ -86,6 +80,7 @@ Stack: `@copilotkit/react-core`/`runtime` 1.91.0 (npm latest, CI 2026-12-07), `@
 - **Error:** `A2UI render error: Cannot read properties of undefined (reading 'map')` / "Unable to display this surface" (same as #72). CI 45067972847.
 
 ## Minor notes
+- #64 [Reasoning](https://docs.copilotkit.ai/google-antigravity/generative-ui/reasoning): now working (CI 2026-12-14, 2 runs): the reasoning block renders with thinking on. The page names no Gemini model and `reasoning.py` imports `REASONING_MODEL, build` from `agents._common`, which is not shown on the page. Also, `page.tsx` imports `useReasoningCustomSuggestions`, which is only in the linked source.
 - #80 [Render agent state in your app](https://docs.copilotkit.ai/google-antigravity/shared-state/rendering-in-app): the backend comes from the linked Shared State page (`experimental_app_state`); this page shows only the frontend.
 - #49 [Sub-Agents](https://docs.copilotkit.ai/google-antigravity/multi-agent/subagents): the install step leaves out `httpx`, which `subagents.py` imports (`ModuleNotFoundError: No module named 'httpx'` since google-genai 3); `pip install httpx` fixes it.
 - #63 [Voice](https://docs.copilotkit.ai/google-antigravity/voice): `page.tsx` imports `./voice-chat`, which is only in the linked source; the page says to render `CopilotChat` in its place, and the route's `/voice` agent is never shown (any agent works).
