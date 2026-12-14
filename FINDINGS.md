@@ -90,7 +90,6 @@ Stack: `@copilotkit/react-core`/`runtime` 1.91.0 (npm latest, CI 2026-12-07), `@
 - #3 `/google-antigravity` serves the same content as `/google-antigravity/quickstart` (byte-identical `.md`).
 - #4 Quickstart: `workspaces=["/srv/agents/w1"]` is a Unix path. On Windows it silently creates `C:\srv\agents\w1` at the drive root, and the page says nothing about Windows.
 - #5 Quickstart: the `route.ts` snippet exports only `POST`, so the browser's `GET /api/copilotkit/info` 404s on every load, while the page's own file list names `src/app/api/copilotkit/[[...slug]]/route.ts`.
-- #6 Quickstart: a fresh `create-next-app@latest` (16.4.5) enables `cacheComponents`; `<CopilotKit>` in `layout.tsx` then raises "encountered the unstable value `require('node:crypto').randomUUID()` in a Client Component" on every route. Chat still works.
 - #7 Frontend Tools: the "Tell the model when to call it" snippet is `gen_ui_tool_based.py`, a chart prompt (`render_bar_chart`/`render_pie_chart`), not anything about `change_background`.
 - #8 Frontend Tools: that snippet starts with `from agents._common import build`; `_common.py` is not shown on the page (`ModuleNotFoundError: No module named 'agents'`).
 - #9 Frontend Tools: the Code tab `page.tsx` imports `./background` and `./suggestions`, which are only in the linked source.
