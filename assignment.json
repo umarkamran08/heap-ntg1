@@ -1844,9 +1844,7 @@
    "findings": [
     33
    ],
-   "notes": [
-    "Note: `searchOrders` is never defined on the page (any stand-in returning orders works)."
-   ],
+   "notes": [],
    "block": null,
    "links": [
     {
