@@ -4,15 +4,15 @@
  "repo": "Antigravity-react",
  "docBase": "https://docs.copilotkit.ai/google-antigravity/",
  "versions": {
-  "@copilotkit/react-core": "1.91.0",
-  "@copilotkit/runtime": "1.91.0",
+  "@copilotkit/react-core": "1.93.0",
+  "@copilotkit/runtime": "1.93.0",
   "@ag-ui/client": "1.0.5",
   "next": "16.4.5",
   "react": "19.3.0",
   "google-antigravity": "0.1.24",
-  "ag-ui-antigravity": "0.2.1",
-  "fastapi": "0.165.2",
-  "uvicorn": "0.55.0",
+  "ag-ui-antigravity": "0.2.2",
+  "fastapi": "0.168.1",
+  "uvicorn": "0.57.0",
   "copilotkit": "4.33.1"
  },
  "testedContext": {
@@ -216,9 +216,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-01-Quickstart",
-     "loom": "https://www.loom.com/share/6f26ba043f694c06ac84810a40c280f2",
+     "loom": "https://www.loom.com/share/3343c795ecee446893af44133bf4ffa0",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -245,9 +245,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-15-CopilotChat",
-     "loom": "https://www.loom.com/share/e0b59acf6270433da4db8a8899c898ce",
+     "loom": "https://www.loom.com/share/854eaff44a8b47799b79d8c3ab9d8908",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -275,9 +275,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-16-CopilotSidebar",
-     "loom": "https://www.loom.com/share/521dbf3fb64b4dbab70e8818d6fdcea7",
+     "loom": "https://www.loom.com/share/de232a63fa4e418d9d84074f923c2cc0",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -305,9 +305,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-17-CopilotPopup",
-     "loom": "https://www.loom.com/share/79426024bcf544f79fc1750d91c498d9",
+     "loom": "https://www.loom.com/share/4ae23cdbc6414309871c2617bdf1000b",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -335,9 +335,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-18-ChatControls",
-     "loom": "https://www.loom.com/share/181892e518eb421c9bd93a1286db6420",
+     "loom": "https://www.loom.com/share/ecb5f96ec875422e9f5ed0f6569c39a0",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -366,9 +366,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-36-CSSCustomization",
-     "loom": "https://www.loom.com/share/7b908d52961b43d7b385bbad7a987db4",
+     "loom": "https://www.loom.com/share/85daf1977ba14b998414e9d5e598d41f",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -396,9 +396,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-37-Slots",
-     "loom": "https://www.loom.com/share/7e7f13d2e5b74b219cff6993bd60bccf",
+     "loom": "https://www.loom.com/share/b369318c7946482b8ae35a79bf7d4f9c",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -424,9 +424,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-38-MarkdownRendering",
-     "loom": "https://www.loom.com/share/5f4ab7f8f1f34f5586009878f08e1768",
+     "loom": "https://www.loom.com/share/6eabb5a7544d40a897c8edb0ee164d91",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -454,9 +454,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-39-HeadlessUI",
-     "loom": "https://www.loom.com/share/23a514efd18047b094f2deae9003dd41",
+     "loom": "https://www.loom.com/share/0b40084ee58b48289d4f912ba26b24d3",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -531,9 +531,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-23-MultimodalAttachments",
-     "loom": "https://www.loom.com/share/d46e4eab3baa4b259462fdaa10faeb58",
+     "loom": "https://www.loom.com/share/cc33b0a02a72402eb001b0f2a9916e4b",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -561,8 +561,8 @@
     {
      "text": "Voice - JS",
      "clip": "ANTIGRAVITY-react-24-Voice",
-     "loom": "https://www.loom.com/share/bbf573d22e714169bb3bce264878a0e2",
-     "filmed": "2026-12-14"
+     "loom": "https://www.loom.com/share/b701f5d1348540baa4a649e4f94d242e",
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -621,9 +621,9 @@
     {
      "text": "Threads Drawer - JS",
      "clip": "ANTIGRAVITY-react-26-ThreadsDrawer",
-     "loom": "https://www.loom.com/share/e22b87bda9c54206ad618d3e4f163ada",
+     "loom": "https://www.loom.com/share/cf95cab80c3b4782a9dee27dfeda794a",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -651,8 +651,8 @@
     {
      "text": "Headless Threads - JS",
      "clip": "ANTIGRAVITY-react-27-HeadlessThreads",
-     "loom": "https://www.loom.com/share/62a7fec5132941f3a2a366a99a24d5b6",
-     "filmed": "2026-12-14"
+     "loom": "https://www.loom.com/share/da9d438f23944b1b9ea925bea38fe46a",
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -684,9 +684,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-02-FrontendTools",
-     "loom": "https://www.loom.com/share/baab340067c64195a3936b80e9154825",
+     "loom": "https://www.loom.com/share/cb55f9072d184dc2a00ed4a794425826",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -714,9 +714,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-19-ComponentsAsTools",
-     "loom": "https://www.loom.com/share/a91a20635aef4978a66c499564192a1d",
+     "loom": "https://www.loom.com/share/3d51fef9e77248a4a97e3c9d4b750aa6",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -744,9 +744,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-08-ToolRendering",
-     "loom": "https://www.loom.com/share/f19fbf32719a4d4e8215e18817eccfa1",
+     "loom": "https://www.loom.com/share/0bc852fbe5db4246aceebdb053b366b2",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -805,9 +805,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-10-Components",
-     "loom": "https://www.loom.com/share/adf202ffe613410b9975443f92756d1c",
+     "loom": "https://www.loom.com/share/8618f22535924067997df972bb0aefa2",
      "narration": "narration/scripts/ANTIGRAVITY-react-10-Components.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -863,9 +863,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-28-Surfaces",
-     "loom": "https://www.loom.com/share/2af37c837c224fdf8af498b53f957d66",
+     "loom": "https://www.loom.com/share/35f7db1fd56941cebd1f40ec9c4e043a",
      "narration": "narration/scripts/ANTIGRAVITY-react-28-Surfaces.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -911,9 +911,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-29-Catalogs",
-     "loom": "https://www.loom.com/share/ded76b5a63d947c8b6533deb42045a05",
+     "loom": "https://www.loom.com/share/ac4255ebf9174691990ef6ef92452a70",
      "narration": "narration/scripts/ANTIGRAVITY-react-29-Catalogs.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -963,9 +963,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-30-StandardCatalog",
-     "loom": "https://www.loom.com/share/789a9b1f24344ef8b3c4e4ba6bc60da0",
+     "loom": "https://www.loom.com/share/233e48037a1442759ff0b0b3b30db08b",
      "narration": "narration/scripts/ANTIGRAVITY-react-30-StandardCatalog.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1011,9 +1011,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-31-StateAndActions",
-     "loom": "https://www.loom.com/share/8b7ef88580ab4a7a8360f8e2fefa4a8d",
+     "loom": "https://www.loom.com/share/8b413d1ba5ff4abd946bfe046762430a",
      "narration": "narration/scripts/ANTIGRAVITY-react-31-StateAndActions.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1063,9 +1063,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-32-Theming",
-     "loom": "https://www.loom.com/share/70fe20f65e814db2912f7d962d4679f0",
+     "loom": "https://www.loom.com/share/3dfc5d34176f479ea21ab2a99ccac260",
      "narration": "narration/scripts/ANTIGRAVITY-react-32-Theming.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1111,9 +1111,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-33-Transports",
-     "loom": "https://www.loom.com/share/b7e74d62ce114bd39dfa1de8a7376eaa",
+     "loom": "https://www.loom.com/share/e52f97804edb475785f4d089506b3e17",
      "narration": "narration/scripts/ANTIGRAVITY-react-33-Transports.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1164,9 +1164,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-34-MarkdownMode",
-     "loom": "https://www.loom.com/share/545677541bce4998bd9c2511adbdf8d5",
+     "loom": "https://www.loom.com/share/abd3f7cbddd8486587d1f92bb3865ae0",
      "narration": "narration/scripts/ANTIGRAVITY-react-34-MarkdownMode.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1221,9 +1221,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-35-FromA2UI",
-     "loom": "https://www.loom.com/share/fff980fa37ec4991a97a6724cb723a7d",
+     "loom": "https://www.loom.com/share/c5489f57b4724fbe8f27ea36f1f5b88e",
      "narration": "narration/scripts/ANTIGRAVITY-react-35-FromA2UI.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1268,9 +1268,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-41-A2UI",
-     "loom": "https://www.loom.com/share/c8ede172b869483ca0fd40f92fbb804b",
+     "loom": "https://www.loom.com/share/a1a0d7803f3b45ad8b132f9256b52c31",
      "narration": "narration/scripts/ANTIGRAVITY-react-41-A2UI.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1315,9 +1315,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-42-A2UIDynamicSchema",
-     "loom": "https://www.loom.com/share/75b186e10423433fa36163f15b51769b",
+     "loom": "https://www.loom.com/share/c6f3aa15d0444de0bdc4723cb12697c8",
      "narration": "narration/scripts/ANTIGRAVITY-react-42-A2UIDynamicSchema.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1362,9 +1362,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-43-A2UIFixedSchema",
-     "loom": "https://www.loom.com/share/afb6dfca9c2c42599dbad1f449c8b04e",
+     "loom": "https://www.loom.com/share/485b157859384ecca9a626054b2f4cd8",
      "narration": "narration/scripts/ANTIGRAVITY-react-43-A2UIFixedSchema.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1409,9 +1409,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-47-A2UIStyling",
-     "loom": "https://www.loom.com/share/8a217572eda942a0bb1e670902bde7b1",
+     "loom": "https://www.loom.com/share/34090f51e12d4a59a2ffcd7009252ffc",
      "narration": "narration/scripts/ANTIGRAVITY-react-47-A2UIStyling.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1456,9 +1456,9 @@
     {
      "text": "Issue",
      "clip": "ANTIGRAVITY-react-48-A2UIAdvanced",
-     "loom": "https://www.loom.com/share/a5644fe98cf3428b8c1ea95f9816a5dd",
+     "loom": "https://www.loom.com/share/8f48af7c70ca4eb9ac54ff88d3c92668",
      "narration": "narration/scripts/ANTIGRAVITY-react-48-A2UIAdvanced.json",
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1501,9 +1501,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-44-JSONRender",
-     "loom": "https://www.loom.com/share/fb96d07fef884c92a2e5107de516bdb0",
+     "loom": "https://www.loom.com/share/54f787b0dc744d4a9ce6cdc6eb2f92af",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1531,9 +1531,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-45-Hashbrown",
-     "loom": "https://www.loom.com/share/d8b67917aad9491a8cbacb14fe6b1808",
+     "loom": "https://www.loom.com/share/5498b5cf30624e9c8d94b1c31103323f",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1563,9 +1563,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-11-McpApps",
-     "loom": "https://www.loom.com/share/89e4bbe1b125477993013c3892d6a591",
+     "loom": "https://www.loom.com/share/be49f967d6a344e1b002c962cf054cb6",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "unpredictable": [
@@ -1596,9 +1596,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-46-OpenGenerativeUI",
-     "loom": "https://www.loom.com/share/3f77e30e81b4483c9433f358d490e0cf",
+     "loom": "https://www.loom.com/share/c55d41ef05eb44ea8f4dfef5ee083213",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1627,9 +1627,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-06-SharedState",
-     "loom": "https://www.loom.com/share/6a526c189aeb4aa9b57c89ec1bcf9fee",
+     "loom": "https://www.loom.com/share/c21d5c1acf2a46089be19d42504ce954",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1657,8 +1657,8 @@
     {
      "text": "Render agent state in your app - JS",
      "clip": "ANTIGRAVITY-react-20-RenderingInApp",
-     "loom": "https://www.loom.com/share/b010e517596240bda0b7cb3d017a7ab4",
-     "filmed": "2026-12-14"
+     "loom": "https://www.loom.com/share/ef4fd3ece6d04d5089fbcaf034a9dbca",
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1709,9 +1709,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-21-AgentReadonlyContext",
-     "loom": "https://www.loom.com/share/962e182e8d824a83877ef038da5b55fb",
+     "loom": "https://www.loom.com/share/cbbdaa4db4a74466827279185e32275a",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1746,9 +1746,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-03-HumanInTheLoop",
-     "loom": "https://www.loom.com/share/55356b85916b448fb33a8b2c7c3cd7c8",
+     "loom": "https://www.loom.com/share/795f0e2149d34edd938ee3eea14177a6",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1820,9 +1820,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-22-GovernedActions",
-     "loom": "https://www.loom.com/share/7661e7efd9a141e2a19b10574168beaf",
+     "loom": "https://www.loom.com/share/d4856948ff9248fdb3c2bd7d0946f123",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1850,9 +1850,9 @@
     {
      "text": null,
      "clip": "ANTIGRAVITY-react-13-WebMCP",
-     "loom": "https://www.loom.com/share/57c708f99deb4b478fdc13ab0bce6cd9",
+     "loom": "https://www.loom.com/share/33a4e196e42b46c3a54f01a263dc39fb",
      "narration": null,
-     "filmed": "2026-12-14"
+     "filmed": "2026-12-16"
     }
    ],
    "review": {
@@ -1882,8 +1882,8 @@
     {
      "text": "Sub-Agents - JS",
      "clip": "ANTIGRAVITY-react-12-SubAgents",
-     "loom": "https://www.loom.com/share/3ed3b8c6bf4748ad87d0aa8a8c875ca5",
-     "filmed": "2026-12-14"
+     "loom": "https://www.loom.com/share/cc14cb905d7340b4ad727e963a33d58c",
+     "filmed": "2026-12-16"
     }
    ],
    "review": {

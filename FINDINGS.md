@@ -1,6 +1,6 @@
 # Findings — Antigravity-react
 Open doc defects only, for the reachable pages of the Google Antigravity React docs (`.qa/instructions/QA-RULES.md` §5, §9). Numbers are stable IDs (code cites `FINDINGS.md #N`), so gaps are removed findings. Checked against the rendered pages, including their Code tabs, on 2026-11-11.
-Stack: `@copilotkit/react-core`/`runtime` 1.91.0 (npm latest, CI 2026-12-07), `@ag-ui/client` 1.0.5, `next` 16.4.5, `react` 19.3.0, `google-antigravity` 0.1.24, `ag-ui-antigravity` 0.2.1, `fastapi` 0.165.2, `uvicorn` 0.55.0, CLI `copilotkit` 4.33.1. Python 3.13.15, Windows 11. Docs: https://docs.copilotkit.ai/google-antigravity (snapshot 2026-11-04, drift-checked 2026-12-13)
+Stack: `@copilotkit/react-core`/`runtime` 1.93.0 (npm latest, CI 2026-12-16), `@ag-ui/client` 1.0.5, `next` 16.4.5, `react` 19.3.0, `google-antigravity` 0.1.24, `ag-ui-antigravity` 0.2.2, `fastapi` 0.168.1, `uvicorn` 0.57.0, CLI `copilotkit` 4.33.1. Python 3.13.15, Windows 11. Docs: https://docs.copilotkit.ai/google-antigravity (snapshot 2026-11-04, drift-checked 2026-12-13)
 
 ## Dev blockers (seen with `npm run dev` and normal use of the page)
 
@@ -28,6 +28,7 @@ Stack: `@copilotkit/react-core`/`runtime` 1.91.0 (npm latest, CI 2026-12-07), `@
 **#87 The agent never fills the featured surface: the row keeps its fallback.**
 - **Doc:** `<GenerativeUISurface id="featured" ui={shopUI} ... fallback={<ProductRow products={products} />} />`, with the quickstart's Antigravity agent (`model="gemini-2.5-flash"`; the page gives no Antigravity agent setup of its own).
 - **Result (CI 2026-12-06, run 47693647039):** the featured row keeps the fallback items (Classic Tee, Canvas Tote). The agent calls `render_ui` once (the browser logs "called the tool render_ui, and no renderer is registered for it"), plus built-in `run_command` ×11 and `view_file` ×2, and replies with a long file listing; no run error. Earlier (CI 2026-11-29) the run ended with `AntigravityExecutionError ... Error 400, Message: Multimodal function responses are not supported for this model., Status: INVALID_ARGUMENT` (the doc's `gemini-2.5-flash` answered, no model fallback). CopilotKit 1.90.2, take and 4/4 probes; the same 400 as #89. Before that (2026-11-12 to 11-27) the run reached `render_ui` with "no renderer is registered for it" and nothing rendered.
+- **2026-12-15/16 (2 CI runs agree):** the run now ends in an error card, `AntigravityExecutionError: Cannot view file .../surfaces/catalog.ts which does not exist`: the agent looks for the `./catalog` module the page imports but never shows (#88); the row keeps its fallback.
 
 ### [Catalogs](https://docs.copilotkit.ai/google-antigravity/generative-ui/components/catalogs)
 **#89 No Antigravity agent setup on the page (same as Components and surfaces); with the existing Antigravity agent no catalog component renders.**
