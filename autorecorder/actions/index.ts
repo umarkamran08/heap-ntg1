@@ -23,6 +23,7 @@ import {
   runHeadlessThreadsAction,
   runMcpAppsAction,
   runVoiceAction,
+  runStdcatOverviewAction,
 } from './antigravity.actions';
 
 /** Keys are page ids from `config/pages.config.ts`. Doctor flags any orphans. */
@@ -60,6 +61,8 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'headless-threads': runHeadlessThreadsAction,
   // HARNESS: MCP Apps counts the rendered iframe as the result when the agent adds no text.
   'mcp-apps': runMcpAppsAction,
+  // Doc-only overview clip across several doc URLs (owner 2026-12-17), not a report row.
+  'stdcat-overview': runStdcatOverviewAction,
 };
 
 export async function executePageAction(
@@ -68,6 +71,11 @@ export async function executePageAction(
   rootPath: string,
   ctx: ActionContext,
 ): Promise<void> {
+  // A doc-only action runs on the docs site: no app to wait for.
+  if (config.docOnly && config.docOnlyAction) {
+    await (ACTION_MAP[config.id] ?? runStandardAction)(page, config, rootPath, ctx);
+    return;
+  }
   // A dev server compiles client chunks lazily, so markup can be on screen before
   // anything is wired to it. Wait for the page to settle before any handler runs.
   await waitForPageReady(page, { label: config.id });

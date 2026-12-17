@@ -24,6 +24,11 @@ export const SKIP_RECORDING: Record<string, string> = {
     'N/A: the rendered page says "Not available for Google Antigravity yet. The code on this page comes from the showcase\'s interrupt-headless demo, and Google Antigravity doesn\'t have it yet." (owner rule 2026-11-11: banner pages get no test and no clip; re-checked 2026-11-18).',
   'state-rendering':
     'Gone: generative-ui/state-rendering was removed from the docs on 2026-11-18 (308 redirect to generative-ui/tool-based, no State Rendering content left). Kept in PAGES only so later clip numbers stay the same.',
+  // One-off overview clip (owner 2026-12-17), filmed locally only: QA_FILM_OVERVIEW=1 npx tsx cli.ts --force --pages=stdcat-overview.
+  // Skipped otherwise, so the daily run (which joins recorder pages to assignment.json by docPath) never films it.
+  ...(process.env.QA_FILM_OVERVIEW === '1'
+    ? {}
+    : { 'stdcat-overview': 'One-off doc-only overview clip (owner 2026-12-17), not a report row; film it locally with QA_FILM_OVERVIEW=1.' }),
 };
 
 export const PAGES = definePages([
@@ -258,4 +263,8 @@ export const PAGES = definePages([
   // 2026-11-18: new in-content pages (Styling is linked from A2UI, Advanced from Fixed Schema). Appended at the end so earlier clip numbers stay the same.
   { id: 'a2ui-styling', look: 'b', findingFlow: 'v2' /* owner rollout 2026-12-07, AUTORECORDER §2c */, name: 'A2UI - Styling', videoName: 'A2UIStyling', docPath: 'generative-ui/a2ui/styling', route: 'generative-ui/a2ui/styling', ideFile: 'frontend/app/generative-ui/a2ui/styling/a2ui/theme.css', startLine: 1, endLine: 31, extraTabs: [{ filePath: 'backend/agents/a2ui_fixed.py', startLine: 72, endLine: 83 }], prompt: 'Show me a United flight from SFO to JFK for $289.', waitAfterPromptMs: 6000, timeouts: { replyStartMs: 120000 } },
   { id: 'a2ui-advanced', look: 'b', findingFlow: 'v2' /* owner pilot 2026-12-07, AUTORECORDER §2c */, name: 'A2UI - Advanced', videoName: 'A2UIAdvanced', docPath: 'generative-ui/a2ui/advanced', route: 'generative-ui/a2ui/advanced', ideFile: 'frontend/app/generative-ui/a2ui/advanced/page.tsx', ideAddedText: 'import { myCatalog } from "../dynamic-schema/a2ui/catalog";', startLine: 1, endLine: 23, extraTabs: [{ filePath: 'backend/agents/a2ui_dynamic.py', startLine: 273, endLine: 295 }], prompt: 'Show me a quick sales KPI dashboard with revenue, deals and win rate.', waitAfterPromptMs: 10000, timeouts: { replyStartMs: 120000 } },
+  // 2026-12-17 (owner): one doc-only look-B overview clip, not a report row (no assignment.json record): the Standard
+  // catalog pages are written for the Built-in Agent; the action walks Standard catalog -> Button (Antigravity) ->
+  // Button (Built-in Agent) -> Components and surfaces. Appended at the end so earlier clip numbers stay the same.
+  { id: 'stdcat-overview', look: 'b', findingFlow: 'v2', docOnly: true, docOnlyAction: true, docViewDurationMs: 300, name: 'Standard catalog pages (Built-in Agent only, doc only)', videoName: 'StandardCatalog', docPath: 'generative-ui/components/standard-catalog', route: 'generative-ui/components/standard-catalog', ideFile: 'frontend/app/generative-ui/components/standard-catalog/page.tsx', startLine: 1, endLine: 26, prompt: '' },
 ]);

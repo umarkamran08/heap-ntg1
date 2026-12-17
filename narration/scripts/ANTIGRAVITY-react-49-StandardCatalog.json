@@ -1,0 +1,52 @@
+{
+ "clip": "ANTIGRAVITY-react-49-StandardCatalog",
+ "mix": "b",
+ "speed": 0.9,
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Alright, so this is the Standard catalog page, in the Google Antigravity section, under Generative UI, Components and surfaces. Umm, I want to report a problem with these catalog pages as a whole."
+  },
+  {
+   "at": "evidence",
+   "text": "The page says the agent already knows how to use these sixty-nine components. And on the Built-in Agent that holds up. We tested ten of the component pages there, Button included, and they all worked."
+  },
+  {
+   "at": "evidence#2",
+   "text": "Now here's the Button page, still in the Antigravity section. It's the component's description, a preview and its props. There's nothing about the agent on it."
+  },
+  {
+   "at": "evidence#3",
+   "text": "And this is the same Button page for the Built-in Agent, there's no framework in the URL. Uh, it's the exact same text, word for word. Only the URL is different."
+  },
+  {
+   "at": "evidence#4",
+   "text": "So the agent side is on the Components and surfaces page, in Try it. And it says these steps are for an OpenAI model, through TanStack AI."
+  },
+  {
+   "at": "evidence#5",
+   "text": "This is the only line about other agents. Pass the run's tools and context to the model, and for LangChain, add the CopilotKit middleware. Antigravity isn't named anywhere in this page's text, and it's the same on the Standard catalog and Catalogs pages."
+  },
+  {
+   "at": "evidence#6",
+   "text": "The install is TanStack AI and its OpenAI adapter. No Antigravity package."
+  },
+  {
+   "at": "evidence#7",
+   "text": "And the agent is a built-in agent in factory mode, where you call the model yourself."
+  },
+  {
+   "at": "evidence#8",
+   "text": "In the code it's the Built-in Agent with convert input to TanStack AI. That's what hands the model the render UI tool and the component guide."
+  },
+  {
+   "at": "+",
+   "text": "So basically, the catalog works on the Built-in Agent. But in the Antigravity section these are the Built-in Agent's pages, and an Antigravity reader is never told how to give their agent the render UI tool."
+  },
+  {
+   "at": "+",
+   "text": "And the other framework sections show the same Built-in Agent steps. Could you add the agent setup for each framework? Thanks."
+  }
+ ],
+ "page": "stdcat-overview"
+}

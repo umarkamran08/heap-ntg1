@@ -1,15 +1,16 @@
 import { type Page } from 'playwright';
 import { type PageActionHandler, type PageRecordConfig, type ActionContext } from '../core/types';
 import { sendPrompt, waitForAgentResponseCompletion, AgentSilentError } from '../core/actions';
-import { sleep } from '../core/overlays/cursor';
+import { humanClick, humanGlide, sleep, smoothWheelBurst } from '../core/overlays/cursor';
+import { carryCursorToNextPage, ensureOverlays } from '../core/overlays/taskbar';
 import { glideClick, glideTo } from '../core/glide-click';
 import { runStandardAction } from '../core/actions';
-import { checkpoint, mark, probeText } from '../core/timeline';
-import { registerDocEvidence } from '../core/doc-evidence';
+import { checkpoint, mark, probeText, timelineMarks } from '../core/timeline';
+import { highlightDocEvidenceV2, registerDocEvidence } from '../core/doc-evidence';
 import { loadFindings } from '../core/findings';
 import { closeNotepad, openNotepad, typeInNotepad } from '../core/overlays/notepad';
 import { humanizeNote } from '../core/overlays/note-style';
-import { voiceGate } from '../core/voice';
+import { voiceGate, voiceTail } from '../core/voice';
 import { beforeNotepad } from '../core/finding-flow';
 import { waitForUiOrRunEnd } from '../core/run-watch';
 
@@ -426,4 +427,128 @@ export const runVoiceAction: PageActionHandler = async (page, config, root, ctx)
     if (moved && existsSync(aside)) renameSync(aside, stub);
   }
   ctx.fail("Module not found: Can't resolve './voice-chat' (page.tsx imports a file the doc never shows).");
+};
+
+// ---------------------------------------------------------------------------------------------
+// Standard catalog overview (owner 2026-12-17): one doc-only look-B clip across several doc URLs.
+// Not a report row (no assignment.json record). The Standard catalog pages are written for the
+// Built-in Agent: the per-component pages under /google-antigravity/ are the Built-in Agent's own
+// text, and the only agent setup (Components and surfaces, "Try it") is BuiltInAgent + TanStack AI.
+// Per page: the hand goes there (sidebar click, else the URL), then each `evidence` line starts with
+// its exact drag-select and holds for the line (core highlightDocEvidenceV2, `select` items).
+// ---------------------------------------------------------------------------------------------
+const DOCS = 'https://docs.copilotkit.ai';
+const AG = `${DOCS}/google-antigravity/generative-ui/components`;
+
+/** Opens `url` in the docs tab (the omnibox shows the new URL); waits for the title and the Button preview. */
+async function openDoc(page: Page, url: string, navMs: number): Promise<void> {
+  await carryCursorToNextPage(page);
+  await page.goto(url, { waitUntil: 'commit', timeout: navMs });
+  await page.waitForSelector('h1', { state: 'visible', timeout: navMs }).catch(() => {});
+  await ensureOverlays(page, 'chrome');
+  await settleDoc(page);
+}
+
+/** The component preview fills in after load; select only once it has stopped moving the page. */
+async function settleDoc(page: Page): Promise<void> {
+  await page.getByText('Loading preview…').first().waitFor({ state: 'hidden', timeout: 8000 }).catch(() => {});
+  await sleep(600);
+}
+
+/** A sidebar row (link by pathname, or a folder button by its label), in viewport coordinates. */
+async function sidebarBox(page: Page, want: { href?: string; folder?: string }) {
+  return page
+    .evaluate(({ href, folder }) => {
+      const root = document.querySelector('#nd-sidebar') ?? document.querySelector('aside');
+      if (!root) return null;
+      for (const el of Array.from(root.querySelectorAll('a[href], button'))) {
+        const ok = href
+          ? el instanceof HTMLAnchorElement && el.pathname.replace(/\/+$/, '') === href
+          : (el.textContent ?? '').trim() === folder;
+        if (!ok) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 4 || r.height < 4) continue;
+        return { x: r.left, y: r.top, w: r.width, h: r.height };
+      }
+      return null;
+    }, want)
+    .catch(() => null);
+}
+
+/** Glide to a sidebar row and click it, wheeling the sidebar first when the row is off screen. */
+async function clickSidebar(page: Page, want: { href?: string; folder?: string }): Promise<boolean> {
+  const vh = page.viewportSize()?.height ?? 1080;
+  for (let i = 0; i < 12; i++) {
+    const r = await sidebarBox(page, want);
+    if (!r) return false;
+    const cy = r.y + r.h / 2;
+    if (cy > 200 && cy < vh - 120) {
+      await humanGlide(page, r.x + Math.min(r.w * 0.45, 60 + Math.random() * 30), cy);
+      await humanClick(page, { hoverMs: [220, 420] });
+      return true;
+    }
+    await humanGlide(page, r.x + r.w * 0.5, vh / 2);
+    await smoothWheelBurst(Math.round(Math.sign(cy - vh / 2) * Math.min(Math.abs(cy - vh / 2), 600)), (d) => page.mouse.wheel(0, d), 60);
+    await sleep(250);
+  }
+  return false;
+}
+
+/** The Button page in the Antigravity section, as a reader gets there: open "Inputs" under Standard catalog, click Button. */
+async function openAntigravityButton(page: Page, navMs: number): Promise<void> {
+  const href = '/google-antigravity/generative-ui/components/standard-catalog/button';
+  if (!(await sidebarBox(page, { href }))) {
+    if (await clickSidebar(page, { folder: 'Inputs' })) await sleep(700);
+  }
+  await carryCursorToNextPage(page);
+  const clicked = await clickSidebar(page, { href });
+  const there = clicked && (await page.waitForURL((u) => u.pathname.replace(/\/+$/, '') === href, { timeout: 8000 }).then(() => true).catch(() => false));
+  if (!there) {
+    console.warn('   ⚠️ stdcat-overview: Button not opened from the sidebar, loading it by URL');
+    await openDoc(page, `${DOCS}${href}`, navMs);
+    return;
+  }
+  await page.waitForSelector('h1', { state: 'visible', timeout: navMs }).catch(() => {});
+  await ensureOverlays(page, 'chrome');
+  await settleDoc(page);
+}
+
+// `select` everywhere: an exact drag. A plain look-B drag may take whole lines or run on past the text (heap-ntg1 take 1).
+const BUTTON_TEXT = 'Sends its onClick event; with href it opens the URL, with copy it copies the text.';
+const STDCAT_TEXT = 'standardUI is a catalog of 69 ready-made components that the agent already knows how to use.';
+const TANSTACK_TEXT = 'These steps add generative UI to a Next.js, Angular, React Native or Vue app, with an OpenAI model through TanStack AI.';
+const FACTORY_TEXT = 'The agent is a built-in agent in factory mode: you call the model yourself with TanStack AI.';
+
+/** docOnly + docOnlyAction take: Standard catalog → Button (Antigravity) → Button (Built-in Agent) → Components and surfaces. */
+export const runStdcatOverviewAction: PageActionHandler = async (page, _config, _root, ctx) => {
+  const navMs = ctx.timeouts.docNavMs;
+  // 1. The Standard catalog page (the take's doc URL): what the catalog promises.
+  await highlightDocEvidenceV2(page, [
+    { text: STDCAT_TEXT, select: STDCAT_TEXT },
+  ]);
+  // 2. Button, in the Antigravity section (sidebar click).
+  await highlightDocEvidenceV2(page, [{ text: BUTTON_TEXT, select: BUTTON_TEXT }], () => openAntigravityButton(page, navMs));
+  // 3. Button, Built-in Agent (no framework prefix): the same text.
+  await highlightDocEvidenceV2(page, [{ text: BUTTON_TEXT, select: BUTTON_TEXT }], () =>
+    openDoc(page, `${DOCS}/generative-ui/components/standard-catalog/button`, navMs));
+  // 4. Components and surfaces (Antigravity): the only agent setup is the Built-in Agent with TanStack AI.
+  await highlightDocEvidenceV2(
+    page,
+    [
+      { text: TANSTACK_TEXT, select: TANSTACK_TEXT },
+      {
+        text: "Your agent must pass the run's tools and context to its model, as in step 2. For a LangChain Python agent, add CopilotKitMiddleware.",
+        select: 'For a LangChain Python agent, add CopilotKitMiddleware.',
+        quickScroll: true,
+      },
+      // The install line scrolls sideways: only its first @tanstack/ai, which is on screen.
+      { text: 'npm install @copilotkit/react-core @copilotkit/runtime @tanstack/ai @tanstack/ai-openai', select: '@tanstack/ai' },
+      { text: FACTORY_TEXT, select: FACTORY_TEXT },
+      { text: 'const agent = new BuiltInAgent({', select: 'new BuiltInAgent' },
+    ],
+    () => openDoc(page, AG, navMs),
+  );
+  await voiceTail();
+  const n = timelineMarks().filter((m) => m.label === 'evidence').length;
+  void checkpoint('stdcat-evidence', '8 evidence spots marked', async () => String(n), { ok: () => n === 8 });
 };
