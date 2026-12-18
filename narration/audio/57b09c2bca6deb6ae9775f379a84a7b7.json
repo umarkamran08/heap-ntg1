@@ -1,0 +1,11 @@
+{
+ "text": "This is the only line about other agents. It says your agent must pass the tools to its model, and it gives the fix for just that one framework. There's nothing for Antigravity.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 14.766,
+ "file": "57b09c2bca6deb6ae9775f379a84a7b7.mp3",
+ "clip": "ANTIGRAVITY-react-49-StandardCatalog",
+ "at": "evidence#6",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

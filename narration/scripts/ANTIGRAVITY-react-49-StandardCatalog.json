@@ -29,7 +29,7 @@
   },
   {
    "at": "evidence#6",
-   "text": "This is the only line about other agents. It says your agent must pass the tools to its model, and gives the fix for Lang Chain only. There's nothing for Antigravity."
+   "text": "This is the only line about other agents. It says your agent must pass the tools to its model, and it gives the fix for just that one framework. There's nothing for Antigravity."
   },
   {
    "at": "evidence#7",
