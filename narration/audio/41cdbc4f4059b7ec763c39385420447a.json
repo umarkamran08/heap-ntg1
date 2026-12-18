@@ -1,0 +1,11 @@
+{
+ "text": "So when we follow this page on Antigravity and ask for the plans in a table, the agent never calls render UI. It just answers with a plain text table, and no component shows. The page doesn't even say which agent to connect, we had to add the agent ID ourselves.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 20.184,
+ "file": "41cdbc4f4059b7ec763c39385420447a.mp3",
+ "clip": "ANTIGRAVITY-react-49-StandardCatalog",
+ "at": "evidence#7",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

@@ -266,5 +266,5 @@ export const PAGES = definePages([
   // 2026-12-17 (owner): one doc-only look-B overview clip, not a report row (no assignment.json record): the Standard
   // catalog pages are written for the Built-in Agent; the action walks Standard catalog -> Button (Antigravity) ->
   // Button (Built-in Agent) -> Components and surfaces. Appended at the end so earlier clip numbers stay the same.
-  { id: 'stdcat-overview', look: 'b', findingFlow: 'v2', docOnly: true, docOnlyAction: true, docViewDurationMs: 300, name: 'Standard catalog pages (Built-in Agent only, doc only)', videoName: 'StandardCatalog', docPath: 'generative-ui/components/standard-catalog', route: 'generative-ui/components/standard-catalog', ideFile: 'frontend/app/generative-ui/components/standard-catalog/page.tsx', startLine: 1, endLine: 26, prompt: '' },
+  { id: 'stdcat-overview', look: 'b', findingFlow: 'v2', docOnly: true, docOnlyAction: true, docViewDurationMs: 300, name: 'Standard catalog on Antigravity (doc only)', videoName: 'StandardCatalog', docPath: 'generative-ui/components/standard-catalog', route: 'generative-ui/components/standard-catalog', ideFile: 'frontend/app/generative-ui/components/standard-catalog/page.tsx', startLine: 1, endLine: 26, prompt: '' },
 ]);
