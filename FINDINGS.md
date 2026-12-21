@@ -1,6 +1,6 @@
 # Findings — Antigravity-react
 Open doc defects only, for the reachable pages of the Google Antigravity React docs (`.qa/instructions/QA-RULES.md` §5, §9). Numbers are stable IDs (code cites `FINDINGS.md #N`), so gaps are removed findings. Checked against the rendered pages, including their Code tabs, on 2026-11-11.
-Stack: `@copilotkit/react-core`/`runtime` 1.93.0 (npm latest, CI 2026-12-16), `@ag-ui/client` 1.0.5, `next` 16.4.5, `react` 19.3.0, `google-antigravity` 0.1.24, `ag-ui-antigravity` 0.2.2, `fastapi` 0.168.1, `uvicorn` 0.57.0, CLI `copilotkit` 4.33.1. Python 3.13.15, Windows 11. Docs: https://docs.copilotkit.ai/google-antigravity (snapshot 2026-11-04, drift-checked 2026-12-13)
+Stack: `@copilotkit/react-core`/`runtime` 1.93.1 (npm latest, CI 2026-12-21), `@ag-ui/client` 1.0.6, `next` 16.4.5, `react` 19.3.0, `google-antigravity` 0.1.24, `ag-ui-antigravity` 0.2.2, `fastapi` 0.168.1, `uvicorn` 0.57.0, CLI `copilotkit` 4.33.1. Python 3.13.15, Windows 11. Docs: https://docs.copilotkit.ai/google-antigravity (snapshot 2026-11-04, drift-checked 2026-12-13)
 
 ## Dev blockers (seen with `npm run dev` and normal use of the page)
 
