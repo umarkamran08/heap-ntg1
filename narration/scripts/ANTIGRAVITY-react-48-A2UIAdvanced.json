@@ -10,7 +10,11 @@
   },
   {
    "at": "evidence",
-   "text": "So this snippet shows my own loader while the agent builds the UI."
+   "text": "So this line shows my own loader while the agent builds the UI."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And then the dashboard should take its place. But, uh, it never does, I get an error there instead, and the page says nothing about it."
   },
   {
    "at": "ide",
@@ -34,7 +38,7 @@
   },
   {
    "at": "result",
-   "text": "But as you can see, uh, there's no dashboard, it's just a render error."
+   "text": "But, uh, there's no dashboard after the loader, it's just a render error."
   },
   {
    "at": "+",

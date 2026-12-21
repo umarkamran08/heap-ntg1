@@ -10,7 +10,11 @@
   },
   {
    "at": "evidence",
-   "text": "So the agent is supposed to fill this product row, and this fallback only shows until it does."
+   "text": "So if I ask for running shoes, the agent should swap out this whole product row."
+  },
+  {
+   "at": "evidence#2",
+   "text": "But the code here is only for the frontend. There's nothing to set up in the Antigravity agent, and, uh, this catalog file isn't on the page either."
   },
   {
    "at": "ide",
@@ -38,11 +42,11 @@
   },
   {
    "at": "result",
-   "text": "But, uh, as you can see the row didn't change, it's still the same two items."
+   "text": "But, uh, the row didn't change. It's still the same two items, the agent never puts anything in it."
   },
   {
    "at": "+",
-   "text": "The agent never renders anything into it. So please look into this one. Thank you."
+   "text": "So please add the Antigravity part, and that catalog file. Thank you."
   }
  ]
 }

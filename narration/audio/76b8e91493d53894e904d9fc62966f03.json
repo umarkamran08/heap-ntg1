@@ -1,0 +1,11 @@
+{
+ "text": "Uh, it replies, but it's only text, so it's not using any of those components.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 5.633,
+ "file": "76b8e91493d53894e904d9fc62966f03.mp3",
+ "clip": "ANTIGRAVITY-react-30-StandardCatalog",
+ "at": "result",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

@@ -10,11 +10,15 @@
   },
   {
    "at": "evidence",
-   "text": "So this line is supposed to give the agent ready-made components, like tables and charts."
+   "text": "So it says the agent already knows how to use all of these ready-made components."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And you turn them on with this line. But, uh, that's in the frontend, there's nothing on this page for the Antigravity agent."
   },
   {
    "at": "ide",
-   "text": "This is my project, so this file has the code from the page, and this one is the agent,"
+   "text": "This is my project, so this file has the code from the page, and this is my Antigravity agent, with nothing about components in it,"
   },
   {
    "at": "versions",
@@ -30,11 +34,11 @@
   },
   {
    "at": "result",
-   "text": "Uh, it replies, but as you can see it's only text, there's no component here."
+   "text": "Uh, it replies, but it's only text, so it's not using any of those components."
   },
   {
    "at": "+",
-   "text": "So please look into it. Thank you."
+   "text": "So please add what the Antigravity agent needs. Thank you."
   }
  ]
 }

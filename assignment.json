@@ -892,8 +892,14 @@
     "level": 1,
     "evidence": [
      {
-      "text": "fallback={<ProductRow products={products} />}",
-      "caption": "the agent never fills this surface (FINDINGS.md #87)"
+      "text": "Now \"show me cheap running shoes\" swaps the row",
+      "select": "Now \"show me cheap running shoes\" swaps the row",
+      "caption": "The promise"
+     },
+     {
+      "text": "import { shopUI } from \"./catalog\";",
+      "select": "import { shopUI } from \"./catalog\";",
+      "caption": "Never shown on this page, and nothing for the Antigravity agent either"
      }
     ],
     "note": [
@@ -992,8 +998,14 @@
     "level": 1,
     "evidence": [
      {
+      "text": "standardUI is a catalog of 69 ready-made components that the agent already knows how to use.",
+      "select": "standardUI is a catalog of 69 ready-made components that the agent already knows how to use.",
+      "caption": "The promise"
+     },
+     {
       "text": "generativeUI={{ ui: standardUI }}",
-      "caption": "Reply is text only, no component (FINDINGS.md #90)"
+      "select": "generativeUI={{ ui: standardUI }}",
+      "caption": "Frontend only; nothing for the Antigravity agent"
      }
     ],
     "note": [
@@ -1093,7 +1105,13 @@
     "evidence": [
      {
       "text": "\"--a2ui-color-accent\": \"#d97706\",",
-      "caption": "No component renders, so the theme shows on nothing (FINDINGS.md #94)"
+      "select": "\"--a2ui-color-accent\": \"#d97706\",",
+      "caption": "The theme"
+     },
+     {
+      "text": "Your accent, font, and dark colors now apply to every standard component, in the chat and on the page.",
+      "select": "Your accent, font, and dark colors now apply to every standard component, in the chat and on the page.",
+      "caption": "No component renders with Antigravity, so the theme shows on nothing"
      }
     ],
     "note": [
@@ -1251,7 +1269,13 @@
     "evidence": [
      {
       "text": "generativeUI={{ ui: appUI }}",
-      "caption": "No Airport / Arrow UI; the agent uses built-in file tools instead of render_ui (FINDINGS.md #99)"
+      "select": "generativeUI={{ ui: appUI }}",
+      "caption": "The promise: the agent uses the page's own components"
+     },
+     {
+      "text": "a run that carries a catalog gets the render_ui tool and the guide",
+      "select": "a run that carries a catalog gets the render_ui tool and the guide",
+      "caption": "Nothing about the Antigravity agent; it never renders with render_ui"
      }
     ],
     "note": [
@@ -1297,8 +1321,14 @@
     "level": 1,
     "evidence": [
      {
+      "text": "it enables A2UI and it injects the A2UI tool into your agent",
+      "select": "it enables A2UI and it injects the A2UI tool into your agent",
+      "caption": "The promise"
+     },
+     {
       "text": "a2ui={{ catalog: myCatalog }}",
-      "caption": "The A2UI surface fails to render (FINDINGS.md #103)"
+      "select": "a2ui={{ catalog: myCatalog }}",
+      "caption": "Used as is; the surface never renders and the page gives no warning"
      }
     ],
     "note": [
@@ -1344,8 +1374,14 @@
     "level": 1,
     "evidence": [
      {
-      "text": "a2ui={{ catalog: myCatalog }}",
-      "caption": "Wired as shown; A2UI render error instead of a dashboard (FINDINGS.md #72)"
+      "text": "That is all the default path needs.",
+      "select": "That is all the default path needs.",
+      "caption": "The promise"
+     },
+     {
+      "text": "The dashboard renders in the chat with the components from your catalog.",
+      "select": "The dashboard renders in the chat with the components from your catalog.",
+      "caption": "A2UI render error instead; the page gives no warning"
      }
     ],
     "note": [
@@ -1391,8 +1427,14 @@
     "level": 1,
     "evidence": [
      {
-      "text": "const DynString = z.union([z.string(), z.object({ path: z.string() })]);",
-      "caption": "Card renders but no bound value shows (FINDINGS.md #73)"
+      "text": "The agent tool supplies only the data, so the card appears as soon as the tool returns.",
+      "select": "The agent tool supplies only the data, so the card appears as soon as the tool returns.",
+      "caption": "The promise"
+     },
+     {
+      "text": "The binder resolves each path before your renderer runs.",
+      "select": "The binder resolves each path before your renderer runs.",
+      "caption": "The bound values never show; the page gives no warning"
      }
     ],
     "note": [
@@ -1438,8 +1480,14 @@
     "level": 1,
     "evidence": [
      {
+      "text": "A2UI surfaces support theming through CSS custom properties",
+      "select": "A2UI surfaces support theming through CSS custom properties",
+      "caption": "The promise"
+     },
+     {
       "text": "--a2ui-color-surface: #ffffff;",
-      "caption": "Flight card renders empty, nothing to theme (FINDINGS.md #104)"
+      "select": "--a2ui-color-surface: #ffffff;",
+      "caption": "The card these style renders empty; the page gives no warning"
      }
     ],
     "note": [
@@ -1486,7 +1534,13 @@
     "evidence": [
      {
       "text": "a2ui={{ loadingComponent: A2UIProgress }}",
-      "caption": "A2UI render error reading map, no dashboard (FINDINGS.md #105)"
+      "select": "a2ui={{ loadingComponent: A2UIProgress }}",
+      "caption": "The page's own loader"
+     },
+     {
+      "text": "Your loader shows while the surface builds, then the dashboard replaces it.",
+      "select": "Your loader shows while the surface builds, then the dashboard replaces it.",
+      "caption": "The dashboard never comes, a render error does; the page gives no warning"
      }
     ],
     "note": [

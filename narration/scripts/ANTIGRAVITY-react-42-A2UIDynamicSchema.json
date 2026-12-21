@@ -10,11 +10,15 @@
   },
   {
    "at": "evidence",
-   "text": "So this line is all it needs, and the agent should build the UI itself."
+   "text": "So after these steps, the page says that's all it needs."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And then a dashboard should render in the chat. But, uh, I did the same steps and I just get an error there, and the page doesn't mention any problem like that."
   },
   {
    "at": "ide",
-   "text": "This is my project, so this file has the code from the page, and this one is the agent,"
+   "text": "This is my project, so here's the catalog going in, like on the page, and this one is the agent,"
   },
   {
    "at": "versions",
@@ -30,11 +34,11 @@
   },
   {
    "at": "result",
-   "text": "But, uh, as you can see there's just a render error, and no dashboard."
+   "text": "But, uh, where the dashboard should be, there's just a render error."
   },
   {
    "at": "+",
-   "text": "So please fix this one. Thank you."
+   "text": "So please check these steps with Antigravity. Thank you."
   }
  ]
 }

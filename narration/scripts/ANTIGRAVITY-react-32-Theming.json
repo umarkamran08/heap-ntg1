@@ -1,40 +1,44 @@
 {
-  "clip": "ANTIGRAVITY-react-32-Theming",
-  "page": "gui-theming",
-  "mix": "b",
-  "speed": 0.9,
-  "segments": [
-    {
-      "at": "doc",
-      "text": "I'm on the Theming page, Antigravity on React, and there's an issue here."
-    },
-    {
-      "at": "evidence",
-      "text": "So this is supposed to style the UI that the agent makes, like this orange color."
-    },
-    {
-      "at": "ide",
-      "text": "So this is my project, this file has the code from the page, and this one is the agent,"
-    },
-    {
-      "at": "versions",
-      "text": "and these are my CopilotKit versions."
-    },
-    {
-      "at": "demo",
-      "text": "Now moving to the demo,"
-    },
-    {
-      "at": "action",
-      "text": "if I ask it for a card with a subscribe button, it should come out in that color."
-    },
-    {
-      "at": "result",
-      "text": "But, uh, as you can see there's no card at all,"
-    },
-    {
-      "at": "+",
-      "text": "so there's nothing for the theme to style. Please look into this one. Thank you."
-    }
-  ]
+ "clip": "ANTIGRAVITY-react-32-Theming",
+ "page": "gui-theming",
+ "mix": "b",
+ "speed": 0.9,
+ "segments": [
+  {
+   "at": "doc",
+   "text": "I'm on the Theming page, Antigravity on React, and there's an issue here."
+  },
+  {
+   "at": "evidence",
+   "text": "So this is supposed to style the UI that the agent makes, like this orange color."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And then every component should have it. But, uh, the page never shows how an Antigravity agent makes those components, it's all frontend code."
+  },
+  {
+   "at": "ide",
+   "text": "So this is my project, this is the theme from the page, and this one is the agent,"
+  },
+  {
+   "at": "versions",
+   "text": "and these are my CopilotKit versions."
+  },
+  {
+   "at": "demo",
+   "text": "Now moving to the demo,"
+  },
+  {
+   "at": "action",
+   "text": "if I ask it for a card with a subscribe button, it should come out in that color."
+  },
+  {
+   "at": "result",
+   "text": "But, uh, there's no card at all, so there's nothing for that color to show up on."
+  },
+  {
+   "at": "+",
+   "text": "Please add the agent part to this page. Thank you."
+  }
+ ]
 }

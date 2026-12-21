@@ -10,7 +10,11 @@
   },
   {
    "at": "evidence",
-   "text": "This line is supposed to let the agent use my own components in the chat."
+   "text": "So with this line, the agent should be able to show my own components in the chat."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And here it says there's nothing else to set up, the run just gets the render UI tool. But, uh, my Antigravity agent never renders anything with it, and the page has nothing for Antigravity."
   },
   {
    "at": "ide",
@@ -34,11 +38,11 @@
   },
   {
    "at": "result",
-   "text": "Uh, but as you can see none of that shows up, no airports and no arrow."
+   "text": "Uh, but none of that shows up, no airports and no arrow, so nothing got rendered."
   },
   {
    "at": "+",
-   "text": "The agent uses its own file tools instead. So please check this one. Thank you."
+   "text": "So please add the setup for an Antigravity agent. Thank you."
   }
  ]
 }

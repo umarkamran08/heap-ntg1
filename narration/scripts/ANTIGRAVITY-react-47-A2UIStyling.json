@@ -10,7 +10,11 @@
   },
   {
    "at": "evidence",
-   "text": "These colors are supposed to style the cards that the agent shows."
+   "text": "So I should be able to style the cards that the agent shows."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And these are the colors for it. But, uh, the flight card I'm styling comes out empty, so you can't check them on anything, and the page doesn't warn you about that."
   },
   {
    "at": "ide",
@@ -30,11 +34,11 @@
   },
   {
    "at": "result",
-   "text": "But as you can see the card is, uh, empty inside, no airline and no price,"
+   "text": "But the card is, uh, empty inside, no airline and no price, so there's hardly anything to style."
   },
   {
    "at": "+",
-   "text": "so there's nothing in it to style. Please take a look. Thank you."
+   "text": "Please take a look at that card. Thank you."
   }
  ]
 }

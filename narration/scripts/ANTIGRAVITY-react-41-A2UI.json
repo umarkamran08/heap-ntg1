@@ -10,7 +10,11 @@
   },
   {
    "at": "evidence",
-   "text": "So this line should let the agent answer with cards and rows."
+   "text": "So it says that passing a catalog turns A2UI on, and gives my agent the tool for it."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And this is that line, I'm using it just like this. But, uh, the UI never renders, and there's no warning about it on the page."
   },
   {
    "at": "ide",
@@ -38,11 +42,11 @@
   },
   {
    "at": "result",
-   "text": "But, uh, as you can see no dashboard shows up, whatever it replies."
+   "text": "But, uh, no dashboard shows up, even with that line in."
   },
   {
    "at": "+",
-   "text": "So please have a look at this one. Thank you."
+   "text": "So please have a look at why it doesn't render. Thank you."
   }
  ]
 }

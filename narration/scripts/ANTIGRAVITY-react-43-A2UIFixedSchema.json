@@ -10,11 +10,15 @@
   },
   {
    "at": "evidence",
-   "text": "So this is what fills the card with the real flight details."
+   "text": "So the agent only sends the flight data, and the card should come up with it."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And this says the data is filled in before the card renders. But, uh, on mine it never gets filled in, and the page doesn't say that can happen."
   },
   {
    "at": "ide",
-   "text": "This is my project, so this file has the code from the page, and this one is the agent,"
+   "text": "This is my project, so these are the card's fields from the page, and this is the agent, sending the airline and the price,"
   },
   {
    "at": "versions",
@@ -30,7 +34,7 @@
   },
   {
    "at": "result",
-   "text": "Uh, the card shows up, but as you can see it's empty, no airline and no price."
+   "text": "Uh, the card shows up, but it's empty, no airline and no price, so the data isn't getting in."
   },
   {
    "at": "+",
