@@ -30,11 +30,11 @@
   },
   {
    "at": "result",
-   "text": "Uh, it replies, but as you can see the thinking doesn't show up the way the page says."
+   "text": "Ok, so there's the answer. And, uh, the page doesn't say if my model should show its thinking here."
   },
   {
    "at": "+",
-   "text": "The page never says which Gemini model to use for this. So please add that. Thank you."
+   "text": "It never says which Gemini model to use for this. So please add that. Thank you."
   }
  ]
 }

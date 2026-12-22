@@ -491,7 +491,7 @@
     61
    ],
    "notes": [
-    "Issue: no reasoning message renders; the page never says which Gemini model or setting gives reasoning."
+    "Issue: the page never says which Gemini model or setting gives reasoning."
    ],
    "block": null,
    "links": [
@@ -519,7 +519,7 @@
     ],
     "note": [
      "page says reasoning models emit reasoning tokens and copilotkit shows them in the chat",
-     "ran it, the reasoning doesnt show up the way the page says",
+     "ran it a few times, some runs show a thought for a few seconds line above the answer, some just the answer",
      "backend reasoning.py takes reasoning_model and builds from agents._common",
      "that module isnt shown on the page and no model is named so u dont know which model to use"
     ]
@@ -536,6 +536,10 @@
     {
      "date": "2026-12-18",
      "result": "CI failures-only run 50248195763: plain step-by-step answer 'Answer: 391', no reasoning message (only the page's 'Show reasoning' suggestion pill); same versions (CopilotKit 1.93.0), no drift."
+    },
+    {
+     "date": "2026-12-21",
+     "result": "CI full run 50748908490: 'Thought for a few seconds' above '17 × 23 = … = 391.' (keyframe 018-ui-reasoning); the ui:reasoning checkpoint said no because its selector missed CopilotKit's own card (fixed 2026-12-22). CopilotKit 1.93.1."
     }
    ]
   },
