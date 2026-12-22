@@ -39,9 +39,10 @@ Stack: `@copilotkit/react-core`/`runtime` 1.93.1 (npm latest, CI 2026-12-21), `@
 - **Result:** the agent calls `generate_image` instead of `render_ui`, then the run fails: `AntigravityExecutionError ... Error 400, Message: Multimodal function responses are not supported for this model., Status: INVALID_ARGUMENT`. No ProductGrid/ProductCard, empty assistant bubble. Seen in two CI takes of 2026-11-16 (CopilotKit 1.88.0); a third take that day failed with "Model produced invalid output" instead, same empty result; before that (2026-11-12) the run reached `render_ui` with "no renderer is registered".
 
 ### [Standard catalog](https://docs.copilotkit.ai/google-antigravity/generative-ui/components/standard-catalog)
-**#90 No standard component renders; the reply is text only.**
+**#90 No standard component renders: a table request gets a text reply, a bar chart request gets an empty one.**
 - **Doc:** `<CopilotKitProvider runtimeUrl="/api/copilotkit" generativeUI={{ ui: standardUI }}>`. "You want the agent to answer with tables, charts, and forms today".
-- **Result:** "Compare the Starter, Team, and Enterprise plans in a table" gets a text-only reply (a Markdown table, again in CI 51054421613 on 2026-12-22 with the plan prices in the prompt, or in CI 45355942540 a plain-text refusal), no standard Table/Card. CI 2026-12-06: the agent never calls `render_ui` (only `run_command`/`search_web`), reply is a text table. Same on the doc's own runtime shape (re-checked 2026-11-12).
+- **Result (CI 2026-12-22, run 51057738024, CopilotKit 1.93.1):** "Show a bar chart of our plan prices: Starter $19, Team $49, Enterprise $99." The agent calls `run_command`, `generate_image`, then `render_ui`; the run finishes and nothing renders: no chart, empty reply. Why is not known.
+- **Earlier, table prompt:** "Compare the Starter, Team, and Enterprise plans in a table" gets a text-only reply (a Markdown table, again in CI 51054421613 on 2026-12-22 with the plan prices in the prompt, or in CI 45355942540 a plain-text refusal), no standard Table/Card. CI 2026-12-06: the agent never calls `render_ui` (only `run_command`/`search_web`), reply is a text table. Same on the doc's own runtime shape (re-checked 2026-11-12).
 
 ### [State and actions](https://docs.copilotkit.ai/google-antigravity/generative-ui/components/state-and-actions)
 **#91 No product card renders: the page has no Antigravity agent setup (same as Components and surfaces), and the existing agent never renders the card.**
