@@ -10,7 +10,7 @@
   },
   {
    "at": "evidence",
-   "text": "So it says the agent already knows how to use all of these ready-made components."
+   "text": "So it says the agent can answer with tables, charts and forms today, without building your own components."
   },
   {
    "at": "evidence#2",
@@ -30,15 +30,15 @@
   },
   {
    "at": "action",
-   "text": "if I give it three plans with their prices and ask for a table, it should show a table component."
+   "text": "if I give it three plan prices and ask for a bar chart, it should show a chart."
   },
   {
    "at": "result",
-   "text": "Uh, it does reply, but that's just its own text in the chat, it's not the table component from the catalog."
+   "text": "Uh, it finishes, but there's no bar chart here."
   },
   {
    "at": "+",
-   "text": "So please add what the Antigravity agent needs. Thank you."
+   "text": "The page says charts should work, so please take a look. Thank you."
   }
  ]
 }

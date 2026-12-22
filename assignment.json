@@ -1002,8 +1002,8 @@
     "level": 1,
     "evidence": [
      {
-      "text": "standardUI is a catalog of 69 ready-made components that the agent already knows how to use.",
-      "select": "standardUI is a catalog of 69 ready-made components that the agent already knows how to use.",
+      "text": "You want the agent to answer with tables, charts, and forms today, not after you build a component library.",
+      "select": "You want the agent to answer with tables, charts, and forms today, not after you build a component library.",
       "caption": "The promise"
      },
      {
@@ -1013,8 +1013,8 @@
      }
     ],
     "note": [
-     "standard catalog page says standardui gives u ready made components",
-     "gave it the prices for starter team and enterprise and asked for a table, the reply is just text",
+     "standard catalog page says the agent can answer with tables charts and forms today",
+     "gave it the prices for starter team and enterprise and asked for a bar chart, no chart shows",
      "no standard component renders, and the page never names the antigravity agent",
      "i added the agent id myself to get this far"
     ]

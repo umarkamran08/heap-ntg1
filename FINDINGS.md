@@ -40,8 +40,8 @@ Stack: `@copilotkit/react-core`/`runtime` 1.93.1 (npm latest, CI 2026-12-21), `@
 
 ### [Standard catalog](https://docs.copilotkit.ai/google-antigravity/generative-ui/components/standard-catalog)
 **#90 No standard component renders; the reply is text only.**
-- **Doc:** `<CopilotKitProvider runtimeUrl="/api/copilotkit" generativeUI={{ ui: standardUI }}>`.
-- **Result:** "Compare the Starter, Team, and Enterprise plans in a table" gets a text-only reply (a Markdown table, or in CI 45355942540 a plain-text refusal), no standard Table/Card. CI 2026-12-06: the agent never calls `render_ui` (only `run_command`/`search_web`), reply is a text table. Same on the doc's own runtime shape (re-checked 2026-11-12).
+- **Doc:** `<CopilotKitProvider runtimeUrl="/api/copilotkit" generativeUI={{ ui: standardUI }}>`. "You want the agent to answer with tables, charts, and forms today".
+- **Result:** "Compare the Starter, Team, and Enterprise plans in a table" gets a text-only reply (a Markdown table, again in CI 51054421613 on 2026-12-22 with the plan prices in the prompt, or in CI 45355942540 a plain-text refusal), no standard Table/Card. CI 2026-12-06: the agent never calls `render_ui` (only `run_command`/`search_web`), reply is a text table. Same on the doc's own runtime shape (re-checked 2026-11-12).
 
 ### [State and actions](https://docs.copilotkit.ai/google-antigravity/generative-ui/components/state-and-actions)
 **#91 No product card renders: the page has no Antigravity agent setup (same as Components and surfaces), and the existing agent never renders the card.**
