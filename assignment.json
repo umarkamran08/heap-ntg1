@@ -1094,7 +1094,7 @@
     94
    ],
    "notes": [
-    "Issue: nothing renders (render_ui has no renderer), so the theme can't be seen."
+    "Issue: nothing renders, so the theme can't be seen."
    ],
    "block": null,
    "links": [
@@ -1129,7 +1129,7 @@
     "note": [
      "theming page says these a2ui colors style the generated ui",
      "asked for a card with a subscribe button, the reply is empty and nothing renders",
-     "render_ui has no renderer so the theme never shows up on anything",
+     "so theres nothing for the theme to show up on",
      "the page never names the antigravity agent either"
     ]
    }
@@ -1258,7 +1258,7 @@
     100
    ],
    "notes": [
-    "Issue: the run fails, no Airport/Arrow UI; the agent uses built-in file tools instead of render_ui."
+    "Issue: the run finishes but nothing renders, no Airport/Arrow UI; the page has nothing for the Antigravity agent."
    ],
    "block": null,
    "links": [
@@ -1287,13 +1287,13 @@
      {
       "text": "a run that carries a catalog gets the render_ui tool and the guide",
       "select": "a run that carries a catalog gets the render_ui tool and the guide",
-      "caption": "Nothing about the Antigravity agent; it never renders with render_ui"
+      "caption": "Nothing about the Antigravity agent; the run finishes and nothing renders"
      }
     ],
     "note": [
      "adopt from a2ui page says the airport and arrow components render in the chat",
-     "asked for my flight sfo to jfk, the reply is empty or the run fails, no airport or arrow ui shows",
-     "the agent uses its built in file tools instead of render_ui, so nothing renders"
+     "asked for my flight sfo to jfk, the run finishes but nothing renders, no airport or arrow ui",
+     "the page has nothing about setting this up for the antigravity agent"
     ]
    }
   },
@@ -1311,7 +1311,7 @@
     103
    ],
    "notes": [
-    "Issue: no dashboard renders, agent errors out or dumps raw JSON."
+    "Issue: no dashboard renders, just an A2UI render error (reading 'map')."
    ],
    "block": null,
    "links": [
@@ -1346,7 +1346,7 @@
     "note": [
      "a2ui page says the frontend renders the agents schema as cards rows columns badges",
      "asked for a sales kpi dashboard, the a2ui surface never renders",
-     "run hits an a2ui render error, sometimes the agent just answers in text,changes run to run",
+     "chat shows a2ui render error cannot read properties of undefined reading map,plus a text reply",
      "page sends u to dynamic schema for the catalog and agent and that setup doesnt render either"
     ]
    }

@@ -18,11 +18,13 @@ Stack: `@copilotkit/react-core`/`runtime` 1.93.1 (npm latest, CI 2026-12-21), `@
 **#72 No dashboard renders; the chat shows "A2UI render error: Cannot read properties of undefined (reading 'map')"; on 2026-11-25 a Markdown KPI table showed under the red render error.**
 - **Doc:** Code tab `a2ui_dynamic.py`, `catalog.ts`, `definitions.ts`, `page.tsx`, `renderers.tsx`, `route.ts` (harness frontend files identical to the tabs).
 - **Error:** `A2UI render error: Cannot read properties of undefined (reading 'map')` (same as LangGraph React).
+- **Likely cause (tested only against the library offline, not in a run):** `npm install zod` gives Zod 4 today (4.6.7), while `@a2ui/web_core` 0.15.0 is built on Zod 3 (3.25.76). Its `PayloadValidator` reads `error.errors`, which Zod 4 doesn't have (only `error.issues`), so a prop that fails validation (e.g. a `{ path }` binding where the schema says string) throws "Cannot read properties of undefined (reading 'map')". The same input with Zod 3 schemas gives a normal validation message, so the component would still be rejected. The catalog's props are also missing from the component schemas built from a Zod 4 catalog.
 
 ### [Fixed Schema](https://docs.copilotkit.ai/google-antigravity/generative-ui/a2ui/fixed-schema)
 **#73 The flight card renders but stays empty: no airline, airports or price, only "Flight Details" and the Book button.**
 - **Doc:** Code tab `a2ui_fixed.py`, `flight_schema.json`, `catalog.ts`, `definitions.ts`, `renderers.tsx`, `route.ts` (harness frontend files identical to the tabs).
 - **Result:** the agent says "Here is the United flight from SFO to JFK for $289." and the card renders empty. Re-checked 2026-11-12: card shows only "Flight Details", "1-stop · economy", blank TOTAL and "Book flight".
+- **Likely cause (tested only against the library offline, not in a run):** `npm install zod` gives Zod 4 today (4.6.7), while `@a2ui/web_core` 0.15.0 is built on Zod 3 (3.25.76). Its binder can't read a Zod 4 props schema and treats the whole component as static, so the `{ path }` bindings are never resolved; with a Zod 3 schema they are.
 
 ### [Surfaces](https://docs.copilotkit.ai/google-antigravity/generative-ui/components/surfaces)
 **#87 The agent never fills the featured surface: the row keeps its fallback.**
@@ -48,7 +50,7 @@ Stack: `@copilotkit/react-core`/`runtime` 1.93.1 (npm latest, CI 2026-12-21), `@
 ### [Theming](https://docs.copilotkit.ai/google-antigravity/generative-ui/components/theming)
 **#94 Nothing renders, so the theme can't be seen.**
 - **Doc:** `generativeUI={{ ui: standardUI, theme: { "--a2ui-color-accent": "#d97706", ... } }}`.
-- **Result:** empty reply, no component. Same on the doc's own runtime shape (re-checked 2026-11-12).
+- **Result:** empty reply, no component. CI 2026-12-21 (run 50748908490): `render_ui` is called, the run finishes, nothing renders. The browser's "no renderer is registered" warning is not the cause: it also shows for tools that work (`set_notes`, `change_background`, `create_view`). Same on the doc's own runtime shape (re-checked 2026-11-12).
 
 ### [Transports](https://docs.copilotkit.ai/google-antigravity/generative-ui/components/transports)
 **#95 No Antigravity agent setup on the page (only LangChain `CopilotKitMiddleware`); with the Antigravity agent no UI renders.**
@@ -61,24 +63,29 @@ Stack: `@copilotkit/react-core`/`runtime` 1.93.1 (npm latest, CI 2026-12-21), `@
 - **Result:** no a2ui block or surface ever shows up (3/3 probes 2026-11-13): the reply is empty, the run fails ("Agent run failed", CI 2026-11-12), or the agent writes `index.html`/`style.css`/`script.js` instead. CI 2026-12-06: `run_command` ×8, then `Model produced invalid output`. Same on the doc's own runtime shape (re-checked 2026-11-12).
 
 ### [Adopt from A2UI](https://docs.copilotkit.ai/google-antigravity/generative-ui/components/from-a2ui)
-**#99 No Airport/Arrow UI renders: the run fails; the agent uses built-in file tools instead of `render_ui` (#40).**
+**#99 No Airport/Arrow UI renders: the run finishes and nothing shows.**
 - **Doc:** `createGenerativeUI({ id: "acme/flights@1", extends: [standardUI], components: { Airport, Arrow } })` + `generativeUI={{ ui: appUI }}`.
-- **Result:** no Airport/Arrow UI ever shows up; runs end in an empty reply or a failed run (3 probes 2026-11-13). CI 2026-12-06: `render_ui` never called; the agent ran `run_command`/`view_file` and the run died with `AntigravityExecutionError ... /srv/agents/w1/src/App.tsx is not a valid artifact path`. Same on the doc's own runtime shape (re-checked 2026-11-12).
+- **Result (CI 2026-12-21, run 50748908490, CopilotKit 1.93.1):** the agent calls `render_ui`, the run finishes with no error, and nothing renders: no Airport/Arrow UI, empty reply. Why it doesn't render is not known.
+- **Earlier runs differed:** an empty reply or a failed run (3 probes 2026-11-13). CI 2026-12-06: `render_ui` never called; the agent ran `run_command`/`view_file` and the run died with `AntigravityExecutionError ... /srv/agents/w1/src/App.tsx is not a valid artifact path`. Same on the doc's own runtime shape (re-checked 2026-11-12).
 
 ### [A2UI](https://docs.copilotkit.ai/google-antigravity/generative-ui/a2ui)
-**#103 The A2UI surface fails to render: the run hits an A2UI render error (varies by run); the agent may answer in text instead.**
+**#103 No dashboard renders; the chat shows "A2UI render error: Cannot read properties of undefined (reading 'map')" plus a text reply.**
 - **Doc:** "The frontend renders that schema as cards, rows, columns, badges, and price tags from a catalog of components"; catalog and agent come from the linked Dynamic Schema page.
-- **Result:** "Show me a quick sales KPI dashboard with revenue, deals and win rate." never gives a dashboard: runs end in "Couldn't generate the UI" (e.g. "Component type 'VStack' is not in the catalog"), "can't render, multiple render_a2ui calls" plus a JSON dump, or a failed run; in CI 45355942540 (2026-11-24) "A2UI render error: Cannot read properties of undefined (reading 'map')". Failed in CI 45142119181 too. Failed in CI 45067972847 and 45137739455 and in 2 local probes (2026-11-23).
+- **Result (CI 2026-12-21, run 50748908490, CopilotKit 1.93.1):** "Show me a quick sales KPI dashboard with revenue, deals and win rate." calls `render_a2ui`, then the render error shows, and the agent says "Here's a quick sales KPI dashboard…".
+- **Likely cause (tested only against the library offline, not in a run):** `npm install zod` gives Zod 4 today (4.6.7), while `@a2ui/web_core` 0.15.0 is built on Zod 3 (3.25.76). Its `PayloadValidator` reads `error.errors`, which Zod 4 doesn't have (only `error.issues`), so a prop that fails validation (e.g. a `{ path }` binding where the schema says string) throws "Cannot read properties of undefined (reading 'map')". The same input with Zod 3 schemas gives a normal validation message, so the component would still be rejected. The catalog's props are also missing from the component schemas built from a Zod 4 catalog.
+- **Earlier runs (November) also never gave a dashboard:** they ended in "Couldn't generate the UI" (e.g. "Component type 'VStack' is not in the catalog"), "can't render, multiple render_a2ui calls" plus a JSON dump, or a failed run; in CI 45355942540 (2026-11-24) "A2UI render error: Cannot read properties of undefined (reading 'map')". Failed in CI 45142119181 too. Failed in CI 45067972847 and 45137739455 and in 2 local probes (2026-11-23).
 
 ### [Styling](https://docs.copilotkit.ai/google-antigravity/generative-ui/a2ui/styling) (in-content, linked from A2UI)
 **#104 The themed flight card renders empty: no airline, airports or price, so there is nothing styled to see.**
 - **Doc:** `src/a2ui/theme.css` with `.a2ui-surface` custom properties, imported in `layout.tsx`, on the Fixed Schema setup.
 - **Result:** "Show me a United flight from SFO to JFK for $289." gives a "Flight Details" card with blank fields (same cause as #73). CI 45067972847.
+- **Likely cause (tested only against the library offline, not in a run):** the Zod 4 binding problem described in #73.
 
 ### [Advanced](https://docs.copilotkit.ai/google-antigravity/generative-ui/a2ui/advanced) (in-content, linked from Fixed Schema)
 **#105 No dashboard renders; the chat shows "A2UI render error: Cannot read properties of undefined (reading 'map')".**
 - **Doc:** `A2UIProgress` passed as `loadingComponent` in the provider's `a2ui` prop, on the Dynamic Schema setup.
 - **Error:** `A2UI render error: Cannot read properties of undefined (reading 'map')` / "Unable to display this surface" (same as #72). CI 45067972847.
+- **Likely cause (tested only against the library offline, not in a run):** the Zod 4 validation problem described in #72.
 
 ## Minor notes
 - #64 [Reasoning](https://docs.copilotkit.ai/google-antigravity/generative-ui/reasoning): now working (CI 2026-12-14, 2 runs): the reasoning block renders with thinking on. The page names no Gemini model and `reasoning.py` imports `REASONING_MODEL, build` from `agents._common`, which is not shown on the page. Also, `page.tsx` imports `useReasoningCustomSuggestions`, which is only in the linked source.
