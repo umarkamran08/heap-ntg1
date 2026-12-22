@@ -34,7 +34,19 @@
    "Results"
   ],
   "resultColumn": 1,
-  "guidesHeading": "Guides (React)"
+  "guidesHeading": "Guides (React)",
+  "extraRows": [
+   {
+    "after": "gui-standard-catalog",
+    "label": "Standard catalog: component pages (overview video)",
+    "status": "❌",
+    "loom": "https://www.loom.com/share/47f88a32895a41b698f34c005e0fc7a3",
+    "filmed": "2026-12-18",
+    "notes": [
+     "Issue: the component pages are written for the Built-in Agent only; with no Antigravity setup, no component renders."
+    ]
+   }
+  ]
  },
  "sections": [
   {
