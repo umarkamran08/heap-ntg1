@@ -37,7 +37,7 @@
   },
   {
    "at": "+",
-   "text": "The same thing breaks Catalogs, State and actions, and Theming in this section. Could you add the Antigravity agent setup that gives the agent the render UI tool? Thanks."
+   "text": "Catalogs, State and actions, and Theming don't render on Antigravity either. Could you add how to set up an Antigravity agent for these pages? Thanks."
   }
  ],
  "page": "stdcat-overview"

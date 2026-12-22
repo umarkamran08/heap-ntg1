@@ -1,0 +1,48 @@
+{
+ "clip": "ANTIGRAVITY-react-20-RenderingInApp",
+ "page": "rendering-in-app",
+ "mix": "b",
+ "speed": 0.9,
+ "segments": [
+  {
+   "at": "doc",
+   "text": "I'm on the Render Agent State page, Antigravity on React, and I'm reporting an issue."
+  },
+  {
+   "at": "evidence",
+   "text": "So it says that every time the agent changes its state, this list in the app should update too."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And here I ask it for a new task, and it should show up in the list. But, uh, there's no agent code on this page that can add one."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, and this is the list from the page,"
+  },
+  {
+   "at": "added",
+   "text": "and this agent is from the Shared State page, it only has a tool for saving notes, nothing for tasks,"
+  },
+  {
+   "at": "versions",
+   "text": "and these are the CopilotKit versions I'm on."
+  },
+  {
+   "at": "demo",
+   "text": "So moving to the demo,"
+  },
+  {
+   "at": "action",
+   "text": "if I ask it to add a task, it should come up here in the list."
+  },
+  {
+   "at": "result",
+   "text": "But, uh, the list is still the same, the new task isn't there."
+  },
+  {
+   "at": "+",
+   "text": "So please add the agent part for this page. Thank you."
+  }
+ ]
+}

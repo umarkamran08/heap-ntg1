@@ -40,8 +40,8 @@
     "after": "gui-standard-catalog",
     "label": "Standard catalog: component pages (overview video)",
     "status": "❌",
-    "loom": "https://www.loom.com/share/47f88a32895a41b698f34c005e0fc7a3",
-    "filmed": "2026-12-18",
+    "loom": "https://www.loom.com/share/c1dd61e8c49f47db9a6dbf98f935b4d1",
+    "filmed": "2026-12-22",
     "notes": [
      "Issue: the component pages are written for the Built-in Agent only; with no Antigravity setup, no component renders."
     ]
@@ -486,20 +486,19 @@
    "child": true,
    "docPath": "custom-look-and-feel/reasoning-messages",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     61
    ],
    "notes": [
-    "Issue: the page never says which Gemini model or setting gives reasoning."
+    "Note: the page never says which Gemini model or setting gives reasoning."
    ],
    "block": null,
    "links": [
     {
-     "text": "Issue",
+     "text": "Reasoning Messages - JS",
      "clip": "ANTIGRAVITY-react-40-ReasoningMessages",
      "loom": "https://www.loom.com/share/40e793b3eb2f4ff2aa2a162031ce30dc",
-     "narration": "narration/scripts/ANTIGRAVITY-react-40-ReasoningMessages.json",
      "filmed": "2026-12-18"
     }
    ],
@@ -509,21 +508,6 @@
     "by": null
    },
    "added": "2026-11-10",
-   "finding": {
-    "level": 1,
-    "evidence": [
-     {
-      "text": "const AGENT_ID = \"reasoning-default\";",
-      "caption": "Reasoning demo agent; the page names no Gemini model or setting that gives reasoning (FINDINGS.md #61)"
-     }
-    ],
-    "note": [
-     "page says reasoning models emit reasoning tokens and copilotkit shows them in the chat",
-     "ran it a few times, some runs show a thought for a few seconds line above the answer, some just the answer",
-     "backend reasoning.py takes reasoning_model and builds from agents._common",
-     "that module isnt shown on the page and no model is named so u dont know which model to use"
-    ]
-   },
    "unpredictable": [
     {
      "date": "2026-12-16",
@@ -540,6 +524,10 @@
     {
      "date": "2026-12-21",
      "result": "CI full run 50748908490: 'Thought for a few seconds' above '17 × 23 = … = 391.' (keyframe 018-ui-reasoning); the ui:reasoning checkpoint said no because its selector missed CopilotKit's own card (fixed 2026-12-22). CopilotKit 1.93.1."
+    },
+    {
+     "date": "2026-12-22",
+     "result": "CI failures run 51010956871: the thinking card shows above the answer; second agreeing run, page now working. CopilotKit 1.93.1."
     }
    ]
   },
@@ -1315,7 +1303,7 @@
     103
    ],
    "notes": [
-    "Issue: no dashboard renders, just an A2UI render error (reading 'map')."
+    "Issue: no dashboard renders; the run ends in an error."
    ],
    "block": null,
    "links": [
@@ -1344,13 +1332,13 @@
      {
       "text": "a2ui={{ catalog: myCatalog }}",
       "select": "a2ui={{ catalog: myCatalog }}",
-      "caption": "Used as is; the surface never renders and the page gives no warning"
+      "caption": "Used as is; no dashboard renders and the page gives no warning"
      }
     ],
     "note": [
      "a2ui page says the frontend renders the agents schema as cards rows columns badges",
-     "asked for a sales kpi dashboard, the a2ui surface never renders",
-     "chat shows a2ui render error cannot read properties of undefined reading map,plus a text reply",
+     "asked for a sales kpi dashboard,no dashboard ever renders",
+     "it ends in an error,either a2ui render error in the chat or the run dies on an invalid tool call",
      "page sends u to dynamic schema for the catalog and agent and that setup doesnt render either"
     ]
    }
@@ -1730,19 +1718,23 @@
    "child": true,
    "docPath": "shared-state/rendering-in-app",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     79,
-    80
+    80,
+    107
    ],
-   "notes": [],
+   "notes": [
+    "Issue: agent can't add the task, page gives no backend tool that writes items."
+   ],
    "block": null,
    "links": [
     {
-     "text": "Render agent state in your app - JS",
+     "text": "Issue",
      "clip": "ANTIGRAVITY-react-20-RenderingInApp",
      "loom": "https://www.loom.com/share/2faaba98b7954288a5969cbd9c6798cb",
-     "filmed": "2026-12-21"
+     "filmed": "2026-12-21",
+     "narration": "narration/scripts/ANTIGRAVITY-react-20-RenderingInApp.json"
     }
    ],
    "review": {
@@ -1750,7 +1742,29 @@
     "approvedAt": null,
     "by": null
    },
-   "added": "2026-11-10"
+   "added": "2026-11-10",
+   "finding": {
+    "level": 1,
+    "evidence": [
+     {
+      "text": "Every time the agent mutates its state, whether from a tool call",
+      "select": "Every time the agent mutates its state, whether from a tool call",
+      "caption": "The promise: agent state changes show in the canvas"
+     },
+     {
+      "text": "A new item appears in the canvas list",
+      "select": "A new item appears in the canvas list",
+      "caption": "No agent tool that writes items is given on this page"
+     }
+    ],
+    "note": [
+     "page says ask the agent to add a task and a new item appears in the canvas list",
+     "asked it that,the list stays the same",
+     "page has no backend code at all",
+     "the shared state agent it points to only has set_notes,nothing writes items",
+     "so u have to guess the tool urself"
+    ]
+   }
   },
   {
    "id": "shared-state-streaming",

@@ -1,0 +1,11 @@
+{
+ "text": "And here I ask it for a new task, and it should show up in the list. But, uh, there's no agent code on this page that can add one.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 10.948,
+ "file": "e689992b34b310359157bde7637c652c.mp3",
+ "clip": "ANTIGRAVITY-react-20-RenderingInApp",
+ "at": "evidence#2",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

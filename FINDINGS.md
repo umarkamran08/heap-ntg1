@@ -9,11 +9,10 @@ Stack: `@copilotkit/react-core`/`runtime` 1.93.1 (npm latest, CI 2026-12-21), `@
 - **Doc:** "Already have CopilotKit running? Do step 3 only … when the provider sends a catalog, the runtime gives that run a `render_ui` tool." The page's actual walkthrough is an OpenAI/TanStack `BuiltInAgent`, not Antigravity.
 - **Result:** the Antigravity quickstart agent with the doc's `<CopilotKitProvider … generativeUI={{ ui: standardUI }}>` gets the doc's own prompt "Compare the Starter, Team, and Enterprise plans in a table". No `standardUI` component renders; the latest probe ended with an empty assistant reply after 105 s (earlier runs: a plain Markdown table). Re-checked 2026-11-12 (CI 43178874580) on the doc's own step-2 runtime shape (`[[...slug]]`, GET + POST, harness path `/api/copilotkit-gui`): reply "I don't have plan details…" as plain text, no component.
 
-### [Reasoning Messages](https://docs.copilotkit.ai/google-antigravity/custom-look-and-feel/reasoning-messages)
-**#61 The page names only `gpt-6-luna`, which an Antigravity agent can't run, and never says which Gemini model or thinking setting emits reasoning.**
-- **Doc:** "Some models (like gpt-6-luna) emit reasoning tokens". Code tab `src/agents/reasoning.py`: `from agents._common import REASONING_MODEL, build` … `build(system_instructions=SYSTEM_PROMPT, model=REASONING_MODEL)`. `agents._common` is not shown on the page (it is in the linked showcase source, which names no model either), so `REASONING_MODEL` (env `ANTIGRAVITY_REASONING_MODEL`, default the showcase's default model) is never named on the page.
-- **Result (CI 2026-11-16, CopilotKit 1.88.0, on the doc's own `reasoning.py` with the showcase `_common` defaults):** "Think step by step: what is 17 times 23?" does not give the reasoning message the page describes; what shows varies by run (a plain step-by-step answer, sometimes a "Show reasoning" toggle under it).
-- **Since then it varies by run:** CI 2026-12-16 and 2026-12-21 (run 50748908490) show "Thought for a few seconds" above the answer; 2026-12-17 and 2026-12-18 were logged as answer only.
+### [Render agent state in your app](https://docs.copilotkit.ai/google-antigravity/shared-state/rendering-in-app)
+**#107 The agent can't add a task to the canvas: the page gives no backend tool that writes `items`.**
+- **Doc:** "Ask the agent to add a task called "Write the launch post". A new item appears in the canvas list." The page has frontend code only; the linked Shared State page's agent has one tool of its own, `set_notes`.
+- **Result (CI 2026-12-22, run 51010956871, CopilotKit 1.93.1, on the Shared State page's agent):** the agent only calls its built-in `run_command`, says it added the task, and the canvas list doesn't change.
 
 ### [Dynamic Schema](https://docs.copilotkit.ai/google-antigravity/generative-ui/a2ui/dynamic-schema)
 **#72 No dashboard renders; the chat shows "A2UI render error: Cannot read properties of undefined (reading 'map')"; on 2026-11-25 a Markdown KPI table showed under the red render error.**
@@ -71,9 +70,10 @@ Stack: `@copilotkit/react-core`/`runtime` 1.93.1 (npm latest, CI 2026-12-21), `@
 - **Earlier runs differed:** an empty reply or a failed run (3 probes 2026-11-13). CI 2026-12-06: `render_ui` never called; the agent ran `run_command`/`view_file` and the run died with `AntigravityExecutionError ... /srv/agents/w1/src/App.tsx is not a valid artifact path`. Same on the doc's own runtime shape (re-checked 2026-11-12).
 
 ### [A2UI](https://docs.copilotkit.ai/google-antigravity/generative-ui/a2ui)
-**#103 No dashboard renders; the chat shows "A2UI render error: Cannot read properties of undefined (reading 'map')" plus a text reply.**
+**#103 No dashboard renders; the run ends in an error (the error differs by run).**
 - **Doc:** "The frontend renders that schema as cards, rows, columns, badges, and price tags from a catalog of components"; catalog and agent come from the linked Dynamic Schema page.
 - **Result (CI 2026-12-21, run 50748908490, CopilotKit 1.93.1):** "Show me a quick sales KPI dashboard with revenue, deals and win rate." calls `render_a2ui`, then the render error shows, and the agent says "Here's a quick sales KPI dashboard…".
+- **Result (CI 2026-12-22, run 51010956871, CopilotKit 1.93.1):** same prompt, no dashboard; the run fails with `AntigravityExecutionError: The model produced an invalid tool call` (`invalid_args`, `/srv/agents/w1/vite.config.ts is not a valid artifact path`).
 - **Likely cause (tested only against the library offline, not in a run):** `npm install zod` gives Zod 4 today (4.6.7), while `@a2ui/web_core` 0.15.0 is built on Zod 3 (3.25.76). Its `PayloadValidator` reads `error.errors`, which Zod 4 doesn't have (only `error.issues`), so a prop that fails validation (e.g. a `{ path }` binding where the schema says string) throws "Cannot read properties of undefined (reading 'map')". The same input with Zod 3 schemas gives a normal validation message, so the component would still be rejected. The catalog's props are also missing from the component schemas built from a Zod 4 catalog.
 - **Earlier runs (November) also never gave a dashboard:** they ended in "Couldn't generate the UI" (e.g. "Component type 'VStack' is not in the catalog"), "can't render, multiple render_a2ui calls" plus a JSON dump, or a failed run; in CI 45355942540 (2026-11-24) "A2UI render error: Cannot read properties of undefined (reading 'map')". Failed in CI 45142119181 too. Failed in CI 45067972847 and 45137739455 and in 2 local probes (2026-11-23).
 
@@ -90,6 +90,7 @@ Stack: `@copilotkit/react-core`/`runtime` 1.93.1 (npm latest, CI 2026-12-21), `@
 - **Likely cause (tested only against the library offline, not in a run):** the Zod 4 validation problem described in #72.
 
 ## Minor notes
+- #61 [Reasoning Messages](https://docs.copilotkit.ai/google-antigravity/custom-look-and-feel/reasoning-messages): now working (CI 2026-12-21 run 50748908490 and 2026-12-22 run 51010956871): the thinking card shows above the answer. The page names only `gpt-6-luna`, never a Gemini model or setting that gives reasoning, and `reasoning.py` imports `REASONING_MODEL, build` from `agents._common`, which is not shown. It varied by run before (answer only on 2026-12-17 and 2026-12-18).
 - #64 [Reasoning](https://docs.copilotkit.ai/google-antigravity/generative-ui/reasoning): now working (CI 2026-12-14, 2 runs): the reasoning block renders with thinking on. The page names no Gemini model and `reasoning.py` imports `REASONING_MODEL, build` from `agents._common`, which is not shown on the page. Also, `page.tsx` imports `useReasoningCustomSuggestions`, which is only in the linked source.
 - #80 [Render agent state in your app](https://docs.copilotkit.ai/google-antigravity/shared-state/rendering-in-app): the backend comes from the linked Shared State page (`experimental_app_state`); this page shows only the frontend.
 - #49 [Sub-Agents](https://docs.copilotkit.ai/google-antigravity/multi-agent/subagents): the install step leaves out `httpx`, which `subagents.py` imports (`ModuleNotFoundError: No module named 'httpx'` since google-genai 3); `pip install httpx` fixes it.

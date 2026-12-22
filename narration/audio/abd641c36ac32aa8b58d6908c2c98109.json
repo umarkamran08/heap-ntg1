@@ -1,0 +1,11 @@
+{
+ "text": "if I ask it to add a task, it should come up here in the list.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 4.394,
+ "file": "abd641c36ac32aa8b58d6908c2c98109.mp3",
+ "clip": "ANTIGRAVITY-react-20-RenderingInApp",
+ "at": "action",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

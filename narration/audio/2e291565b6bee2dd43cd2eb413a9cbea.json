@@ -1,9 +1,0 @@
-{
- "text": "So the page says the reasoning should show in the chat, it doesn't, and the model setup it relies on is never published.",
- "model": "s2.1-pro-free",
- "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
- "duration": 7.755,
- "file": "2e291565b6bee2dd43cd2eb413a9cbea.mp3",
- "clip": "ANTIGRAVITY-react-40-ReasoningMessages",
- "at": "notepad"
-}

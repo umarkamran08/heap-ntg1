@@ -1,9 +1,0 @@
-{
- "text": "And, uh, no reasoning block shows up, it's just the normal answer.",
- "model": "s2.1-pro-free",
- "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
- "duration": 4.551,
- "file": "0f4655da5a4f2c24ea9aaf1b6c808c78.mp3",
- "clip": "ANTIGRAVITY-react-40-ReasoningMessages",
- "at": "result"
-}
