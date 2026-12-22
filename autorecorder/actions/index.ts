@@ -24,6 +24,7 @@ import {
   runMcpAppsAction,
   runVoiceAction,
   runStdcatOverviewAction,
+  runAttachmentsAction,
 } from './antigravity.actions';
 
 /** Keys are page ids from `config/pages.config.ts`. Doctor flags any orphans. */
@@ -56,6 +57,7 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'gui-transports': runStandardWithFinding,
   'gui-markdown-mode': runStandardWithFinding,
   'gui-from-a2ui': runStandardWithFinding,
+  'multimodal-attachments': runAttachmentsAction,
   // Threads pages with the Intelligence key (2026-11-10).
   'threads-drawer': runThreadsDrawerAction,
   'headless-threads': runHeadlessThreadsAction,

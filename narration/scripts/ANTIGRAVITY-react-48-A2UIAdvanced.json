@@ -18,11 +18,7 @@
   },
   {
    "at": "ide",
-   "text": "This is my project, so this file has the code from the page,"
-  },
-  {
-   "at": "added",
-   "text": "I took this import from the Dynamic Schema page, it's not on this one,"
+   "text": "This is my project, so this file has the code from the page, and the catalog is the one from the Dynamic Schema page,"
   },
   {
    "at": "versions",
@@ -38,7 +34,7 @@
   },
   {
    "at": "result",
-   "text": "But, uh, there's no dashboard after the loader, it's just a render error."
+   "text": "But, uh, there's no dashboard, it's just a render error."
   },
   {
    "at": "+",

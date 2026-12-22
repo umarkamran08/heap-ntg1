@@ -30,11 +30,11 @@
   },
   {
    "at": "action",
-   "text": "if I ask it to compare three plans in a table, it should show a table component."
+   "text": "if I give it three plans with their prices and ask for a table, it should show a table component."
   },
   {
    "at": "result",
-   "text": "Uh, it replies, but it's only text, so it's not using any of those components."
+   "text": "Uh, it does reply, but that's just its own text in the chat, it's not the table component from the catalog."
   },
   {
    "at": "+",

@@ -2,6 +2,7 @@ import { type Page } from 'playwright';
 import { type PageActionHandler, type PageRecordConfig, type ActionContext } from '../core/types';
 import { sendPrompt, waitForAgentResponseCompletion, AgentSilentError } from '../core/actions';
 import { humanClick, humanGlide, sleep, smoothWheelBurst } from '../core/overlays/cursor';
+import { attachFile, renderFixture } from '../core/attach-file';
 import { carryCursorToNextPage, ensureOverlays } from '../core/overlays/taskbar';
 import { glideClick, glideTo } from '../core/glide-click';
 import { runStandardAction } from '../core/actions';
@@ -84,6 +85,26 @@ export const runFrontendToolsAction: PageActionHandler = async (page, config, _r
   if (!changed) ctx.fail('change_background never ran: the background did not change.');
   await settle(page, msgCount, ctx);
   await sleep(2500);
+};
+
+/** Multimodal attachments: attach a chart with the chat's own + button, ask about it; the reply has to read it. */
+export const runAttachmentsAction: PageActionHandler = async (page, config, root, ctx) => {
+  const shown = await attachFile(page, {
+    file: await renderFixture(page, root),
+    rootPath: root,
+    folder: ['Pictures'],
+    addButton: page.locator('[data-testid="copilot-add-menu-button"]').first(),
+    menuItem: page.getByRole('menuitem', { name: /add attachments/i }).first(),
+    preview: page.locator('[data-testid="copilot-attachment-queue"] img').first(),
+  });
+  void checkpoint('attach', 'attachment preview above the input', async () => (shown ? 'preview shown' : null));
+  if (!shown) ctx.fail('The attached chart never showed above the input.');
+  await sleep(2500);
+  const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
+  await settle(page, msgCount, ctx);
+  const reply = (await page.locator('[data-testid="copilot-assistant-message"]').last().textContent().catch(() => null)) ?? '';
+  if (!/q4|fourth/i.test(reply) || !/300/.test(reply)) ctx.fail(`The agent did not read the attached chart: "${reply.slice(0, 160)}"`);
+  await sleep(3000);
 };
 
 /** Topic the last picker card showed (read before the slot is clicked; the card then collapses). */

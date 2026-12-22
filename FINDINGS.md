@@ -85,7 +85,7 @@ Stack: `@copilotkit/react-core`/`runtime` 1.93.1 (npm latest, CI 2026-12-21), `@
 
 ### [Advanced](https://docs.copilotkit.ai/google-antigravity/generative-ui/a2ui/advanced) (in-content, linked from Fixed Schema)
 **#105 No dashboard renders; the chat shows "A2UI render error: Cannot read properties of undefined (reading 'map')".**
-- **Doc:** `A2UIProgress` passed as `loadingComponent` in the provider's `a2ui` prop, on the Dynamic Schema setup.
+- **Doc:** `A2UIProgress` passed as `loadingComponent` in the provider's `a2ui` prop, on the Dynamic Schema setup. "Ask the agent for a sales dashboard. Your loader shows while the surface builds, then the dashboard replaces it." With a catalog: `a2ui={{ catalog: myCatalog, loadingComponent: A2UIProgress }}`; the `myCatalog` import is on the page (`onAction` snippet, `./a2ui/catalog`), the catalog files are on the Dynamic Schema page.
 - **Error:** `A2UI render error: Cannot read properties of undefined (reading 'map')` / "Unable to display this surface" (same as #72). CI 45067972847.
 - **Likely cause (tested only against the library offline, not in a run):** the Zod 4 validation problem described in #72.
 
