@@ -12,7 +12,7 @@ Stack: `@copilotkit/react-core`/`runtime` 1.93.1 (npm latest, CI 2026-12-21), `@
 ### [Render agent state in your app](https://docs.copilotkit.ai/google-antigravity/shared-state/rendering-in-app)
 **#107 The agent can't add a task to the canvas: the page gives no backend tool that writes `items`.**
 - **Doc:** "Ask the agent to add a task called "Write the launch post". A new item appears in the canvas list." The page has frontend code only; the linked Shared State page's agent has one tool of its own, `set_notes`.
-- **Result (CI 2026-12-22, run 51010956871, CopilotKit 1.93.1, on the Shared State page's agent):** the agent only calls its built-in `run_command`, says it added the task, and the canvas list doesn't change.
+- **Result (CI 2026-12-22, runs 51010956871 and 51023008088, CopilotKit 1.93.1, on the Shared State page's agent):** both runs the same: the agent says it added the task and the canvas list doesn't change. It calls its built-in `run_command` (and `set_notes` in the second run), never anything that writes `items`.
 
 ### [Dynamic Schema](https://docs.copilotkit.ai/google-antigravity/generative-ui/a2ui/dynamic-schema)
 **#72 No dashboard renders; the chat shows "A2UI render error: Cannot read properties of undefined (reading 'map')"; on 2026-11-25 a Markdown KPI table showed under the red render error.**
