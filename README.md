@@ -67,8 +67,8 @@ logs/<shard>/              server + recorder logs
 **Download locally** (into the workspace `runs/`, gitignored):
 
 ```sh
-gh run list -R MMMustafakamran/Antigravity-React -w daily.yml
-gh run download <id> -R MMMustafakamran/Antigravity-React -D runs/<date>/Antigravity-react
+gh run list -R umarkamran08/heap-ntg1 -w daily.yml
+gh run download <id> -R umarkamran08/heap-ntg1 -D runs/<date>/Antigravity-react
 ```
 
 Then the local review flow in `qa-kit/README.md` ("Downloading a run").
