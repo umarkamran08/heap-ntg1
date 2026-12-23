@@ -288,17 +288,157 @@ const runSubagentsTake: PageActionHandler = async (page, config, _root, ctx) => 
   await sleep(1500);
 };
 
-/** Open, close, and feedback: the sidebar starts closed, so open it with the page's own button first. */
+const SIDEBAR = '[data-testid="copilot-sidebar"]';
+
+/** The sidebar stays mounted; `aria-hidden` says whether it is open. */
+function sidebarBecomes(page: Page, open: boolean): Promise<boolean> {
+  return page
+    .waitForFunction(
+      ([sel, hidden]) => document.querySelector(sel)?.getAttribute('aria-hidden') === hidden,
+      [SIDEBAR, open ? 'false' : 'true'] as const,
+      { timeout: 10000 },
+    )
+    .then(() => true)
+    .catch(() => false);
+}
+
+/** Click the round chat launcher near its top edge: the recorder's taskbar covers its lower half. */
+async function clickLauncher(page: Page, label: string): Promise<void> {
+  mark('click', label);
+  const box = await page.locator('[data-testid="copilot-chat-toggle"]').first().boundingBox();
+  if (!box) throw new Error('No chat launcher button on the page.');
+  await humanGlide(page, box.x + box.width / 2, box.y + 16, 20);
+  await humanClick(page);
+}
+
+/**
+ * Close the sidebar with its own x. The dev Inspector button sits on top of the x: drag it away first, as a
+ * user would. A page with its own <CopilotKit> under the root layout's has two Inspector buttons stacked there.
+ */
+async function closeSidebar(page: Page, ctx: ActionContext): Promise<boolean> {
+  const close = page.locator(`${SIDEBAR} [data-testid="copilot-close-button"]`).first();
+  const kites = page.locator('cpk-web-inspector button.console-button');
+  const covering = async () => {
+    const x = await close.boundingBox({ timeout: 5000 }).catch(() => null);
+    for (const kite of x ? await kites.all() : []) {
+      const k = await kite.boundingBox({ timeout: 2000 }).catch(() => null);
+      if (k && x && k.x < x.x + x.width && k.x + k.width > x.x && k.y < x.y + x.height && k.y + k.height > x.y) return k;
+    }
+    return null;
+  };
+  let k = await covering();
+  if (k) ctx.warn('The dev Inspector button covers the sidebar close button; dragged away.');
+  for (let i = 0; k && i < 3; i++) {
+    await humanGlide(page, k.x + k.width / 2, k.y + k.height / 2, 20);
+    await page.mouse.down();
+    await humanGlide(page, 260, (page.viewportSize()?.height ?? 1080) - 160, 30);
+    await page.mouse.up();
+    await sleep(1200);
+    k = await covering();
+  }
+  mark('click', 'close the sidebar');
+  await glideClick(page, close);
+  const closed = await sidebarBecomes(page, false);
+  void checkpoint('close', 'the x closes the sidebar', async () => closed);
+  if (!closed) ctx.fail('The close button did not close the sidebar.');
+  await sleep(2000);
+  return closed;
+}
+
+/** CopilotSidebar: one chat turn, then close it and reopen it with its launcher (collapsible, "a launcher the user can toggle"). */
+export const runSidebarAction: PageActionHandler = async (page, config, root, ctx) => {
+  await runStandardAction(page, config, root, ctx);
+  if (!(await closeSidebar(page, ctx))) return;
+  await clickLauncher(page, 'reopen the sidebar');
+  const reopened = await sidebarBecomes(page, true);
+  void checkpoint('reopen', 'the launcher reopens the sidebar', async () => reopened);
+  if (!reopened) ctx.fail('The launcher did not reopen the sidebar.');
+  await sleep(3000);
+};
+
+/** CopilotPopup: one chat turn, then close it and reopen it with its floating launcher. */
+export const runPopupAction: PageActionHandler = async (page, config, root, ctx) => {
+  await runStandardAction(page, config, root, ctx);
+  const popup = page.locator('[data-testid="copilot-popup"]').first();
+  await clickLauncher(page, 'close the popup');
+  const closed = await popup.waitFor({ state: 'hidden', timeout: 10000 }).then(() => true).catch(() => false);
+  void checkpoint('close', 'the launcher closes the popup', async () => closed);
+  if (!closed) {
+    ctx.fail('The launcher did not close the popup.');
+    return;
+  }
+  await sleep(2000);
+  await clickLauncher(page, 'reopen the popup');
+  const reopened = await popup.waitFor({ state: 'visible', timeout: 10000 }).then(() => true).catch(() => false);
+  void checkpoint('reopen', 'the launcher reopens the popup', async () => reopened);
+  if (!reopened) ctx.fail('The launcher did not reopen the popup.');
+  await sleep(3000);
+};
+
+/**
+ * Open, close, and feedback: open the sidebar with the page's own button, one chat turn, thumbs up
+ * (the handler logs `analytics.track` to the console), close it, open it again with the button.
+ */
 export const runChatControlsAction: PageActionHandler = async (page, config, root, ctx) => {
   const open = page.getByRole('button', { name: 'Ask the assistant' }).first();
-  if (await open.isVisible({ timeout: 10000 }).catch(() => false)) {
-    mark('click', 'Ask the assistant');
-    await glideClick(page, open);
+  await open.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+  mark('click', 'Ask the assistant');
+  await glideClick(page, open);
+  const opened = await sidebarBecomes(page, true);
+  void checkpoint('open', '"Ask the assistant" opens the sidebar', async () => opened);
+  if (!opened) {
+    ctx.fail('"Ask the assistant" did not open the sidebar.');
+    return;
+  }
+  await sleep(1500);
+  await runStandardAction(page, config, root, ctx);
+
+  const up = page.locator('[data-testid="copilot-thumbs-up-button"]').last();
+  if (await up.waitFor({ state: 'visible', timeout: 10000 }).then(() => true).catch(() => false)) {
+    const tracked = page
+      .waitForEvent('console', { predicate: (m) => m.text().includes('analytics.track'), timeout: 10000 })
+      .then((m) => m.text())
+      .catch(() => null);
+    mark('click', 'thumbs up');
+    await glideClick(page, up);
+    const logged = await tracked;
+    void checkpoint('feedback', 'onThumbsUp ran (analytics.track in the console)', async () => logged);
+    if (!logged) ctx.fail('Clicking thumbs up did not call onThumbsUp.');
     await sleep(1500);
   } else {
-    ctx.warn('No "Ask the assistant" button on the page.');
+    ctx.fail('No thumbs-up button under the reply.');
   }
+
+  if (!(await closeSidebar(page, ctx))) return;
+  mark('click', 'Ask the assistant again');
+  await glideClick(page, open);
+  const reopened = await sidebarBecomes(page, true);
+  void checkpoint('reopen', '"Ask the assistant" reopens the sidebar', async () => reopened);
+  if (!reopened) ctx.fail('"Ask the assistant" did not reopen the sidebar.');
+  await sleep(3000);
+};
+
+/** Governed actions: the config clicks Reject; the page's check is that the agent then says it did not send the email. */
+export const runGovernedActionsAction: PageActionHandler = async (page, config, root, ctx) => {
   await runStandardAction(page, config, root, ctx);
+  const reply = ((await page.locator('[data-testid="copilot-assistant-message"]').last().textContent().catch(() => '')) ?? '').trim();
+  const refused = /\bnot\b|n[\u2019']t\b|reject|declin|cancel|denied/i.test(reply);
+  void checkpoint('rejected', 'after Reject the agent says the email was not sent', async () => reply.slice(0, 200) || null, { ok: () => refused });
+  if (!refused) ctx.warn(`After Reject the agent did not say the email was not sent: "${reply.slice(0, 160)}"`);
+  await sleep(2000);
+};
+
+/** Reasoning: the page's ReasoningBlock has to show above the answer. */
+export const runReasoningAction: PageActionHandler = async (page, config, root, ctx) => {
+  await runStandardWithFinding(page, config, root, ctx);
+  const block = page.locator('[data-testid="reasoning-block"]').first();
+  const shown = await block.isVisible().catch(() => false);
+  void checkpoint('reasoning-block', 'the reasoning block shows in the chat', async () => (shown ? probeText(block) : null));
+  if (!shown) {
+    ctx.warn('No reasoning block in the chat: the model sent no reasoning for this question (see gemini-pool-8049.log, thoughts=).');
+    return;
+  }
+  await glideTo(page, block, 3000);
 };
 
 // ---------------------------------------------------------------------------------------------
