@@ -460,7 +460,9 @@
    "findings": [
     60
    ],
-   "notes": [],
+   "notes": [
+    "Note: The Complete example shows only the message list and bubbles; add your own chat box, agent and weather tool."
+   ],
    "block": null,
    "links": [
     {
@@ -1801,7 +1803,9 @@
     82,
     83
    ],
-   "notes": [],
+   "notes": [
+    "Note: The page never shows the demo layout, so add your own field to change the name."
+   ],
    "block": null,
    "links": [
     {
