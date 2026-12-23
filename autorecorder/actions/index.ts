@@ -30,6 +30,7 @@ import {
   runStdcatOverviewAction,
   runAttachmentsAction,
 } from './antigravity.actions';
+import { runWebmcpDevtoolsAction } from './webmcp-devtools';
 
 /** Keys are page ids from `config/pages.config.ts`. Doctor flags any orphans. */
 export const ACTION_MAP: Record<string, PageActionHandler> = {
@@ -68,6 +69,7 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   // Threads pages with the Intelligence key (2026-11-10).
   'threads-drawer': runThreadsDrawerAction,
   'headless-threads': runHeadlessThreadsAction,
+  webmcp: runWebmcpDevtoolsAction, // Chrome DevTools' WebMCP pane lists and runs searchOrders; no chat message
   // HARNESS: MCP Apps counts the rendered iframe as the result when the agent adds no text.
   'mcp-apps': runMcpAppsAction,
   // Doc-only overview clip across several doc URLs (owner 2026-12-17), not a report row.

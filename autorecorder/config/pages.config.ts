@@ -209,8 +209,8 @@ export const PAGES = definePages([
     ideFile: 'frontend/app/webmcp/OrderSearch.tsx',
     startLine: 1,
     endLine: 31,
-    // The recorder's browser has no WebMCP flag, so the clip shows the same handler serving the
-    // CopilotKit agent. The document.modelContext path was tested separately (FINDINGS.md #33).
+    // The clip calls the tool from Chrome DevTools' WebMCP pane (actions/webmcp-devtools.ts).
+    // This prompt is never sent; the recorder doctor requires one.
     prompt: 'Search my shipped orders.',
   },
   {
