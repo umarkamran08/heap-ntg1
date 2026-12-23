@@ -428,6 +428,51 @@ export const runGovernedActionsAction: PageActionHandler = async (page, config, 
   await sleep(2000);
 };
 
+/** Agent Read-Only Context: ask, change the name in the app, ask again: the answer has to change (the page's own check). */
+export const runAgentReadonlyAction: PageActionHandler = async (page, config, _root, ctx) => {
+  const chat = { inputSelector: '[data-testid="copilot-chat-textarea"]', timeoutMs: 15000 }; // the app has a name input too
+  const lastReply = async () => ((await page.locator('[data-testid="copilot-assistant-message"]').last().textContent().catch(() => '')) ?? '').trim();
+  const name = page.locator('[data-testid="user-name"]');
+  const first = await sendPrompt(page, config.prompt, chat);
+  await waitForAgentResponseCompletion(page, 2500, first);
+  const before = await lastReply();
+  void checkpoint('reply', 'the agent answers with the name in the app (Atai)', async () => before || null, { ok: () => /atai/i.test(before) });
+  if (!/atai/i.test(before)) ctx.fail(`The agent did not answer with the name in the app: "${before.slice(0, 160)}"`);
+
+  mark('click', 'change the name');
+  await glideClick(page, name);
+  await page.keyboard.press('End');
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Backspace', { delay: 90 });
+  await page.keyboard.type('Zara', { delay: 120 });
+  if ((await name.inputValue()) !== 'Zara') {
+    ctx.fail('The name in the app did not change, so the second question was not sent.');
+    return;
+  }
+  await sleep(1200);
+  const second = await sendPrompt(page, 'What is my name now?', chat);
+  await waitForAgentResponseCompletion(page, 3000, second);
+  const after = await lastReply();
+  void checkpoint('changed', 'after the change the agent answers with the new name (Zara)', async () => after || null, { ok: () => /zara/i.test(after) });
+  if (!/zara/i.test(after)) ctx.fail(`After the name changed the agent did not answer with it: "${after.slice(0, 160)}"`);
+  await sleep(2000);
+};
+
+/** Headless UI, the page's Complete example: the weather tool's card has to render inside our own assistant bubble. */
+export const runHeadlessUiAction: PageActionHandler = async (page, config, root, ctx) => {
+  await runStandardAction(page, config, root, ctx);
+  const bubbles = page.locator('[data-testid="headless-message-assistant"]');
+  const card = bubbles.locator('article').filter({ hasText: 'Temperature' }).first();
+  const shown = await card.waitFor({ state: 'visible', timeout: 5000 }).then(() => true).catch(() => false);
+  void checkpoint('tool-card', 'the weather card renders inside the assistant bubble', async () => (shown ? probeText(card) : null));
+  if (!shown) {
+    ctx.fail('No finished weather card inside the assistant bubble.');
+    return;
+  }
+  const text = ((await bubbles.last().textContent().catch(() => '')) ?? '').trim();
+  if (!text || (await bubbles.last().locator('article').count()) > 0) ctx.warn('The weather card shows, but no text reply came after it.');
+  await glideTo(page, card, 3500);
+};
+
 /** Reasoning: the page's ReasoningBlock has to show above the answer. */
 export const runReasoningAction: PageActionHandler = async (page, config, root, ctx) => {
   await runStandardWithFinding(page, config, root, ctx);

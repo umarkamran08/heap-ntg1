@@ -22,6 +22,8 @@ import {
   runPopupAction,
   runGovernedActionsAction,
   runReasoningAction,
+  runAgentReadonlyAction,
+  runHeadlessUiAction,
   runUseInterruptAction,
   runThreadsDrawerAction,
   runHeadlessThreadsAction,
@@ -47,6 +49,8 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'prebuilt-sidebar': runSidebarAction,
   'prebuilt-popup': runPopupAction,
   'governed-actions': runGovernedActionsAction,
+  'agent-readonly': runAgentReadonlyAction,
+  'clf-headless-ui': runHeadlessUiAction,
   // 2026-11-10 pages (level 1): standard take, then doc evidence + Notepad.
   'clf-reasoning-messages': runStandardWithFinding,
   voice: runVoiceMicAction, // spoken through the fake mic (fakeMicWav); runVoiceAction = the old typed take

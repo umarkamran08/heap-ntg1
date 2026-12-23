@@ -24,6 +24,8 @@ const runtime = new CopilotRuntime({
     subagents: new HttpAgent({ url: "http://localhost:8043" }),
     // HARNESS (R2): "headless-simple" (Headless UI) is in no route on its page. "reasoning-default" (Reasoning Messages): the page's Code tab route.ts registers it as HttpAgent(`${AGENT_URL}/<name>`) on the showcase agent_server (built on the unpublished agents._common). Its reasoning.py needs the unpublished REASONING_MODEL, so both use the quickstart agent.
     "headless-simple": new HttpAgent({ url: process.env.AGENT_URL ?? "http://localhost:8000" }),
+    // HARNESS 2026-12-23: "headless-complete" (Headless UI, Complete example) is in no route on its page. Its check needs a weather tool: added for this demo, not in the doc (backend/agents/headless_weather.py on :8061).
+    "headless-complete": new HttpAgent({ url: "http://localhost:8061/headless-complete" }),
     // HARNESS 2026-11-16: now the doc's own reasoning.py (backend/r6_main.py :8061), with REASONING_MODEL as _common sets it, not the quickstart agent.
     "reasoning-default": new HttpAgent({ url: "http://localhost:8061/reasoning-default" }),
     // HARNESS (R1): "agentic_chat", "prebuilt-sidebar", "prebuilt-popup": the page's Code tab route.ts registers it as HttpAgent(`${AGENT_URL}/<name>`) on the showcase agent_server (built on the unpublished agents._common). Here backed by the quickstart agent on :8040.
