@@ -1,0 +1,11 @@
+{
+ "text": "For that, your agent has to use the run's tools and context.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 4.808,
+ "file": "b2b320d5c73ca422959985ccf204eefb.mp3",
+ "clip": "ANTIGRAVITY-react-33-Transports",
+ "at": "evidence#2",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

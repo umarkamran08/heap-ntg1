@@ -5,19 +5,23 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Okay, this is the Transports page, Antigravity on React, and I'm reporting an issue."
+   "text": "This one is the Transports page, Antigravity on React, and I'm reporting an issue."
   },
   {
    "at": "evidence",
-   "text": "So the agent's supposed to send UI to the app, either with a tool call or inside its markdown."
+   "text": "So by default, the agent sends its UI to the app by calling a render UI tool."
   },
   {
    "at": "evidence#2",
-   "text": "For LangChain, it tells you which middleware to add, but, uh, there's nothing for Antigravity."
+   "text": "For that, your agent has to use the run's tools and context."
+  },
+  {
+   "at": "evidence#3",
+   "text": "For LangChain, you add this middleware. But for Antigravity, uh, it doesn't say anything."
   },
   {
    "at": "+",
-   "text": "So you don't know what your agent needs. Could you add that? Thank you."
+   "text": "So you ask for a table, and you only get text. Please add the Antigravity step right here. Thank you."
   }
  ],
  "page": "gui-transports"

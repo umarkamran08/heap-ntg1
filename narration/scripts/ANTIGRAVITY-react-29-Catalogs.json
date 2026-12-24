@@ -9,15 +9,19 @@
   },
   {
    "at": "evidence",
-   "text": "So a catalog's what tells the agent which components it can render, and what props they take."
+   "text": "So a catalog lists your components, and the agent should be able to render them."
   },
   {
    "at": "evidence#2",
-   "text": "This passes the catalog to the provider. But, uh, that's only the frontend. There's nothing on this page for the Antigravity agent."
+   "text": "For that, the Components and Surfaces page says your agent must pass the run's tools and context to its model."
+  },
+  {
+   "at": "evidence#3",
+   "text": "But the agent it sets up here is, uh, the built-in one, not Antigravity."
   },
   {
    "at": "+",
-   "text": "So you can't tell how your agent gets that catalog. Please add that part. Thank you."
+   "text": "So with Antigravity, nothing from your catalog shows up. Please add its code to this step. Thank you."
   }
  ],
  "page": "gui-catalogs"

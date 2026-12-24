@@ -1,0 +1,11 @@
+{
+ "text": "If your agent isn't built-in or LangChain, you put the run's context entries into its system prompt.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 6.974,
+ "file": "fbb05582a9c15171435a2573997d310d.mp3",
+ "clip": "ANTIGRAVITY-react-34-MarkdownMode",
+ "at": "evidence#2",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

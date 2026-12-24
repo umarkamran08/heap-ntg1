@@ -5,19 +5,23 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Okay, this is the State and Actions page, Antigravity on React, and I'm reporting an issue."
+   "text": "This is the State and Actions page, Antigravity on React, and I'm reporting an issue."
   },
   {
    "at": "evidence",
-   "text": "So the agent's supposed to render a product card that reads and updates the cart in your app."
+   "text": "So the agent renders a product card, and that card works with the cart in your app."
   },
   {
    "at": "evidence#2",
-   "text": "This declares the cart state in the catalog. But, uh, the page is all frontend, there's nothing for the Antigravity agent that renders the card."
+   "text": "This is the app side, and, uh, so is all the other code here. Nothing sets up the agent."
+  },
+  {
+   "at": "evidence#3",
+   "text": "And the Components and Surfaces page only sets up the built-in agent, not Antigravity."
   },
   {
    "at": "+",
-   "text": "So you don't know how to set up the agent side. Please add that. Thank you."
+   "text": "So you never get that card. Please add an Antigravity agent next to this one. Thank you."
   }
  ],
  "page": "gui-state-and-actions"

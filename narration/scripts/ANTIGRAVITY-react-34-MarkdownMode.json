@@ -9,19 +9,19 @@
   },
   {
    "at": "evidence",
-   "text": "So the agent's supposed to write UI right inside its markdown reply, like a working slider."
+   "text": "So the agent should write real UI inside its reply, like this slider."
   },
   {
    "at": "evidence#2",
-   "text": "For other agents, it says to put the run's context entries into the system prompt."
+   "text": "If your agent isn't built-in or LangChain, you put the run's context entries into its system prompt."
   },
   {
    "at": "evidence#3",
-   "text": "But, uh, all it gives you is this generic Python example. There's nothing for Antigravity."
+   "text": "But the Agent Read-Only Context page says that with Antigravity, uh, those entries can't go into the prompt."
   },
   {
    "at": "+",
-   "text": "So it's not clear where that goes in an Antigravity agent. Please add that step. Thank you."
+   "text": "So you never get that slider. Please add an Antigravity step to the Markdown Mode page. Thank you."
   }
  ],
  "page": "gui-markdown-mode"

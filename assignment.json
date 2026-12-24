@@ -953,12 +953,23 @@
     "evidence": [
      {
       "text": "A catalog lists the components that the agent can use.",
-      "select": "A catalog lists the components that the agent can use."
+      "select": "A catalog lists the components that the agent can use.",
+      "caption": "What the page promises"
      },
      {
-      "text": "generativeUI={{ ui: shopUI }}",
-      "caption": "Frontend only; no Antigravity agent setup",
-      "select": "generativeUI={{ ui: shopUI }}"
+      "text": "Your agent must pass the run's tools and context to its model",
+      "select": "Your agent must pass the run's tools and context to its model",
+      "caption": "Components and surfaces: what your own agent has to do",
+      "page": "generative-ui/components"
+     },
+     {
+      "text": "The agent is a built-in agent in factory mode",
+      "select": "The agent is a built-in agent in factory mode",
+      "caption": "The only agent set up there is the built-in agent, not Antigravity",
+      "page": "generative-ui/components",
+      "endAt": {
+       "text": "Add the runtime and an agent"
+      }
      }
     ],
     "note": [
@@ -1059,12 +1070,23 @@
     "evidence": [
      {
       "text": "You want a product card that the agent rendered to act like the rest of your app.",
-      "select": "You want a product card that the agent rendered to act like the rest of your app."
+      "select": "You want a product card that the agent rendered to act like the rest of your app.",
+      "caption": "What the page promises"
      },
      {
       "text": "state: { cart: cartSchema },",
-      "caption": "Frontend only; no Antigravity agent setup",
-      "select": "state: { cart: cartSchema },"
+      "select": "state: { cart: cartSchema },",
+      "caption": "App side only: no agent setup on the page",
+      "quickScroll": true
+     },
+     {
+      "text": "The agent is a built-in agent in factory mode",
+      "select": "The agent is a built-in agent in factory mode",
+      "caption": "Components and surfaces sets up the built-in agent only, not Antigravity",
+      "page": "generative-ui/components",
+      "endAt": {
+       "text": "Add the runtime and an agent"
+      }
      }
     ],
     "note": [
@@ -1164,13 +1186,23 @@
     "level": 1,
     "evidence": [
      {
-      "text": "The agent must send the UI to the app somehow",
-      "select": "The agent must send the UI to the app somehow"
+      "text": "the agent calls a render_ui tool.",
+      "select": "the agent calls a render_ui tool.",
+      "caption": "What the page promises"
+     },
+     {
+      "text": "Your agent must use the tools and the context entries of the run.",
+      "select": "Your agent must use the tools and the context entries of the run.",
+      "caption": "What your agent has to do for it"
      },
      {
       "text": "For a LangChain Python agent, add CopilotKitMiddleware.",
-      "caption": "Only LangChain middleware, no Antigravity setup",
-      "select": "For a LangChain Python agent, add CopilotKitMiddleware."
+      "select": "For a LangChain Python agent, add CopilotKitMiddleware.",
+      "caption": "Only the built-in agent and LangChain are covered, not Antigravity",
+      "endAt": {
+       "text": "For a LangChain Python agent, add CopilotKitMiddleware.",
+       "pointBelow": true
+      }
      }
     ],
     "note": [
@@ -1218,16 +1250,22 @@
     "evidence": [
      {
       "text": "Move the slider to change the seat count.",
-      "select": "Move the slider to change the seat count."
+      "select": "Move the slider to change the seat count.",
+      "caption": "What the page promises"
      },
      {
       "text": "put the run's context entries into its system prompt",
-      "select": "put the run's context entries into its system prompt"
+      "select": "put the run's context entries into its system prompt",
+      "caption": "The step for any other agent"
      },
      {
-      "text": "ui = input.forwarded_props[\"copilotkit\"][\"ui\"]",
-      "caption": "Only a generic Python example, nothing for Antigravity",
-      "select": "ui = input.forwarded_props[\"copilotkit\"][\"ui\"]"
+      "text": "so the entries cannot be folded into the prompt",
+      "select": "so the entries cannot be folded into the prompt",
+      "caption": "Agent Read-Only Context: on Antigravity that step is not possible",
+      "page": "shared-state/agent-readonly",
+      "endAt": {
+       "text": "experimental_app_context=True"
+      }
      }
     ],
     "note": [
