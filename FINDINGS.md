@@ -78,12 +78,6 @@ Stack: `@copilotkit/react-core`/`runtime` 1.93.1 (npm latest, CI 2026-12-21), `@
 - **Likely cause (tested only against the library offline, not in a run):** `npm install zod` gives Zod 4 today (4.6.7), while `@a2ui/web_core` 0.15.0 is built on Zod 3 (3.25.76). Its `PayloadValidator` reads `error.errors`, which Zod 4 doesn't have (only `error.issues`), so a prop that fails validation (e.g. a `{ path }` binding where the schema says string) throws "Cannot read properties of undefined (reading 'map')". The same input with Zod 3 schemas gives a normal validation message, so the component would still be rejected. The catalog's props are also missing from the component schemas built from a Zod 4 catalog.
 - **Earlier runs (November) also never gave a dashboard:** they ended in "Couldn't generate the UI" (e.g. "Component type 'VStack' is not in the catalog"), "can't render, multiple render_a2ui calls" plus a JSON dump, or a failed run; in CI 45355942540 (2026-11-24) "A2UI render error: Cannot read properties of undefined (reading 'map')". Failed in CI 45142119181 too. Failed in CI 45067972847 and 45137739455 and in 2 local probes (2026-11-23).
 
-### [Styling](https://docs.copilotkit.ai/google-antigravity/generative-ui/a2ui/styling) (in-content, linked from A2UI)
-**#104 The themed flight card renders empty: no airline, airports or price, so there is nothing styled to see.**
-- **Doc:** `src/a2ui/theme.css` with `.a2ui-surface` custom properties, imported in `layout.tsx`, on the Fixed Schema setup.
-- **Result:** "Show me a United flight from SFO to JFK for $289." gives a "Flight Details" card with blank fields (same cause as #73). CI 45067972847.
-- **Likely cause (tested only against the library offline, not in a run):** the Zod 4 binding problem described in #73.
-
 ### [Advanced](https://docs.copilotkit.ai/google-antigravity/generative-ui/a2ui/advanced) (in-content, linked from Fixed Schema)
 **#105 No dashboard renders; the chat shows "A2UI render error: Cannot read properties of undefined (reading 'map')".**
 - **Doc:** `A2UIProgress` passed as `loadingComponent` in the provider's `a2ui` prop, on the Dynamic Schema setup. "Ask the agent for a sales dashboard. Your loader shows while the surface builds, then the dashboard replaces it." With a catalog: `a2ui={{ catalog: myCatalog, loadingComponent: A2UIProgress }}`; the `myCatalog` import is on the page (`onAction` snippet, `./a2ui/catalog`), the catalog files are on the Dynamic Schema page.
@@ -91,6 +85,7 @@ Stack: `@copilotkit/react-core`/`runtime` 1.93.1 (npm latest, CI 2026-12-21), `@
 - **Likely cause (tested only against the library offline, not in a run):** the Zod 4 validation problem described in #72.
 
 ## Minor notes
+- #104 [Styling](https://docs.copilotkit.ai/google-antigravity/generative-ui/a2ui/styling): ✅ by the owner (2026-12-24), the page is about colours and those apply. The flight card itself has no airline, airports or price: the Fixed Schema problem (#73).
 - #61 [Reasoning Messages](https://docs.copilotkit.ai/google-antigravity/custom-look-and-feel/reasoning-messages): now working (CI 2026-12-21 run 50748908490 and 2026-12-22 run 51010956871): the thinking card shows above the answer. The page names only `gpt-6-luna`, never a Gemini model or setting that gives reasoning, and `reasoning.py` imports `REASONING_MODEL, build` from `agents._common`, which is not shown. It varied by run before (answer only on 2026-12-17 and 2026-12-18).
 - #64 [Reasoning](https://docs.copilotkit.ai/google-antigravity/generative-ui/reasoning): now working (CI 2026-12-14, 2 runs): the reasoning block renders with thinking on. The page names no Gemini model and `reasoning.py` imports `REASONING_MODEL, build` from `agents._common`, which is not shown on the page. Also, `page.tsx` imports `useReasoningCustomSuggestions`, which is only in the linked source.
 - #80 [Render agent state in your app](https://docs.copilotkit.ai/google-antigravity/shared-state/rendering-in-app): the backend comes from the linked Shared State page (`experimental_app_state`); this page shows only the frontend.

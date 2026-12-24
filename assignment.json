@@ -1459,50 +1459,21 @@
    "child": true,
    "docPath": "generative-ui/a2ui/styling",
    "reachable": "in-content",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     104
    ],
    "notes": [
-    "Issue: themed flight card renders empty, no airline, airports or price."
+    "Note: the theme colours apply, but the flight card shows no airline, airports or price (same as Fixed Schema)."
    ],
    "block": null,
-   "links": [
-    {
-     "text": "Issue",
-     "clip": "ANTIGRAVITY-react-47-A2UIStyling",
-     "loom": "https://www.loom.com/share/d035a0e386fe42a7935f60a777f7c865",
-     "narration": "narration/scripts/ANTIGRAVITY-react-47-A2UIStyling.json",
-     "filmed": "2026-12-24"
-    }
-   ],
+   "links": [],
    "review": {
     "verdict": null,
     "approvedAt": null,
     "by": null
    },
-   "added": "2026-11-23",
-   "finding": {
-    "level": 1,
-    "evidence": [
-     {
-      "text": "A2UI surfaces support theming through CSS custom properties",
-      "select": "A2UI surfaces support theming through CSS custom properties",
-      "caption": "The promise"
-     },
-     {
-      "text": "--a2ui-color-surface: #ffffff;",
-      "select": "--a2ui-color-surface: #ffffff;",
-      "caption": "The card these style renders empty; the page gives no warning"
-     }
-    ],
-    "note": [
-     "styling page says a2ui surfaces get themed with the css vars",
-     "asked for a united flight sfo to jfk, a card shows but its empty",
-     "no airline no airports no price,only the title and book button so theres nothing styled to see",
-     "same fixed schema setup the page builds on,data never gets bound"
-    ]
-   }
+   "added": "2026-11-23"
   },
   {
    "id": "a2ui-advanced",
