@@ -1467,7 +1467,15 @@
     "Note: the theme colours apply, but the flight card shows no airline, airports or price (same as Fixed Schema)."
    ],
    "block": null,
-   "links": [],
+   "links": [
+    {
+     "text": null,
+     "clip": "ANTIGRAVITY-react-47-A2UIStyling",
+     "loom": "https://www.loom.com/share/bb0d46bc0b4742288145efba8d901813",
+     "narration": null,
+     "filmed": "2026-12-24"
+    }
+   ],
    "review": {
     "verdict": null,
     "approvedAt": null,
