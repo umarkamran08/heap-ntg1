@@ -1,0 +1,44 @@
+{
+ "clip": "ANTIGRAVITY-react-47-A2UIStyling",
+ "page": "a2ui-styling",
+ "mix": "b",
+ "speed": 0.9,
+ "segments": [
+  {
+   "at": "doc",
+   "text": "So this is the A2UI Styling page, Antigravity on React, and I wanted to report an issue."
+  },
+  {
+   "at": "evidence",
+   "text": "So I should be able to style the cards that the agent shows."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And these are the colors for it. But, uh, the flight card I'm styling comes out empty, so you can't check them on anything, and the page doesn't warn you about that."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, so this file has the styles from the page, and this one is the agent from Fixed Schema,"
+  },
+  {
+   "at": "versions",
+   "text": "and these are my CopilotKit versions."
+  },
+  {
+   "at": "demo",
+   "text": "So moving to the demo,"
+  },
+  {
+   "at": "action",
+   "text": "if I ask it for a United flight, it should show me a styled flight card."
+  },
+  {
+   "at": "result",
+   "text": "But the card is, uh, empty inside, no airline and no price, so there's hardly anything to style."
+  },
+  {
+   "at": "+",
+   "text": "Please take a look at that card. Thank you."
+  }
+ ]
+}
