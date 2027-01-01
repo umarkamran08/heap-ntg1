@@ -1,0 +1,11 @@
+{
+ "text": "Running already, that error's separate.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 3.025,
+ "file": "63c0baa1dc5ff97fc3878c3391f94c6b.mp3",
+ "clip": "ANTIGRAVITY-react-28-Surfaces",
+ "at": "terminal",
+ "speed": 0.9,
+ "speedVia": "atempo"
+}
