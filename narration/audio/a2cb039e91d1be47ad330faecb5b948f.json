@@ -1,0 +1,11 @@
+{
+ "text": "Already running here. That error's a different issue.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 3.594,
+ "file": "a2cb039e91d1be47ad330faecb5b948f.mp3",
+ "clip": "ANTIGRAVITY-react-41-A2UI",
+ "at": "terminal",
+ "speed": 0.9,
+ "speedVia": "atempo"
+}
